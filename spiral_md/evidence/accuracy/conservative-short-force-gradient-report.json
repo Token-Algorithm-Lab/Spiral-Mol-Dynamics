@@ -1,0 +1,141 @@
+{
+  "scope": "1UOU protein atom 97 y-component, analytical Ewald A/B",
+  "status": "PASS",
+  "decision": "promote conservative short-range force",
+  "thresholds": {
+    "conservative_residual_abs_max_kj_mol_nm": 0.0005,
+    "minimum_abs_residual_improvement_kj_mol_nm": 0.001,
+    "minimum_force_separation_kj_mol_nm": 0.001,
+    "energy_match_abs_max_kj_mol": 1e-09
+  },
+  "gates": {
+    "same_energy_evaluator": true,
+    "coordinate_is_discriminating": true,
+    "conservative_residual_within_threshold": true,
+    "conservative_materially_better_than_cheb": true,
+    "charged_neutral_non_electrostatic_terms_cancel": true
+  },
+  "energy_match_max_abs_kj_mol": 0.0,
+  "energy_match_max_location": null,
+  "force_separation_abs_kj_mol_nm": 0.002172160655049993,
+  "absolute_residual_improvement_kj_mol_nm": 0.0021670783667104843,
+  "modes": {
+    "cheb": {
+      "center_charged_minus_neutral_force_kj_mol_nm": -489.66864333564996,
+      "richardson_negative_energy_gradient_kj_mol_nm": -489.67081295516084,
+      "gradient_minus_force_residual_kj_mol_nm": -0.0021696195108802385,
+      "non_electrostatic_cancellation_max_abs_kj_mol": 1.4551915228366852e-11,
+      "steps": [
+        {
+          "nominal_step_nm": 0.0001,
+          "actual_minus_step_nm": 9.999999999998899e-05,
+          "actual_plus_step_nm": 9.999999999998899e-05,
+          "negative_energy_gradient_kj_mol_nm": -489.6709985042065,
+          "h2_nm2": 9.999999999997797e-09
+        },
+        {
+          "nominal_step_nm": 0.0002,
+          "actual_minus_step_nm": 0.00019999999999997797,
+          "actual_plus_step_nm": 0.00019999999999997797,
+          "negative_energy_gradient_kj_mol_nm": -489.67155515134374,
+          "h2_nm2": 3.9999999999991186e-08
+        }
+      ]
+    },
+    "conservative": {
+      "center_charged_minus_neutral_force_kj_mol_nm": -489.670815496305,
+      "richardson_negative_energy_gradient_kj_mol_nm": -489.67081295516084,
+      "gradient_minus_force_residual_kj_mol_nm": 2.5411441697542614e-06,
+      "non_electrostatic_cancellation_max_abs_kj_mol": 1.4551915228366852e-11,
+      "steps": [
+        {
+          "nominal_step_nm": 0.0001,
+          "actual_minus_step_nm": 9.999999999998899e-05,
+          "actual_plus_step_nm": 9.999999999998899e-05,
+          "negative_energy_gradient_kj_mol_nm": -489.6709985042065,
+          "h2_nm2": 9.999999999997797e-09
+        },
+        {
+          "nominal_step_nm": 0.0002,
+          "actual_minus_step_nm": 0.00019999999999997797,
+          "actual_plus_step_nm": 0.00019999999999997797,
+          "negative_energy_gradient_kj_mol_nm": -489.67155515134374,
+          "h2_nm2": 3.9999999999991186e-08
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "manifest": "bf438b2e6dc4a23513a9b4d0e2c60b64a770b665c340d243c905f6c0e6c410b6",
+    "script": "82d934c799f18b3b6d9d64854da478d0ae90c83ee608c3ad60523624cca9fa4b",
+    "center_frame": "8d9aac6d6de5de047c10a9e94c3a86ea1376ab21f58d5e2d7db130744472b4cf",
+    "cheb/binary": "49d152ec2f9562cab2db67689ad223721865cc3e3bdb8ed9071d7b8e57702167",
+    "cheb/library": "10f1c9bb391c4b6517841ac577f5a7f0a5cc60d29a9e0029938d364fde2aaf76",
+    "cheb/center/charged/spec": "7e8edb72bd161bceb9b0bfaef763283fafcf357a8929c05d47b63c6654591dcd",
+    "cheb/center/charged/receipt": "916bb0960639e553eaa3e7da11778dafb051f7185a7cf21addb8cb6088e545e9",
+    "cheb/center/charged/energy": "222f36487bd9de44dbed30a6d81f1348ceab8add369f04f602b338e9fa509359",
+    "cheb/center/charged/forces": "50bdd1560c4dd9c057b3e6597b0edc14d6e89aedb91fba59a37c65d5e839b24f",
+    "cheb/center/neutral/spec": "1dba9d5f955dbd1a3a5e19fcfe514a19aca46ee3e6ed59ff6dd141a1b863689e",
+    "cheb/center/neutral/receipt": "4fb5432f0991dbfd832feab189597d836da4e7fe55402c75c8518f36f82f5acd",
+    "cheb/center/neutral/energy": "295ea274b7cf0051dd665e09eec4507c3a68229b9796037049a91a8b55d50f1d",
+    "cheb/center/neutral/forces": "fe8645e6e80201614d49fd64228c46a9a304849e5e5dc3c2b9f4331228dc86df",
+    "cheb/g97-y-m0100/charged/spec": "05a3b0d1a301abc5eab4a7c973ad8595f54ff81a38d738219d0118fe45d34a5a",
+    "cheb/g97-y-m0100/charged/receipt": "03a0f59de5fc198e41f51b6266412698f1579b1457204be1d3535a0bd50a3364",
+    "cheb/g97-y-m0100/charged/energy": "d2469d0c27aa290512655937a503d0c4ed04356483fe9226ef19d130abf543bb",
+    "cheb/g97-y-m0100/neutral/spec": "f25e0eaac008d24b21838120a44a885ce0685f24108839679203577beb046e8e",
+    "cheb/g97-y-m0100/neutral/receipt": "7446f10fc8ab7820c06c35ab86e70ca325d2435d9e2835462955b7f64fd9822b",
+    "cheb/g97-y-m0100/neutral/energy": "52ed51cc6a68bed5692a4e099d9056b15c7618df6a3dd4c192dd53f0b3999741",
+    "cheb/g97-y-p0100/charged/spec": "04c3068d20b682848ea77258d25b1dd42f07e0b79a67304de14f396062d3d773",
+    "cheb/g97-y-p0100/charged/receipt": "0983c7e2cf6ef6f314e15fd3ba3ea0b49fb3ca933f7ae0363973eaa3ba32b46f",
+    "cheb/g97-y-p0100/charged/energy": "fce334ef364d8d91abebef871f0a2de4a9f4770893dcfe4c594b7ff91ce73211",
+    "cheb/g97-y-p0100/neutral/spec": "54e29adb6b206eb6761810c0d00301b2c026e4743077901e0a198be223fc1519",
+    "cheb/g97-y-p0100/neutral/receipt": "982505932e7547b193bfdc20de383b4c7e04c9a15935c257534e83c56760158f",
+    "cheb/g97-y-p0100/neutral/energy": "794e695f70b69204cccff53d47bf244ee5be08e4f649f8d47180c439bb7b9827",
+    "cheb/g97-y-m0200/charged/spec": "37346e9f077796248df3cb7cc825c2309e4a9aeeb7941cc6213ef004be160b35",
+    "cheb/g97-y-m0200/charged/receipt": "556f2f88fe4af7d9154708043e6d3a1712279e781373953165c7730eb3041cdb",
+    "cheb/g97-y-m0200/charged/energy": "7b4f0ab064dee1bbca75ad68b9fa2c72fb2dc23ec17337be10bfcc7fda22cf7f",
+    "cheb/g97-y-m0200/neutral/spec": "2c61617d82a3f90d5d77fc744fd71dddeec96a5a065586ebfd128ab393e49e3a",
+    "cheb/g97-y-m0200/neutral/receipt": "cac6ac86d7c64bab7e26250e39a83aa613b6e674fcbad1568eef0be57b278073",
+    "cheb/g97-y-m0200/neutral/energy": "170d666627c67ec43c397ce32cf47d9eeef40c83baf91bb5cb0f1eac372beada",
+    "cheb/g97-y-p0200/charged/spec": "91afce042b8046194bc63f8a3c182004b5d11481cad3430ffc02ead4530e4661",
+    "cheb/g97-y-p0200/charged/receipt": "a1373be72330fb528dcdb0739d2a28a2be87b5e0d964e907020499b99d02cc5e",
+    "cheb/g97-y-p0200/charged/energy": "74095c772a97276a1e8c0d371793682b7e4127a595a85369ac04a80cdfd8c5b9",
+    "cheb/g97-y-p0200/neutral/spec": "914fe01c1781037eeddcaf04602c85bfeebf5a51b160aa658f0b40039b0ed089",
+    "cheb/g97-y-p0200/neutral/receipt": "e17d694ba5b1f828fb05978f91ed22fcdb6fe0178b56878b16306ecdbd6bc665",
+    "cheb/g97-y-p0200/neutral/energy": "6bdd39794da5ae2ffcf6abeb44d0ef20115bce427ada19b003c244405514ff74",
+    "conservative/binary": "49d152ec2f9562cab2db67689ad223721865cc3e3bdb8ed9071d7b8e57702167",
+    "conservative/library": "8cf57548d162d3ea977ccf2c35c78ef6259690624688e87cc6a3771b3a0ec89d",
+    "conservative/center/charged/spec": "69bc1cd3fbcf1fcb48bbd716d29a49e9156440202fd38cbc30e9459b02fed441",
+    "conservative/center/charged/receipt": "020d729c55ffb7bec84ba8a7618887256877cc37928391880e893245194bcb9d",
+    "conservative/center/charged/energy": "a250392b72f7c1249b66c6676d2410a1cfe91e579244b6381964050c2f841e23",
+    "conservative/center/charged/forces": "03a4a47ad8de56f06c0497408be2bde5814dbcd25d14d6b9528e0ac520527ea6",
+    "conservative/center/neutral/spec": "35fd40dd5817a384b999e96e26cff2a5740967d335487d407126ca39325fb6ad",
+    "conservative/center/neutral/receipt": "d24e8e25c50155b0b5f2129d40265a2fbcbbfd629636564ba8c9d81492d5c78b",
+    "conservative/center/neutral/energy": "7b52f50e9df9b38d5ae4f895476b150b76ba3576fa72df4d0a689b300dde2aa0",
+    "conservative/center/neutral/forces": "e588b7e664c00781617f5e176b817249fd2646fb80bd52065b348aaac9cca231",
+    "conservative/g97-y-m0100/charged/spec": "8dc0de6935a29291686fe353fe3f9982843e43e39ace506fe776e2bca56a9a97",
+    "conservative/g97-y-m0100/charged/receipt": "a485d9036d0ee52e2fa7955d31f423b58d1c8abfb92c5fa309194cf3ff6054b9",
+    "conservative/g97-y-m0100/charged/energy": "33090574793b0e09d76ea8f023c32742fa998948cf5b74e20d6adcfb95de47c0",
+    "conservative/g97-y-m0100/neutral/spec": "c619060a0783e6e87ea2eb5432494dedda6f71cb114c1bb54438d237d88ade29",
+    "conservative/g97-y-m0100/neutral/receipt": "7c97c79db918fdd0631d40864c8ed1359864314317aa3f556047f67fa8475a08",
+    "conservative/g97-y-m0100/neutral/energy": "eefc7047b1ab760be0756e2b719f14306973d2e98ea4e8031f05503a1051f7ed",
+    "conservative/g97-y-p0100/charged/spec": "4279aec18a71e1c43250dee14339d79c7f8d2f52f6eaac9cc7104c8b330a3f60",
+    "conservative/g97-y-p0100/charged/receipt": "e23024bba9286a1713664ae712f24dc555a6be3c29a217b34339b9bc2246f330",
+    "conservative/g97-y-p0100/charged/energy": "64e580305be242579545ccadaddb9d727335e258ce26c8a9070e7c8ce869ab8f",
+    "conservative/g97-y-p0100/neutral/spec": "466e6acf4fca7ec6f0307d6499fdcecb21f2db6d4bee87cb6d42b124c39bcab2",
+    "conservative/g97-y-p0100/neutral/receipt": "beac0c44672b77963bd8d2a74d7803d66c5169a35682842ecb132f19ccc4d053",
+    "conservative/g97-y-p0100/neutral/energy": "556363ad1224b13c73a953557a22e5219fac7a75bb57205b0429742a8bc32bd7",
+    "conservative/g97-y-m0200/charged/spec": "7133be473f451b8a0048245601a53feeb84b96b364d2dd83d332c1bf1027bf6f",
+    "conservative/g97-y-m0200/charged/receipt": "904b31d1c6a9eededc57b4cd0a226608deb5e4857911b268a920e31df12afe41",
+    "conservative/g97-y-m0200/charged/energy": "35862645ad56f2507e626d7e552be9002593e263d27586331bff05b8365379e8",
+    "conservative/g97-y-m0200/neutral/spec": "badcbb29ac7c219354de914b5035c85148ab18e5b2ae92b1191374534e5b17c0",
+    "conservative/g97-y-m0200/neutral/receipt": "65c65869100c37c31bdd484fe35b3368eb0ba1681fd6089b73138838e9f8572c",
+    "conservative/g97-y-m0200/neutral/energy": "7d6a9d233d48b6a7ab0b3d48acb3f5cfd1470a562252686e316625de7fb00b4f",
+    "conservative/g97-y-p0200/charged/spec": "4b49dbaeb9043bd1a0c12e01d85bbed7a0e471feeac12be975426335246e8f55",
+    "conservative/g97-y-p0200/charged/receipt": "1fca44aef8052c46afb17614dc5282c5f78552517b808d5de86317b28bdd19b9",
+    "conservative/g97-y-p0200/charged/energy": "e6f9324a0579057c14168bf80f86d71484b3587e69ecfbfe2dd4387f8cbe0c9c",
+    "conservative/g97-y-p0200/neutral/spec": "41d648c0dc3fde13cec02fc39a1b6fdcb2875111255525472722d0b8601244d4",
+    "conservative/g97-y-p0200/neutral/receipt": "f2527419708f651e05e35025a4adcce0a6cfbe95dfbb056be2678c63520e1a88",
+    "conservative/g97-y-p0200/neutral/energy": "bb72bb0f3a2d32305e5f8271c1b6d61cf51ae8a9f0b8e4b26f1c50348c3fbba4"
+  }
+}

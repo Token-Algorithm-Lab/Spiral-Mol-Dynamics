@@ -1,0 +1,55 @@
+{
+  "schema_version": "spiral-md.pocket-analysis.v1",
+  "system_id": "fcrn_ucb_cavity",
+  "description": "FcRn/FncR UCB-cavity pocket configuration. This is an example input for the generic pocket-analysis pipeline, not code-level policy.",
+  "molecules": [
+    {
+      "name": "Protein_chain_A",
+      "role": "FcRn",
+      "heavy_group": "fcrn_pocket_heavy"
+    },
+    {
+      "name": "Protein_chain_B",
+      "role": "B2M",
+      "heavy_group": "b2m_pocket_heavy"
+    }
+  ],
+  "pocket": {
+    "residues": [
+      {"molecule": "Protein_chain_B", "resnr": 26, "resname": "TYR", "label": "B2M_Y26"},
+      {"molecule": "Protein_chain_B", "resnr": 51, "resname": "HIS", "label": "B2M_H51"},
+      {"molecule": "Protein_chain_B", "resnr": 52, "resname": "SER", "label": "B2M_S52"},
+      {"molecule": "Protein_chain_B", "resnr": 53, "resname": "ASP", "label": "B2M_D53"},
+      {"molecule": "Protein_chain_B", "resnr": 55, "resname": "SER", "label": "B2M_S55"},
+      {"molecule": "Protein_chain_B", "resnr": 63, "resname": "TYR", "label": "B2M_Y63"},
+      {"molecule": "Protein_chain_B", "resnr": 64, "resname": "LEU", "label": "B2M_L64"},
+      {"molecule": "Protein_chain_B", "resnr": 65, "resname": "LEU", "label": "B2M_L65"},
+      {"molecule": "Protein_chain_B", "resnr": 67, "resname": "TYR", "label": "B2M_Y67"},
+      {"molecule": "Protein_chain_A", "resnr": 27, "resname": "SER", "label": "FcRn_S27"},
+      {"molecule": "Protein_chain_A", "resnr": 29, "resname": "TRP", "label": "FcRn_W29"},
+      {"molecule": "Protein_chain_A", "resnr": 32, "resname": "PRO", "label": "FcRn_P32"},
+      {"molecule": "Protein_chain_A", "resnr": 33, "resname": "GLN", "label": "FcRn_Q33"},
+      {"molecule": "Protein_chain_A", "resnr": 34, "resname": "GLN", "label": "FcRn_Q34"},
+      {"molecule": "Protein_chain_A", "resnr": 48, "resname": "CYS", "label": "FcRn_C48"},
+      {"molecule": "Protein_chain_A", "resnr": 49, "resname": "GLY", "label": "FcRn_G49"},
+      {"molecule": "Protein_chain_A", "resnr": 228, "resname": "PRO", "label": "FcRn_P228"},
+      {"molecule": "Protein_chain_A", "resnr": 229, "resname": "ASN", "label": "FcRn_N229"},
+      {"molecule": "Protein_chain_A", "resnr": 230, "resname": "SER", "label": "FcRn_S230"},
+      {"molecule": "Protein_chain_A", "resnr": 231, "resname": "ASP", "label": "FcRn_D231"},
+      {"molecule": "Protein_chain_A", "resnr": 232, "resname": "GLY", "label": "FcRn_G232"},
+      {"molecule": "Protein_chain_A", "resnr": 234, "resname": "PHE", "label": "FcRn_F234"}
+    ],
+    "anchor_pairs": [
+      {"name": "W29_to_F234", "a": "FcRn_W29", "b": "FcRn_F234"},
+      {"name": "W29_to_P228", "a": "FcRn_W29", "b": "FcRn_P228"},
+      {"name": "F234_to_B2M_L64", "a": "FcRn_F234", "b": "B2M_L64"},
+      {"name": "D231_to_B2M_H51", "a": "FcRn_D231", "b": "B2M_H51"},
+      {"name": "Q33_to_B2M_Y63", "a": "FcRn_Q33", "b": "B2M_Y63"}
+    ],
+    "hydration": {
+      "cutoff_nm": 0.35,
+      "water_resnames": ["SOL", "HOH", "WAT"],
+      "oxygen_atom_names": ["OW", "O"]
+    }
+  }
+}

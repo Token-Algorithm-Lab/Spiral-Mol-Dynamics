@@ -1,0 +1,6 @@
+--- a/pme.cpp
++++ b/pme.cpp
+@@ -659,1 +659,3 @@
+     gmx::unique_cptr<gmx_pme_t, gmx_pme_destroy> pme(new gmx_pme_t());
++    if (std::getenv("SPIRAL_GPU_SHORT_RANGE") && runMode != PmeRunMode::CPU)
++        throw std::runtime_error("ESP short-range requires CPU-scheduled ESP reciprocal bridge, not stock GPU PME");

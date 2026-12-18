@@ -1,0 +1,44 @@
+diff --git a/src/gromacs/ewald/native_resident_hooks.h b/src/gromacs/ewald/native_resident_hooks.h
+--- a/src/gromacs/ewald/native_resident_hooks.h
++++ b/src/gromacs/ewald/native_resident_hooks.h
+@@ -85,7 +85,11 @@ void spiralNativeDestroy(const gmx_pme_t* pme){
+     std::fprintf(stderr,"SPIRAL native destroy: calls=%d limit=%d status=%d %s\n",s.count,s.limit,status,error);
+     s=NativeEspState{};
+ }
+-static void spiralNativeStart(gmx_pme_t* pme,GpuEventSynchronizer* ready,bool direct,bool graph){
++static void spiralNativeStart(gmx_pme_t* pme,
++                              GpuEventSynchronizer* ready,
++                              bool direct,
++                              gmx::PmeCoordinateReceiverGpu* receiver,
++                              bool graph){
+     auto& s=nativeEsp;auto* gpu=pme->gpu;auto& k=*gpu->kernelParams;
+     if(s.deferredReadback && !s.stageTiming)spiralNativePollReadbacks(false);
+     if(s.owner!=pme || (!ready && pme->bPPnode) || graph || pme->nnodes!=1 || pme->nthread!=1
+@@ -149,6 +153,16 @@ static void spiralNativeStart(gmx_pme_t* pme,GpuEventSynchronizer* ready,bool dir
+         }
+     }
+     if(s.stream!=gpu->archSpecific->pmeStream_.stream())throw std::runtime_error("Native ESP stream changed");
++    if(direct){
++        if(!GMX_THREAD_MPI || !receiver || receiver->ppCommNumRanksSendingParticles()!=1)
++            throw std::runtime_error("Native ESP direct communication requires thread-MPI and one PP sender");
++        auto received=receiver->receivePpCoordinateSendEvent(0);
++        const int senderIndex=std::get<0>(received);
++        auto* coordinatesReady=std::get<1>(received);
++        if(senderIndex<0 || !coordinatesReady)
++            throw std::runtime_error("Native ESP direct coordinate event missing");
++        coordinatesReady->enqueueWaitEvent(gpu->archSpecific->pmeStream_);
++    }
+     if(ready)ready->enqueueWaitEvent(gpu->archSpecific->pmeStream_);
+     if(s.stageTiming)nativeCheck(cudaEventRecord(s.stageEvents[0],s.stream));
+     nativeCheck(cudaEventRecord(s.input,s.stream));
+diff --git a/src/gromacs/ewald/pme_gpu.cpp b/src/gromacs/ewald/pme_gpu.cpp
+--- a/src/gromacs/ewald/pme_gpu.cpp
++++ b/src/gromacs/ewald/pme_gpu.cpp
+@@ -177,7 +177,7 @@ void pme_gpu_launch_spread(gmx_pme_t*                     pme,
+ {
+     if (spiralNativeRequested())
+     {
+-        spiralNativeStart(pme, xReadyOnDevice, useGpuDirectComm, useMdGpuGraph);
++        spiralNativeStart(pme, xReadyOnDevice, useGpuDirectComm, pmeCoordinateReceiverGpu, useMdGpuGraph);
+         return;
+     }

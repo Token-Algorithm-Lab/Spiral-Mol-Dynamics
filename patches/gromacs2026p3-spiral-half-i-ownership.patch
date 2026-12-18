@@ -1,0 +1,60 @@
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+@@ -221,1 +221,9 @@
+-    unsigned int bidx = blockIdx.x;
++#    if !defined PRUNE_NBL && !defined CALC_ENERGIES
++    constexpr int c_ownedClusters = c_superClusterSize / 2;
++    const int iBase = (blockIdx.x & 1) * c_ownedClusters;
++    unsigned int bidx = blockIdx.x / 2;
++#    else
++    constexpr int c_ownedClusters = c_superClusterSize;
++    const int iBase = 0;
++    unsigned int bidx = blockIdx.x;
++#    endif
+@@ -255,1 +263,1 @@
+-    float3       fci_buf[c_superClusterSize]; /* i force buffer */
++    float3       fci_buf[c_ownedClusters]; /* i force buffer */
+@@ -259,1 +267,1 @@
+-    const unsigned superClInteractionMask = ((1U << c_superClusterSize) - 1U);
++    const unsigned ownedInteractionMask = ((1U << c_ownedClusters) - 1U);
+@@ -368,4 +376,4 @@
+-    for (i = 0; i < c_superClusterSize; i++)
++    for (i = 0; i < c_ownedClusters; i++)
+     {
+         fci_buf[i] = make_float3(0.0F);
+     }
+@@ -457,1 +465,1 @@
+-                if (imask & (superClInteractionMask << (jm * c_superClusterSize)))
++                if (imask & (ownedInteractionMask << (jm * c_superClusterSize + iBase)))
+@@ -459,1 +467,1 @@
+-                    mask_ji = (1U << (jm * c_superClusterSize));
++                    mask_ji = (1U << (jm * c_superClusterSize + iBase));
+@@ -481,3 +489,3 @@
+-#        pragma unroll c_superClusterSize
++#        pragma unroll c_ownedClusters
+ #    endif
+-                    for (i = 0; i < c_superClusterSize; i++)
++                    for (i = iBase; i < iBase + c_ownedClusters; i++)
+@@ -698,1 +706,1 @@
+-                                fci_buf[i] += f_ij;
++                                fci_buf[i - iBase] += f_ij;
+@@ -732,6 +740,6 @@
+     /* reduce i forces */
+-    for (i = 0; i < c_superClusterSize; i++)
++    for (i = iBase; i < iBase + c_ownedClusters; i++)
+     {
+         ai = (sci * c_superClusterSize + i) * c_clusterSize + tidxi;
+-        reduce_force_i_warp_shfl(fci_buf[i], f, &fshift_buf, bCalcFshift, tidxj, ai, c_fullWarpMask);
++        reduce_force_i_warp_shfl(fci_buf[i - iBase], f, &fshift_buf, bCalcFshift, tidxj, ai, c_fullWarpMask);
+     }
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda.cu b/src/gromacs/nbnxm/cuda/nbnxm_cuda.cu
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda.cu
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda.cu
+@@ -573,1 +573,3 @@
+-    int nblock = calc_nb_kernel_nblock(plist->numSci, &nb->deviceContext_->deviceInfo());
++    const bool bDoPrune = (plist->haveFreshList && !nb->timers->interaction[iloc].didPrune);
++    const int nwork = plist->numSci * ((stepWork.computeEnergy || bDoPrune) ? 1 : 2);
++    int nblock = calc_nb_kernel_nblock(nwork, &nb->deviceContext_->deviceInfo());
+@@ -606,1 +608,0 @@
+-    bool       bDoPrune = (plist->haveFreshList && !nb->timers->interaction[iloc].didPrune);

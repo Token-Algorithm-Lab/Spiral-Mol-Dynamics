@@ -1,0 +1,211 @@
+{
+  "status": "complete",
+  "created_utc": "2026-09-26T07:14:24.394583+00:00",
+  "scope": "FcRn 100-ps NVE sequential stock then Spiral-MD on same V100-SXM2/CPU",
+  "host": "ubuntu",
+  "configuration": {
+    "steps": 50000,
+    "dt_ps": 0.002,
+    "atoms": 116766,
+    "gpu": 0,
+    "cpu": 0,
+    "reset_step": 5000,
+    "modes": [
+      "stock",
+      "spiral"
+    ],
+    "core_sha256": "1142a3fbaf86be64b9b3ede655bfb2751e74f6299ec2caec1237fd43f94e78ae",
+    "tpr_sha256": {
+      "spiral": "bc9e2d10bf2fbf4499b9e5cea221042e7f2e6a309c2a83efccfdeffb33d91917",
+      "stock": "5e757ffe7146de7ebbcf71aaea0fadc978456316980caff54fc13d573b556ee9"
+    },
+    "script_sha256": "05ece199201d2dd789764eff3f3bdbd532d20a5cf7d8785ab992f1cce9a5fbbe"
+  },
+  "rows": [
+    {
+      "mode": "stock",
+      "gpu": 0,
+      "cpu": 0,
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/ubuntu/opt/gromacs-2026.3-cuda/bin/gmx",
+        "mdrun",
+        "-s",
+        "/home/ubuntu/spiral-esp-audit/spiral-md-long50k-v1008-20260926/tpr/pme-p4-288-50k.tpr",
+        "-deffnm",
+        "/home/ubuntu/spiral-esp-audit/spiral-md-long50k-v1008-20260926/paired-50k-v1/stock/run",
+        "-nsteps",
+        "50000",
+        "-ntmpi",
+        "1",
+        "-ntomp",
+        "1",
+        "-nb",
+        "gpu",
+        "-pme",
+        "gpu",
+        "-bonded",
+        "gpu",
+        "-update",
+        "gpu",
+        "-gpu_id",
+        "0",
+        "-pin",
+        "off",
+        "-notunepme",
+        "-nstlist",
+        "20",
+        "-resetstep",
+        "5000"
+      ],
+      "cuda_visible_devices": "0",
+      "tpr_sha256": "5e757ffe7146de7ebbcf71aaea0fadc978456316980caff54fc13d573b556ee9",
+      "start_utc": "2026-09-26T07:14:38.646432+00:00",
+      "gpu_before": "0, Tesla V100-SXM2-32GB, GPU-e81ad280-489f-d03f-0c1d-9eb5b7c01c70, 0, 0\n1, Tesla V100-SXM2-32GB, GPU-20dcac1f-e58b-8a7d-9134-a2a8d5c2a35d, 0, 0\n2, Tesla V100-SXM2-32GB, GPU-889ad49d-1a20-baf1-f8a1-e61ea1759d2f, 0, 2\n3, Tesla V100-SXM2-32GB, GPU-36926c03-66e2-022f-c08d-f8e220265ae0, 0, 0\n4, Tesla V100-SXM2-32GB, GPU-f33d44b4-5e5a-a051-7672-79e71afde15c, 0, 0\n5, Tesla V100-SXM2-32GB, GPU-4873732e-c313-147b-fde5-0cd7aff57d0b, 0, 0\n6, Tesla V100-SXM2-32GB, GPU-fc780998-08aa-a336-cad4-b6618cceb134, 0, 0\n7, Tesla V100-SXM2-32GB, GPU-9281730b-4c7f-b65c-5dcb-d6af8793f630, 0, 0",
+      "uptime_before": "07:14:45 up 5 days, 46 min,  3 users,  load average: 2.84, 0.80, 0.48",
+      "pid": 440129,
+      "pid_gpu_observed": 0,
+      "ns_day": 28.219,
+      "process_wall_seconds": 331.7177641019807,
+      "energy_first_last": [
+        [
+          0.0,
+          -1914367.375,
+          -1607939.125,
+          311.371337890625
+        ],
+        [
+          100.0,
+          -1808282.375,
+          -1605041.875,
+          206.51904296875
+        ]
+      ],
+      "total_energy_drift_kj_mol": 2897.25,
+      "drift_kj_mol_ps_atom": 0.00024812445403627766,
+      "temperature_range_k": [
+        166.268142700195,
+        311.371337890625
+      ],
+      "energy_sha256": "f6ff173b1ebcfc7b37a366902a38be8e97d3ebf7dd568c8b4a080456540ca53f",
+      "final_gro_sha256": "14052a425eb1b176ccbd6efd7e4cd40e75fe122a1acbca75755caae7f05e36c2",
+      "run_log_sha256": "7760b6809e3e5fce5fc569b120dc11a637ee1a0a657fdb831e12467bfb24c514",
+      "stdout_sha256": "1c3866036a097a7035115a1408436bc895718d4e030ffd0717b23e9bce4a92e6",
+      "gpu_after": "0, Tesla V100-SXM2-32GB, GPU-e81ad280-489f-d03f-0c1d-9eb5b7c01c70, 0, 0\n1, Tesla V100-SXM2-32GB, GPU-20dcac1f-e58b-8a7d-9134-a2a8d5c2a35d, 0, 0\n2, Tesla V100-SXM2-32GB, GPU-889ad49d-1a20-baf1-f8a1-e61ea1759d2f, 0, 0\n3, Tesla V100-SXM2-32GB, GPU-36926c03-66e2-022f-c08d-f8e220265ae0, 0, 0\n4, Tesla V100-SXM2-32GB, GPU-f33d44b4-5e5a-a051-7672-79e71afde15c, 0, 0\n5, Tesla V100-SXM2-32GB, GPU-4873732e-c313-147b-fde5-0cd7aff57d0b, 0, 0\n6, Tesla V100-SXM2-32GB, GPU-fc780998-08aa-a336-cad4-b6618cceb134, 0, 0\n7, Tesla V100-SXM2-32GB, GPU-9281730b-4c7f-b65c-5dcb-d6af8793f630, 0, 2",
+      "uptime_after": "07:20:24 up 5 days, 52 min,  3 users,  load average: 1.43, 1.19, 0.79"
+    },
+    {
+      "mode": "spiral",
+      "gpu": 0,
+      "cpu": 0,
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/ubuntu/fcrn-esp-8gpu-20260925/stage/runtime/bin/gmx",
+        "mdrun",
+        "-s",
+        "/home/ubuntu/spiral-esp-audit/spiral-md-long50k-v1008-20260926/tpr/esp-p6-72-50k.tpr",
+        "-deffnm",
+        "/home/ubuntu/spiral-esp-audit/spiral-md-long50k-v1008-20260926/paired-50k-v1/spiral/run",
+        "-nsteps",
+        "50000",
+        "-ntmpi",
+        "1",
+        "-ntomp",
+        "1",
+        "-nb",
+        "gpu",
+        "-pme",
+        "gpu",
+        "-bonded",
+        "gpu",
+        "-update",
+        "gpu",
+        "-gpu_id",
+        "0",
+        "-pin",
+        "off",
+        "-notunepme",
+        "-nstlist",
+        "20",
+        "-resetstep",
+        "5000"
+      ],
+      "cuda_visible_devices": "0",
+      "tpr_sha256": "bc9e2d10bf2fbf4499b9e5cea221042e7f2e6a309c2a83efccfdeffb33d91917",
+      "start_utc": "2026-09-26T07:20:56.740878+00:00",
+      "gpu_before": "0, Tesla V100-SXM2-32GB, GPU-e81ad280-489f-d03f-0c1d-9eb5b7c01c70, 0, 0\n1, Tesla V100-SXM2-32GB, GPU-20dcac1f-e58b-8a7d-9134-a2a8d5c2a35d, 0, 0\n2, Tesla V100-SXM2-32GB, GPU-889ad49d-1a20-baf1-f8a1-e61ea1759d2f, 0, 0\n3, Tesla V100-SXM2-32GB, GPU-36926c03-66e2-022f-c08d-f8e220265ae0, 0, 0\n4, Tesla V100-SXM2-32GB, GPU-f33d44b4-5e5a-a051-7672-79e71afde15c, 0, 0\n5, Tesla V100-SXM2-32GB, GPU-4873732e-c313-147b-fde5-0cd7aff57d0b, 0, 0\n6, Tesla V100-SXM2-32GB, GPU-fc780998-08aa-a336-cad4-b6618cceb134, 0, 2\n7, Tesla V100-SXM2-32GB, GPU-9281730b-4c7f-b65c-5dcb-d6af8793f630, 0, 0",
+      "uptime_before": "07:20:57 up 5 days, 52 min,  3 users,  load average: 3.19, 1.67, 0.97",
+      "pid": 440542,
+      "native_receipt_sha256": "1fa9453325a941742fa2433bc52eef535b97a6e2aba532a3997f44904e6b0a9b",
+      "native_receipt": {
+        "frame": 50001,
+        "limit": 50001,
+        "configured_step_limit": 50000,
+        "order": 6,
+        "mesh": [
+          72,
+          72,
+          72
+        ],
+        "native_gpu_force_reduction": false,
+        "device_force_steps": 49500,
+        "host_force_steps": 501,
+        "scalar_steps": 501,
+        "force_only_steps": 49500,
+        "energy": 4139.852766695161,
+        "compute_energy_virial": true,
+        "diagnostic_scalar_sync": true,
+        "reciprocal_virial": [
+          1562.728720403115,
+          1547.8453594040618,
+          1553.5613843378787,
+          35.71058549797178,
+          32.62574862774907,
+          29.74986690191229
+        ]
+      },
+      "pid_gpu_observed": 0,
+      "ns_day": 68.068,
+      "process_wall_seconds": 143.40728480904363,
+      "energy_first_last": [
+        [
+          0.0,
+          -1914360.5,
+          -1607932.25,
+          311.371429443359
+        ],
+        [
+          100.0,
+          -1807262.125,
+          -1605001.375,
+          205.523498535156
+        ]
+      ],
+      "total_energy_drift_kj_mol": 2930.875,
+      "drift_kj_mol_ps_atom": 0.0002510041450422212,
+      "temperature_range_k": [
+        166.268157958984,
+        311.371429443359
+      ],
+      "energy_sha256": "ca1c143c4303ccd2053d5abd06d08f21060fb21a206118e2fa01a04ce9156ecd",
+      "final_gro_sha256": "5ca453ab8cbe4abf93fbd4486c6429ea135ef09ca3aa2f4e4d454b977eebf13c",
+      "run_log_sha256": "ee8dad51a5c82d6668dba2e625569af10f2bf18e5bbb2da50d9927acc57d2008",
+      "stdout_sha256": "7f0a8f00a9dff07fffd0e41ba77a16a7bc56eb1f2d7945076a6ffe8866850a87",
+      "gpu_after": "0, Tesla V100-SXM2-32GB, GPU-e81ad280-489f-d03f-0c1d-9eb5b7c01c70, 0, 0\n1, Tesla V100-SXM2-32GB, GPU-20dcac1f-e58b-8a7d-9134-a2a8d5c2a35d, 0, 0\n2, Tesla V100-SXM2-32GB, GPU-889ad49d-1a20-baf1-f8a1-e61ea1759d2f, 0, 2\n3, Tesla V100-SXM2-32GB, GPU-36926c03-66e2-022f-c08d-f8e220265ae0, 0, 0\n4, Tesla V100-SXM2-32GB, GPU-f33d44b4-5e5a-a051-7672-79e71afde15c, 0, 0\n5, Tesla V100-SXM2-32GB, GPU-4873732e-c313-147b-fde5-0cd7aff57d0b, 0, 0\n6, Tesla V100-SXM2-32GB, GPU-fc780998-08aa-a336-cad4-b6618cceb134, 0, 0\n7, Tesla V100-SXM2-32GB, GPU-9281730b-4c7f-b65c-5dcb-d6af8793f630, 0, 0",
+      "uptime_after": "07:23:27 up 5 days, 55 min,  3 users,  load average: 1.80, 1.67, 1.07"
+    }
+  ],
+  "limitations": [
+    "NVE drift is measured, not pre-accepted as physically valid.",
+    "ESP p6/72 and stock PME p4/288 passed the earlier 1e-4 three-frame static gate but differ in algorithm and GROMACS version.",
+    "100 ps does not sample FcRn pocket dynamics."
+  ],
+  "summary": {
+    "spiral_over_stock_ns_day": 2.4121336688047057
+  },
+  "completed_utc": "2026-09-26T07:23:42.107767+00:00"
+}

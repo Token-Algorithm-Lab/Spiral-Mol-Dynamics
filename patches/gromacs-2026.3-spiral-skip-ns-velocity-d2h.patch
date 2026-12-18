@@ -1,0 +1,24 @@
+diff --git a/src/gromacs/mdrun/md.cpp b/src/gromacs/mdrun/md.cpp
+index 8b1bcf4..525686f 100644
+--- a/src/gromacs/mdrun/md.cpp
++++ b/src/gromacs/mdrun/md.cpp
+@@ -950,9 +950,17 @@ void gmx::LegacySimulator::do_md()
+                 // Wait on coordinates produced from GPU graph
+                 stateGpu->waitCoordinatesUpdatedOnDevice();
+             }
+-            stateGpu->copyVelocitiesFromGpu(state_->v, AtomLocality::Local);
++            const bool spiralSkipNsVelocityD2H =
++                    (std::getenv("GMX_SPIRAL_SKIP_NS_VELOCITY_D2H") != nullptr);
++            if (!spiralSkipNsVelocityD2H)
++            {
++                stateGpu->copyVelocitiesFromGpu(state_->v, AtomLocality::Local);
++            }
+             stateGpu->copyCoordinatesFromGpu(state_->x, AtomLocality::Local);
+-            stateGpu->waitVelocitiesReadyOnHost(AtomLocality::Local);
++            if (!spiralSkipNsVelocityD2H)
++            {
++                stateGpu->waitVelocitiesReadyOnHost(AtomLocality::Local);
++            }
+             stateGpu->waitCoordinatesReadyOnHost(AtomLocality::Local);
+         }
+ 

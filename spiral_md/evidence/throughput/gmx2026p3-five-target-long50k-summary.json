@@ -1,0 +1,75 @@
+{
+  "schema": "spiral-md.gmx2026p3-deferred-long50k-summary.v1",
+  "created_utc": "2026-10-07T03:32:47.631627+00:00",
+  "status": "FIVE_TARGET_LONG50K_PASS",
+  "performance_claim": false,
+  "rows": [
+    {
+      "target": "1S3V",
+      "status": "LONG50K_PASS",
+      "gpu": 0,
+      "cpu": 20,
+      "ns_per_day_context_only": 186.682,
+      "deferred_steps": 49500,
+      "checked_deferred_steps": 49500,
+      "scalar_steps": 501,
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/long50k-deferred-five-target-20261007-a/1s3v/report.json",
+      "report_sha256": "e5880665fcee37a54f29048041405a8fa850e67c533c429bbe25b25402612c3d"
+    },
+    {
+      "target": "3PTB",
+      "status": "LONG50K_PASS",
+      "gpu": 1,
+      "cpu": 21,
+      "ns_per_day_context_only": 201.488,
+      "deferred_steps": 49500,
+      "checked_deferred_steps": 49500,
+      "scalar_steps": 501,
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/long50k-deferred-five-target-20261007-a/3ptb/report.json",
+      "report_sha256": "a8a251c8fc21cb28ed219ecb700ffbb49465d8263d7915e39c9973870634faee"
+    },
+    {
+      "target": "1OF6",
+      "status": "LONG50K_PASS",
+      "gpu": 2,
+      "cpu": 22,
+      "ns_per_day_context_only": 118.069,
+      "deferred_steps": 49500,
+      "checked_deferred_steps": 49500,
+      "scalar_steps": 501,
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/long50k-deferred-five-target-20261007-a/1of6/report.json",
+      "report_sha256": "47578b73782b783edd9d879f9e414e56c87e1a3d4125d01d62c156086ed84898"
+    },
+    {
+      "target": "1HSG",
+      "status": "LONG50K_PASS",
+      "gpu": 3,
+      "cpu": 23,
+      "ns_per_day_context_only": 174.017,
+      "deferred_steps": 49500,
+      "checked_deferred_steps": 49500,
+      "scalar_steps": 501,
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/long50k-deferred-five-target-20261007-a/1hsg/report.json",
+      "report_sha256": "f53271f766bbf217617baad83d1c020106dc3d77f7bca36573f32ccd05f9626f"
+    },
+    {
+      "target": "9NWY",
+      "status": "LONG50K_PASS",
+      "gpu": 0,
+      "cpu": 20,
+      "ns_per_day_context_only": 55.195,
+      "deferred_steps": 49500,
+      "checked_deferred_steps": 49500,
+      "scalar_steps": 501,
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/long50k-deferred-five-target-20261007-a/9nwy/report.json",
+      "report_sha256": "155dc4ae96b4a52711616cf0ec3e5f8e18255f66d49837da9a92e5f89af99865"
+    }
+  ],
+  "total_deferred_steps": 247500,
+  "total_checked_deferred_steps": 247500,
+  "runtime_identity_sha256": {
+    "spiral_gmx": "a9175d259054638610b1376e606b361379b4c39d2fdd8491a3552fed35fcf6ad",
+    "spiral_libgromacs": "cfe96b91009500bbb9141dda5498ec1bf665550f9f78bb2dfb4eefd6f4a39e66",
+    "spiral_plugin": "fa27b212b9543ce0d0b9f8863b6c58c3dfc69d4cbc1e04050471dffe23cc80e7"
+  }
+}

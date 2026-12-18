@@ -1,0 +1,7 @@
+--- a/src/gromacs/nbnxm/pairlist.cpp
++++ b/src/gromacs/nbnxm/pairlist.cpp
+@@ -3877,2 +3877,2 @@
+-            std::fprintf(stderr, "Spiral-MD GPU search active: %d candidates, %zu i-lists, %zu packed groups\n",
+-                         total, nbl.sci.size(), nbl.cjPacked.size());
++            std::fprintf(stderr, "Spiral-MD GPU search active: %d cells, %d candidates, %zu i-lists, %zu packed groups\n",
++                         grid.numCells(), total, nbl.sci.size(), nbl.cjPacked.size());

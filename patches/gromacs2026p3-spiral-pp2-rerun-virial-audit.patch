@@ -1,0 +1,30 @@
+diff --git a/src/gromacs/mdrun/rerun.cpp b/src/gromacs/mdrun/rerun.cpp
+--- a/src/gromacs/mdrun/rerun.cpp
++++ b/src/gromacs/mdrun/rerun.cpp
+@@ -773,7 +773,9 @@
+             t_vcm*              vcm              = nullptr;
+             SimulationSignaller signaller(&signals, cr_, ms_, doInterSimSignal, doIntraSimSignal);
+ 
+-            int cglo_flags = CGLO_GSTAT | CGLO_ENERGY;
++            const bool auditVirial = std::getenv("SPIRAL_PP2_VIRIAL_AUDIT") != nullptr;
++            int cglo_flags = CGLO_GSTAT | CGLO_ENERGY
++                             | (auditVirial ? CGLO_PRESSURE : 0);
+             compute_globals(gstat,
+                             cr_->commMyGroup,
+                             ir,
+@@ -795,5 +797,15 @@
+                             cglo_flags,
+                             step,
+                             &observablesReducer);
++            if (auditVirial && isMainRank)
++            {
++                std::fprintf(stderr,
++                             "SPIRAL_PP2_FORCE_VIRIAL step=%" PRId64
++                             " %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g\n",
++                             step,
++                             force_vir[0][0], force_vir[0][1], force_vir[0][2],
++                             force_vir[1][0], force_vir[1][1], force_vir[1][2],
++                             force_vir[2][0], force_vir[2][1], force_vir[2][2]);
++            }
+             // Clean up after pre-step use of compute_globals()
+             observablesReducer.markAsReadyToReduce();

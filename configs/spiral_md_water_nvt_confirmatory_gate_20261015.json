@@ -1,0 +1,33 @@
+{
+  "schema": "spiral.md.water-nvt-confirmatory-contract/v1",
+  "created_date": "2026-10-15",
+  "purpose": "Resolve the isolated 10 ps water NVT virial-mean failure without changing the frozen short-dynamics gate.",
+  "source_short_dynamics_state": "/home/ubuntu/spiral-esp-audit/crossclass-short-dynamics-20261015-d/state.json",
+  "source_short_dynamics_state_sha256": "1451af597e74f1985963bedffb78688f86993a64becba1f6b80ca12c7717a0ca",
+  "target": "water",
+  "ensemble": "nvt",
+  "seed_indices": [1, 2, 3],
+  "protocol": {
+    "duration_ps": 100,
+    "nsteps": 50000,
+    "timestep_ps": 0.002,
+    "energy_interval_steps": 100,
+    "expected_samples_per_run": 501,
+    "initial_states": "same byte-identical source coordinate/velocity state within each stock-Spiral pair",
+    "engine_settings": "reuse the frozen stock P4 and Spiral P6 TPRs from the failed 10 ps gate; only nsteps is extended"
+  },
+  "gates": {
+    "absolute_conserved_energy_slope_kj_mol_ps_atom_max": 0.0005,
+    "candidate_baseline_slope_delta_kj_mol_ps_atom_max": 0.0002,
+    "candidate_baseline_temperature_mean_delta_k_max": 5.0,
+    "candidate_baseline_temperature_standardized_delta_max": 1.5,
+    "candidate_baseline_potential_mean_delta_kj_mol_atom_max": 0.01,
+    "candidate_baseline_virial_trace_density_target_mean_delta_kj_mol_nm3_max": 5.0,
+    "candidate_baseline_virial_trace_density_per_seed_standardized_delta_max": 1.5
+  },
+  "decision_vocabulary": {
+    "pass": "WATER_NVT_CONFIRMATORY_PASS",
+    "fail": "WATER_NVT_CONFIRMATORY_FAIL",
+    "note": "A pass resolves the isolated water-NVT short-window virial discrepancy; it does not convert the broader generality status to PASS."
+  }
+}

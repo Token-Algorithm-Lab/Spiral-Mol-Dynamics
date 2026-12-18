@@ -1,0 +1,189 @@
+{
+  "mcp": {
+    "cache_ttl_ms": 300000,
+    "expose_implementation_resources": false,
+    "protocol_version": "2026-07-28",
+    "publication_mode": "public-projection",
+    "server_name": "spiral-fmmg",
+    "skill_uri_prefix": "skill://spiral-fmmg"
+  },
+  "schema": "spiral.fmmg.service-registry.v1",
+  "skills": {
+    "molecule-image-to-smiles": {
+      "execution_class": "cpu-rdkit",
+      "mutating_operations": [
+        "smoke",
+        "validate-transcription"
+      ],
+      "operations": [
+        "describe",
+        "smoke",
+        "validate-transcription",
+        "status"
+      ],
+      "primary_tool": "molecule_image_to_smiles",
+      "service": "chemistry-worker"
+    },
+    "spiral-flowr-generate": {
+      "execution_class": "gpu",
+      "mutating_operations": [
+        "smoke",
+        "generate",
+        "resume",
+        "aggregate"
+      ],
+      "operations": [
+        "describe",
+        "plan",
+        "smoke",
+        "generate",
+        "status",
+        "resume",
+        "aggregate"
+      ],
+      "primary_tool": "spiral_flowr_generate",
+      "service": "flowr-worker"
+    },
+    "spiral-fmmg-chem-screen": {
+      "execution_class": "cpu-rdkit",
+      "mutating_operations": [
+        "smoke",
+        "screen",
+        "resume"
+      ],
+      "operations": [
+        "describe",
+        "plan",
+        "smoke",
+        "screen",
+        "status",
+        "resume"
+      ],
+      "primary_tool": "spiral_fmmg_chem_screen",
+      "service": "chemistry-worker"
+    },
+    "spiral-fmmg-local-gallery": {
+      "execution_class": "cpu-rdkit",
+      "mutating_operations": [
+        "smoke",
+        "build"
+      ],
+      "operations": [
+        "describe",
+        "smoke",
+        "build",
+        "validate",
+        "status"
+      ],
+      "primary_tool": "spiral_fmmg_local_gallery",
+      "service": "report-worker"
+    },
+    "spiral-fmmg-local-lead-optimize": {
+      "execution_class": "cpu-rdkit",
+      "mutating_operations": [
+        "smoke",
+        "optimize"
+      ],
+      "operations": [
+        "describe",
+        "plan",
+        "smoke",
+        "optimize",
+        "status"
+      ],
+      "primary_tool": "spiral_fmmg_local_lead_optimize",
+      "service": "chemistry-worker"
+    },
+    "spiral-fmmg-pbpk": {
+      "execution_class": "cpu-osp",
+      "mutating_operations": [
+        "screen",
+        "simulate",
+        "smoke"
+      ],
+      "operations": [
+        "describe",
+        "smoke",
+        "simulate",
+        "screen",
+        "status"
+      ],
+      "primary_tool": "spiral_fmmg_pbpk",
+      "service": "chemistry-worker"
+    },
+    "spiral-fmmg-target-qualify": {
+      "execution_class": "cpu-structure",
+      "mutating_operations": [
+        "smoke",
+        "qualify"
+      ],
+      "operations": [
+        "describe",
+        "smoke",
+        "validate",
+        "qualify",
+        "status"
+      ],
+      "primary_tool": "spiral_fmmg_target_qualify",
+      "service": "target-worker"
+    },
+    "spiral-schrodinger-glide": {
+      "execution_class": "gpu-licensed",
+      "mutating_operations": [
+        "smoke",
+        "prepare-receptor",
+        "prepare-ligands",
+        "grid",
+        "dock",
+        "collect"
+      ],
+      "operations": [
+        "describe",
+        "smoke",
+        "preflight",
+        "prepare-receptor",
+        "prepare-ligands",
+        "grid",
+        "dock",
+        "collect",
+        "validate-run",
+        "status"
+      ],
+      "primary_tool": "spiral_schrodinger_glide",
+      "service": "glide-worker"
+    },
+    "spiral-fmmg-patent-sar": {
+      "execution_class": "cpu-rdkit",
+      "mutating_operations": [
+        "smoke",
+        "ingest",
+        "analyze-sar"
+      ],
+      "operations": [
+        "describe",
+        "smoke",
+        "ingest",
+        "analyze-sar",
+        "status"
+      ],
+      "primary_tool": "spiral_fmmg_patent_sar",
+      "service": "report-worker"
+    },
+    "spiral-fmmg-admet": {
+      "execution_class": "cpu-admet",
+      "mutating_operations": [
+        "smoke",
+        "predict"
+      ],
+      "operations": [
+        "describe",
+        "smoke",
+        "predict",
+        "status"
+      ],
+      "primary_tool": "spiral_fmmg_admet",
+      "service": "admet-worker"
+    }
+  },
+  "version": "1.2.3"
+}

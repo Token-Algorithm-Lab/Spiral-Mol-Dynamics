@@ -1,0 +1,11 @@
+interface:
+  display_name: "Spiral-MD"
+  short_description: "Run and analyze MD through the Spiral-FMMG MCP"
+  default_prompt: "Use $spiral-md to run the prepared target system and interpret its molecular dynamics."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "spiral-fmmg"
+      description: "Spiral-FMMG job, compute, and artifact service"
+policy:
+  allow_implicit_invocation: true

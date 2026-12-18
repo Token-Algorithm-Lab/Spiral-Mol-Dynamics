@@ -1,0 +1,12 @@
+--- a/pme_solve.cpp
++++ b/pme_solve.cpp
+@@ -493,1 +493,2 @@
+-    real       d1, d2, energy = 0;
++    real       d1, d2;
++    double     energy = 0;
+@@ -599,2 +600,5 @@
+             kxstart = local_offset[XX] + 1;
++            // Energy excludes k=0; the potential used for force gathering must too.
++            p0->re = 0;
++            p0->im = 0;
+             p0++;

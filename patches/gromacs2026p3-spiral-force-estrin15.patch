@@ -1,0 +1,36 @@
+diff --git a/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh b/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh
+--- a/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh
++++ b/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh
+@@ -12,0 +13,23 @@
++__device__ inline float spiralEspShortForceEstrin(const float* force, int count, float x)
++{
++    if (count != 15)
++    {
++        return spiralEspShortPolynomial(force, count, x);
++    }
++
++    const float x2 = x * x;
++    const float x4 = x2 * x2;
++    float h0 = fmaf(x4, force[0], force[4]);
++    float h1 = fmaf(x4, force[1], force[5]);
++    float h2 = fmaf(x4, force[2], force[6]);
++    float h3 = fmaf(x4, force[3], force[7]);
++    h0 = fmaf(x4, h0, force[8]);
++    h1 = fmaf(x4, h1, force[9]);
++    h2 = fmaf(x4, h2, force[10]);
++    h3 = fmaf(x4, h3, force[11]);
++    h0 = fmaf(x4, h0, force[12]);
++    h1 = fmaf(x4, h1, force[13]);
++    h2 = fmaf(x4, h2, force[14]);
++    return fmaf(x, fmaf(x, fmaf(x, h3, h0), h1), h2);
++}
++
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+@@ -647,1 +647,1 @@
+-                                                        + spiralEspShortPolynomial(
++                                                        + spiralEspShortForceEstrin(
+@@ -658,1 +658,1 @@
+-                                                        + spiralEspShortPolynomial(
++                                                        + spiralEspShortForceEstrin(

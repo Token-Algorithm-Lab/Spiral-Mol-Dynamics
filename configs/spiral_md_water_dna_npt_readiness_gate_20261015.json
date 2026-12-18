@@ -1,0 +1,46 @@
+{
+  "schema": "spiral.md.water-dna-npt-readiness-contract/v1",
+  "created_date": "2026-10-15",
+  "scope": "water_dna_common_stock_npt_equilibration_readiness",
+  "source_root": "/home/ubuntu/spiral-esp-audit/crossclass-npt-dynamic-box-20261015-b",
+  "source_state_sha256": "d8070d294835a5111c8588b514b15ed8b6dd553e2ce7a6963a761dda21933a4f",
+  "source_relaxation_receipt_sha256": "157cc097663add17f763ea008b9eadb522730387b1df3d3e11223f4e3a515cd2",
+  "targets": ["water", "dna"],
+  "seeds": [1, 2, 3],
+  "engine": "unmodified GROMACS 2026.3 single precision, stock P4",
+  "source_checkpoint_time_ps": 100.0,
+  "additional_steps": 150000,
+  "continuation_ps": 300.0,
+  "expected_terminal_time_ps": 400.0,
+  "analysis_window_ps": 100.0,
+  "block_ps": 20.0,
+  "source_checkpoint_sha256": {
+    "water-seed-1": "dd60ce87d4d2333c021796a2953c1199e463fcd4a81385d063651c599a05dbe7",
+    "water-seed-2": "6dcbb02624c5cfe358201af21739cb1518795e0f52d9a8c4eea5da610bc499b0",
+    "water-seed-3": "5444d3a41ce6cdc3ec47f5bba8d5e7a6dc2f014e3f3077dcb33fb911217c2168",
+    "dna-seed-1": "73907c3ff6ce2b7e3e4feb891b233d645565dfc86919a6bc163f2ace2d48183c",
+    "dna-seed-2": "14c62583eb20c386e945d79f9028da2bf93b60e0cd3b717616f402e52e66614d",
+    "dna-seed-3": "3ad1dae7f8e1efbb175bd2b48a90401ca87cb9db9b4acc3bd57cf2a74bca04f6"
+  },
+  "gates": {
+    "water": {
+      "absolute_volume_relative_slope_per_ns_max": 0.15,
+      "absolute_density_relative_slope_per_ns_max": 0.15,
+      "absolute_first_last_block_volume_relative_delta_max": 0.015,
+      "absolute_first_last_block_density_relative_delta_max": 0.015,
+      "three_seed_pressure_target_mean_delta_bar_max": 75.0
+    },
+    "dna": {
+      "absolute_volume_relative_slope_per_ns_max": 0.10,
+      "absolute_density_relative_slope_per_ns_max": 0.10,
+      "absolute_first_last_block_volume_relative_delta_max": 0.01,
+      "absolute_first_last_block_density_relative_delta_max": 0.01,
+      "three_seed_pressure_target_mean_delta_bar_max": 50.0
+    }
+  },
+  "decision": {
+    "pass": "WATER_DNA_NPT_READY_FOR_PAIRED_FORK",
+    "fail": "WATER_DNA_NPT_NOT_READY",
+    "rule": "Every per-seed stationarity check and both target-level pressure checks must pass before paired production."
+  }
+}

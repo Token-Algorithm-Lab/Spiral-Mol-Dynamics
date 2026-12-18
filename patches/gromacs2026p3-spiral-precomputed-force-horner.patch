@@ -1,0 +1,47 @@
+diff --git a/src/gromacs/nbnxm/gpu_types_common.h b/src/gromacs/nbnxm/gpu_types_common.h
+--- a/src/gromacs/nbnxm/gpu_types_common.h
++++ b/src/gromacs/nbnxm/gpu_types_common.h
+@@ -238,5 +238,6 @@
+     bool spiralEspEnabled = false;
+     int spiralEspEnergyCount = 0;
+     float spiralEspEnergy[32] = {};
++    float spiralEspForce[32] = {};
+     float spiralEspInvCutoff = 0;
+     float spiralEspSelf = 0;
+diff --git a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+--- a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
++++ b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+@@ -251,10 +251,12 @@
+         {
+             throw std::runtime_error("Spiral PSWF short-range coefficient generation failed");
+         }
+ 
+         nbp->spiralEspEnergyCount = energy.size();
+         for (std::size_t k = 0; k < energy.size(); ++k)
+         {
+             nbp->spiralEspEnergy[k] = energy[k];
++            nbp->spiralEspForce[k] =
++                    static_cast<float>((static_cast<int>(energy.size()) - 2 - static_cast<int>(k)) * energy[k]);
+         }
+         nbp->spiralEspInvCutoff = 1 / ic.coulomb.cutoff;
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+@@ -644,6 +644,6 @@
+                                           * (nbparam.spiralEspEnabled
+                                                      ? (int_bit
+-                                                        + spiralEspShortEnergyForce(
+-                                                                nbparam.spiralEspEnergy,
++                                                        + spiralEspShortPolynomial(
++                                                                nbparam.spiralEspForce,
+                                                                 nbparam.spiralEspEnergyCount,
+                                                                 r2 * inv_r * nbparam.spiralEspInvCutoff))
+@@ -655,6 +655,6 @@
+                                           * (nbparam.spiralEspEnabled
+                                                      ? (int_bit
+-                                                        + spiralEspShortEnergyForce(
+-                                                                nbparam.spiralEspEnergy,
++                                                        + spiralEspShortPolynomial(
++                                                                nbparam.spiralEspForce,
+                                                                 nbparam.spiralEspEnergyCount,
+                                                                 r2 * inv_r * nbparam.spiralEspInvCutoff))

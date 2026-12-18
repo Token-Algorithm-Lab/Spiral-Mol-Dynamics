@@ -1,0 +1,56 @@
+{
+  "schema": "spiral.md.crossclass-npt-dynamic-box-contract/v1",
+  "created_date": "2026-10-15",
+  "scope": "cross_class_npt_dynamic_box",
+  "targets": ["water", "dna", "membrane"],
+  "source_static_receipt_sha256": "f9b18bb5d10ffd90098cd1d6f54443611a564b22dc6fe50b9484da1fb45d049a",
+  "source_seed_state": "/home/ubuntu/spiral-esp-audit/crossclass-multiframe-20261015-b/state.json",
+  "seed_indices": [1, 2, 3],
+  "common_equilibration": {
+    "engine": "unmodified GROMACS 2026.3 single precision, stock P4",
+    "ensemble": "NPT",
+    "duration_ps": 100.0,
+    "steps": 50000,
+    "purpose": "Create one common terminal checkpoint per source seed before the paired fork."
+  },
+  "paired_production": {
+    "duration_ps": 100.0,
+    "steps": 50000,
+    "timestep_ps": 0.002,
+    "energy_interval_steps": 100,
+    "neighbor_interval_steps": 100,
+    "temperature_k": 300.0,
+    "thermostat": "v-rescale, tau_t=0.1 ps",
+    "barostat": "C-rescale, tau_p=5 ps, ref_p=1 bar, compressibility=4.5e-5 bar^-1",
+    "pressure_coupling": {
+      "water": "isotropic",
+      "dna": "isotropic",
+      "membrane": "semiisotropic"
+    },
+    "same_pair_initial_state": "byte-identical coordinates, velocities and box from the common stock-equilibration terminal GRO",
+    "expected_samples_per_run": 501
+  },
+  "candidate": {"pme_order": 6, "fourier_spacing_nm": 0.16, "ewald_rtol": 1e-5},
+  "baseline": {"pme_order": 4, "fourier_spacing_nm": 0.04, "ewald_rtol": 1e-6},
+  "gates": {
+    "absolute_conserved_energy_slope_kj_mol_ps_atom_max": 0.0005,
+    "candidate_baseline_slope_delta_kj_mol_ps_atom_max": 0.0002,
+    "candidate_baseline_temperature_mean_delta_k_max": 5.0,
+    "candidate_baseline_temperature_standardized_delta_max": 1.5,
+    "candidate_baseline_potential_mean_delta_kj_mol_atom_max": 0.01,
+    "candidate_baseline_density_relative_mean_delta_max": 0.005,
+    "candidate_baseline_volume_relative_mean_delta_max": 0.005,
+    "candidate_baseline_pressure_standardized_delta_max": 1.5,
+    "candidate_baseline_pressure_target_mean_delta_bar_max": 100.0,
+    "required_seed_pairs_per_target": 3
+  },
+  "decision": {
+    "pass": "NPT_DYNAMIC_BOX_PASS",
+    "fail": "NPT_DYNAMIC_BOX_FAIL",
+    "limitations": [
+      "This is a 100 ps engineering dynamic-box gate, not converged NPT thermodynamics.",
+      "Pressure is scored with a scale-aware standardized difference and a target-level three-seed mean, not a single short-run instantaneous threshold.",
+      "The source seeds remain branches of one prepared state per target; passing does not issue GENERALITY_PASS."
+    ]
+  }
+}

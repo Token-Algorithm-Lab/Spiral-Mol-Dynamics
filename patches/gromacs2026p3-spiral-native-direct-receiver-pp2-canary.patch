@@ -1,0 +1,31 @@
+diff --git a/src/gromacs/ewald/native_resident_hooks.h b/src/gromacs/ewald/native_resident_hooks.h
+--- a/src/gromacs/ewald/native_resident_hooks.h
++++ b/src/gromacs/ewald/native_resident_hooks.h
+@@ -155,13 +155,19 @@ static void spiralNativeStart(gmx_pme_t* pme,
+     }
+     if(s.stream!=gpu->archSpecific->pmeStream_.stream())throw std::runtime_error("Native ESP stream changed");
+     if(direct){
+-        if(!GMX_THREAD_MPI || !receiver || receiver->ppCommNumRanksSendingParticles()!=1)
+-            throw std::runtime_error("Native ESP direct communication requires thread-MPI and one PP sender");
+-        auto received=receiver->receivePpCoordinateSendEvent(0);
+-        const int senderIndex=std::get<0>(received);
+-        auto* coordinatesReady=std::get<1>(received);
+-        if(senderIndex<0 || !coordinatesReady)
+-            throw std::runtime_error("Native ESP direct coordinate event missing");
+-        coordinatesReady->enqueueWaitEvent(gpu->archSpecific->pmeStream_);
++        if(!GMX_THREAD_MPI || !receiver)
++            throw std::runtime_error("Native ESP direct communication requires thread-MPI receiver");
++        const int senders=receiver->ppCommNumRanksSendingParticles();
++        if(senders<1 || senders>2)
++            throw std::runtime_error("Native ESP PP2 canary supports one or two nonempty PP senders");
++        if(s.count==0)std::fprintf(stderr,"SPIRAL_NATIVE_PP_SENDERS count=%d\n",senders);
++        for(int i=0;i<senders;++i){
++            auto received=receiver->receivePpCoordinateSendEvent(i);
++            const int senderIndex=std::get<0>(received);
++            auto* coordinatesReady=std::get<1>(received);
++            if(senderIndex<0 || !coordinatesReady)
++                throw std::runtime_error("Native ESP direct coordinate event missing");
++            coordinatesReady->enqueueWaitEvent(gpu->archSpecific->pmeStream_);
++        }
+     }
+     if(ready)ready->enqueueWaitEvent(gpu->archSpecific->pmeStream_);

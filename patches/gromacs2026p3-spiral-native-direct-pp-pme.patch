@@ -1,0 +1,11 @@
+diff --git a/src/gromacs/ewald/native_resident_hooks.h b/src/gromacs/ewald/native_resident_hooks.h
+--- a/src/gromacs/ewald/native_resident_hooks.h
++++ b/src/gromacs/ewald/native_resident_hooks.h
+@@ -87,7 +87,7 @@ static void spiralNativeStart(gmx_pme_t* pme,GpuEventSynchronizer* ready,bool dir
+     auto& s=nativeEsp;auto* gpu=pme->gpu;auto& k=*gpu->kernelParams;
+     if(s.deferredReadback && !s.stageTiming)spiralNativePollReadbacks(false);
+-    if(s.owner!=pme || (!ready && pme->bPPnode) || direct || graph || pme->nnodes!=1 || pme->nthread!=1
++    if(s.owner!=pme || (!ready && pme->bPPnode) || graph || pme->nnodes!=1 || pme->nthread!=1
+        || pme->bFEP || pme->doLJ
+        || (spiralNativeGeneralRequested() ? (k.atoms.nAtoms<1 || k.atoms.nAtoms>500000)
+                                           : k.atoms.nAtoms!=116766)

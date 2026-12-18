@@ -1,0 +1,283 @@
+{
+  "schema": "spiral-md.2026p3-clean-rebuild-five-target.v1",
+  "created_utc": "2026-10-11T03:51:48.444664+00:00",
+  "scope": "clean GROMACS 2026.3 tarball plus 19-file overlay; one V100 PCIe; 15 static frames; five ABBA targets",
+  "status": "FIVE_TARGET_REBUILD_VALIDATED",
+  "source_identity": {
+    "upstream_tar_sha256": "1094b7bbc6a3960223827114626657110b40096cdf9598a727935fc84ebf8aa0",
+    "source_overlay_tar_sha256": "8bad767c86c91e1eec5e4284789ff7ce247aec60abd5e75c84aa0a90bff2be10",
+    "plugin_source_tar_sha256": "ca404ac29c7b30458c8fedc2b81d421543b753bc625273e63fdbe8c8d31dabf9",
+    "gmx_sha256": "a9175d259054638610b1376e606b361379b4c39d2fdd8491a3552fed35fcf6ad",
+    "libgromacs_sha256": "0c1aa3d5204e6a60ec17b9fd77b155851c8d9d7c0b60dce791d4a16b2194a88b",
+    "plugin_sha256": "d35f425643357c504329d243148cf2fb2eb7c7710ccbd1bed1f816aec9b4b5b5"
+  },
+  "static_frame_count": 15,
+  "nominal_static_pass_count": 14,
+  "engineering_static_pass_count": 15,
+  "geometric_mean_spiral_over_stock": 1.6854935305672218,
+  "minimum_ratio": 1.4812087479066103,
+  "maximum_ratio": 2.3076778909227214,
+  "rows": [
+    {
+      "target": "1S3V",
+      "stock_ns_per_day": 126.10300000000001,
+      "spiral_ns_per_day": 191.6355,
+      "spiral_over_stock": 1.519674393154802,
+      "within_arm_range_percent": {
+        "stock": 0.10467633601103128,
+        "spiral": 0.1038429727268759
+      },
+      "static_frames": [
+        {
+          "seed": 1,
+          "nonwater_force_relative_l2": 1.7917019855164182e-05,
+          "energy_relative_abs_error": 4.658080922280404e-09,
+          "virial_error_density_kj_mol_nm3": 0.0021118425393877017,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "b970471eaf65ec80fd6620c14f13d4bb66a6bbc9cc15f6ec4007531f809fe8a4"
+        },
+        {
+          "seed": 2,
+          "nonwater_force_relative_l2": 1.619340912018265e-05,
+          "energy_relative_abs_error": 3.15528397924938e-07,
+          "virial_error_density_kj_mol_nm3": 0.0011630849120140296,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "164c316c942cf058d98e0123c65124fd23336ae870de00e69f0b92f18f2c7e1c"
+        },
+        {
+          "seed": 3,
+          "nonwater_force_relative_l2": 1.780001754513881e-05,
+          "energy_relative_abs_error": 3.776776788797458e-07,
+          "virial_error_density_kj_mol_nm3": 0.001730294869589252,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "73ae41ee528a922f7daa9af4ea43a891f29dbe73be0a70dcdaf39b74dbf186ba"
+        }
+      ],
+      "deferred_steps_per_spiral_arm": 9900,
+      "checked_deferred_steps_per_spiral_arm": 9900,
+      "benchmark_report_sha256": "0eda2c02880b9e7d8d327de0a884a5de69b7f0306eaf3b38235c638108dc2125"
+    },
+    {
+      "target": "3PTB",
+      "stock_ns_per_day": 128.558,
+      "spiral_ns_per_day": 205.755,
+      "spiral_over_stock": 1.600483828310957,
+      "within_arm_range_percent": {
+        "stock": 0.021780052583263265,
+        "spiral": 0.3275740565235385
+      },
+      "static_frames": [
+        {
+          "seed": 1,
+          "nonwater_force_relative_l2": 1.7551590900730885e-05,
+          "energy_relative_abs_error": 7.928878688969407e-07,
+          "virial_error_density_kj_mol_nm3": 0.0022977835558813673,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "644ae45afa89419106d65df62df363825a0e9cd9840f0baa9ceee0c51e3b15fa"
+        },
+        {
+          "seed": 2,
+          "nonwater_force_relative_l2": 1.7959516732044467e-05,
+          "energy_relative_abs_error": 4.1815766013832494e-07,
+          "virial_error_density_kj_mol_nm3": 0.0023971809103446105,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "cf55868050b524b87048f7feb3f0decef8eb584bf7a6c7f0b875565b1669ed4a"
+        },
+        {
+          "seed": 3,
+          "nonwater_force_relative_l2": 1.886732514173159e-05,
+          "energy_relative_abs_error": 1.7884986543100813e-06,
+          "virial_error_density_kj_mol_nm3": 0.0016808551056608364,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "9a4c4a16bf6c614441c4d760ab2a8dc08f563288a5f73e0c7fdab9480f675348"
+        }
+      ],
+      "deferred_steps_per_spiral_arm": 9900,
+      "checked_deferred_steps_per_spiral_arm": 9900,
+      "benchmark_report_sha256": "e40d87e113fd4a422678356947c05136f7d89c285377796dd44c1d530196791a"
+    },
+    {
+      "target": "1OF6",
+      "stock_ns_per_day": 81.208,
+      "spiral_ns_per_day": 120.286,
+      "spiral_over_stock": 1.4812087479066103,
+      "within_arm_range_percent": {
+        "stock": 0.12806620037434638,
+        "spiral": 0.21448880168931528
+      },
+      "static_frames": [
+        {
+          "seed": 1,
+          "nonwater_force_relative_l2": 1.9039405590197653e-05,
+          "energy_relative_abs_error": 1.3596928243274175e-06,
+          "virial_error_density_kj_mol_nm3": 0.0015481914117502365,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "786880eec0e1fc18bea8054a708e76c08f1564350bdb745be3b93d1d36d43887"
+        },
+        {
+          "seed": 2,
+          "nonwater_force_relative_l2": 1.9639891370630274e-05,
+          "energy_relative_abs_error": 3.872734206489071e-07,
+          "virial_error_density_kj_mol_nm3": 0.0032410817474957483,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "a6fddf868cb64d296d534be9e6ed8a4223118afcfab14189b0e8318457a75561"
+        },
+        {
+          "seed": 3,
+          "nonwater_force_relative_l2": 1.9597363002426433e-05,
+          "energy_relative_abs_error": 9.469903466314007e-07,
+          "virial_error_density_kj_mol_nm3": 0.0011334737826640892,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "c647a34f4a2682e6998d1b85cefc7bbbefa5e6ce14c6fa70143744ec803e0434"
+        }
+      ],
+      "deferred_steps_per_spiral_arm": 9900,
+      "checked_deferred_steps_per_spiral_arm": 9900,
+      "benchmark_report_sha256": "9c9bb77d568938b2dfb34464819de2ff6ec25129a90732724763c617ff43ab1f"
+    },
+    {
+      "target": "1HSG",
+      "stock_ns_per_day": 109.5475,
+      "spiral_ns_per_day": 179.244,
+      "spiral_over_stock": 1.6362217302996418,
+      "within_arm_range_percent": {
+        "stock": 0.19808758757617742,
+        "spiral": 0.16848541652720364
+      },
+      "static_frames": [
+        {
+          "seed": 1,
+          "nonwater_force_relative_l2": 1.8198669303735574e-05,
+          "energy_relative_abs_error": 6.466354301629006e-07,
+          "virial_error_density_kj_mol_nm3": 0.0017986155403809485,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "47995095fed787535b345028c5fb974a1c6014581ac95dd9ba000c77eddbabf2"
+        },
+        {
+          "seed": 2,
+          "nonwater_force_relative_l2": 1.9166738234056733e-05,
+          "energy_relative_abs_error": 2.866335913788466e-06,
+          "virial_error_density_kj_mol_nm3": 0.002108825157625838,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "b82e99edbb92f554b1f2cc406e9627fb746c285199d26ee0c39a71ddea75549a"
+        },
+        {
+          "seed": 3,
+          "nonwater_force_relative_l2": 1.9244685037203067e-05,
+          "energy_relative_abs_error": 5.2375140710801114e-08,
+          "virial_error_density_kj_mol_nm3": 0.003137082219128966,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "c43e6fc5d650741a74632737a490c5ee1f58016f3183ff08c3bb62506438921b"
+        }
+      ],
+      "deferred_steps_per_spiral_arm": 9900,
+      "checked_deferred_steps_per_spiral_arm": 9900,
+      "benchmark_report_sha256": "bb27fbe5eb1b0cb30bf9f4b53957e38b294f205171e9c51d3ad78c1f1ea5cf4c"
+    },
+    {
+      "target": "9NWY",
+      "stock_ns_per_day": 24.0105,
+      "spiral_ns_per_day": 55.408500000000004,
+      "spiral_over_stock": 2.3076778909227214,
+      "within_arm_range_percent": {
+        "stock": 0.00416484454716757,
+        "spiral": 0.001804777245364284
+      },
+      "static_frames": [
+        {
+          "seed": 1,
+          "nonwater_force_relative_l2": 2.089680639003299e-05,
+          "energy_relative_abs_error": 1.8530218868603884e-06,
+          "virial_error_density_kj_mol_nm3": 0.004823237181558203,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "7d787d77dec78840847c831ba9c524f74132b82e7fc85b7342aac03aee08e097"
+        },
+        {
+          "seed": 2,
+          "nonwater_force_relative_l2": 2.051640865344213e-05,
+          "energy_relative_abs_error": 1.076061553413501e-06,
+          "virial_error_density_kj_mol_nm3": 0.0029516837735224224,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": true
+          },
+          "report_sha256": "89a7e760c50b5e87d5b3788a697379c9ad09a70101eb37e457ab1f642dd0cfdf"
+        },
+        {
+          "seed": 3,
+          "nonwater_force_relative_l2": 2.072339212561904e-05,
+          "energy_relative_abs_error": 1.1204091810016014e-06,
+          "virial_error_density_kj_mol_nm3": 0.0051787487075059,
+          "nominal_gates": {
+            "force_relative_l2": true,
+            "energy_relative_abs_error": true,
+            "virial_error_density": false
+          },
+          "report_sha256": "a4a83839776665181d2506d1d45a97b54d7556fb35a1d480fb351a4cafea13df"
+        }
+      ],
+      "deferred_steps_per_spiral_arm": 9900,
+      "checked_deferred_steps_per_spiral_arm": 9900,
+      "benchmark_report_sha256": "20ea4ad12919f0ae0f576ec220c35d321ce80b2d002a4f067aa1a8565f6c2d2e"
+    }
+  ],
+  "limitations": [
+    "New build was validated on one V100 PCIe host and the frozen five-target workload only.",
+    "Both arms used independently error-qualified settings, not the same TPR.",
+    "Two 10,000-step timing repeats per arm do not establish a broad confidence interval.",
+    "Long-time ensemble equivalence and other GPU architectures are not certified by this gate."
+  ]
+}

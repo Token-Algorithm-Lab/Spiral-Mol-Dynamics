@@ -1,0 +1,19 @@
+{
+  "schema": "spiral.gpu-conservative-short-ab-input/v1",
+  "scope": "1UOU same-frame GPU nonbonded, CPU PME",
+  "frame_sha256": "8d9aac6d6de5de047c10a9e94c3a86ea1376ab21f58d5e2d7db130744472b4cf",
+  "engines": {
+    "old": {
+      "binary_sha256": "c6b40a14ae990f290a36a046030198681b507c20465d37ce07fee88a9b685e3c",
+      "library_sha256": "b0a9c7513f0ada762ee6b50c7579270c35fd640e4c7f2b4f8a34dc1b38bc9d14",
+      "kernel_sha256": "bbfc0cafe48fd9226785fe0cafb952a97152c67cad9530c0ff1186b3720b3993",
+      "helper_sha256": "17109c73d235cffee5d4cceadaae5d59f293276dc2f0ee6cd0b58b83f42fa5cd"
+    },
+    "conservative": {
+      "binary_sha256": "c6b40a14ae990f290a36a046030198681b507c20465d37ce07fee88a9b685e3c",
+      "library_sha256": "f04380a0c6a15eb6100fbc580014d20996ad80749f102c3db7d72656bd7a38a5",
+      "kernel_sha256": "6310320b14cb0c116213c4aa733e696002e1ca3758dbff389b61e2a218b59296",
+      "helper_sha256": "c9b7615c37e9998642d0a29e68767873504f66f2e847432567262d973d03e269"
+    }
+  }
+}

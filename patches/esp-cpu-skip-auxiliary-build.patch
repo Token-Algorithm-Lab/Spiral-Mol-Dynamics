@@ -1,0 +1,19 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1017,6 +1017,9 @@
+ include(gmxTestImageMagick)
+ GMX_TEST_IMAGEMAGICK(IMAGE_CONVERT_POSSIBLE)
+ add_subdirectory(share)
+-add_subdirectory(scripts)
++option(SPIRAL_SKIP_AUXILIARY_DIRS "Skip auxiliary scripts and docs in CPU reference build" OFF)
++if(NOT SPIRAL_SKIP_AUXILIARY_DIRS)
++    add_subdirectory(scripts)
++endif()
+ add_subdirectory(api)
+ add_subdirectory(src)
+@@ -1032,1 +1035,3 @@
+-add_subdirectory(docs)
++if(NOT SPIRAL_SKIP_AUXILIARY_DIRS)
++    add_subdirectory(docs)
++endif()

@@ -1,0 +1,31 @@
+--- a/src/gromacs/mdrun/runner.cpp
++++ b/src/gromacs/mdrun/runner.cpp
+@@ -1384,10 +1384,17 @@
+     try
+     {
+         const bool haveFrozenAtoms = inputrecFrozenAtoms(inputrec.get());
++        const int  numPmeRanksForUpdate =
++                domdecOptions.numPmeRanks > 0 ? domdecOptions.numPmeRanks : 0;
++        // A PP1+PME1 layout has DD atom ordering for PME communication, but
++        // no spatial decomposition of the PP workload or constraints.
++        const bool havePPDomainDecompositionForUpdate =
++                useDomainDecomposition
++                && (mpiCommSimulation.size() - numPmeRanksForUpdate) > 1;
+ 
+         useGpuForUpdate = decideWhetherToUseGpuForUpdate(
+-                useDomainDecomposition,
++                havePPDomainDecompositionForUpdate,
+                 updateGroups.useUpdateGroups(),
+                 pmeRunMode,
+                 domdecOptions.numPmeRanks > 0,
+--- a/src/gromacs/mdrun/md.cpp
++++ b/src/gromacs/mdrun/md.cpp
+@@ -427,7 +427,7 @@
+     // TODO: the assertions below should be handled by UpdateConstraintsBuilder.
+     if (useGpuForUpdate)
+     {
+-        GMX_RELEASE_ASSERT(!haveDDAtomOrdering(*cr_) || ddUsesUpdateGroups(*cr_->dd)
++        GMX_RELEASE_ASSERT(!havePPDomainDecomposition(cr_->dd) || ddUsesUpdateGroups(*cr_->dd)
+                                    || constr_ == nullptr || constr_->numConstraintsTotal() == 0,
+                            "Constraints in domain decomposition are only supported with update "
+                            "groups if using GPU update.\n");

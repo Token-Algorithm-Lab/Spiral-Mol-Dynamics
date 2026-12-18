@@ -1,0 +1,150 @@
+diff --git a/src/gromacs/mdrun/md.cpp b/src/gromacs/mdrun/md.cpp
+index 525686f..23cda54 100644
+--- a/src/gromacs/mdrun/md.cpp
++++ b/src/gromacs/mdrun/md.cpp
+@@ -41,6 +41,7 @@
+ #include "gmxpre.h"
+ 
+ #include <cinttypes>
++#include <chrono>
+ #include <cmath>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -184,6 +185,110 @@ struct pme_load_balancing_t;
+ 
+ using gmx::SimulationSignaller;
+ 
++namespace
++{
++
++enum class SpiralVelocityWaitCallsite
++{
++    SearchStepTop = 0,
++    OutputCheckpoint,
++    GlobalsHalfStepKineticEnergy,
++    Count
++};
++
++const char* spiralVelocityWaitCallsiteName(SpiralVelocityWaitCallsite callsite)
++{
++    switch (callsite)
++    {
++        case SpiralVelocityWaitCallsite::SearchStepTop: return "search_step_top";
++        case SpiralVelocityWaitCallsite::OutputCheckpoint: return "output_checkpoint";
++        case SpiralVelocityWaitCallsite::GlobalsHalfStepKineticEnergy:
++            return "globals_half_step_kinetic_energy";
++        case SpiralVelocityWaitCallsite::Count: break;
++    }
++    return "unknown";
++}
++
++class SpiralVelocityWaitCallsiteTrace
++{
++public:
++    SpiralVelocityWaitCallsiteTrace() :
++        enabled_(std::getenv("GMX_SPIRAL_TRACE_VELOCITY_CALLSITE") != nullptr)
++    {
++    }
++
++    ~SpiralVelocityWaitCallsiteTrace()
++    {
++        if (!enabled_)
++        {
++            return;
++        }
++
++        std::fprintf(stderr, "SPIRAL_VELOCITY_CALLSITE_SUMMARY_BEGIN\n");
++        for (int i = 0; i < static_cast<int>(SpiralVelocityWaitCallsite::Count); i++)
++        {
++            std::fprintf(stderr,
++                         "SPIRAL_VELOCITY_CALLSITE kind=%s count=%lld seconds=%.9f\n",
++                         spiralVelocityWaitCallsiteName(static_cast<SpiralVelocityWaitCallsite>(i)),
++                         counts_[i],
++                         seconds_[i]);
++        }
++        std::fprintf(stderr, "SPIRAL_VELOCITY_CALLSITE_SUMMARY_END\n");
++    }
++
++    bool enabled() const { return enabled_; }
++
++    void record(SpiralVelocityWaitCallsite callsite, double seconds)
++    {
++        const int i = static_cast<int>(callsite);
++        counts_[i]++;
++        seconds_[i] += seconds;
++    }
++
++private:
++    bool enabled_;
++    std::array<long long, static_cast<int>(SpiralVelocityWaitCallsite::Count)> counts_  = {};
++    std::array<double, static_cast<int>(SpiralVelocityWaitCallsite::Count)>    seconds_ = {};
++};
++
++SpiralVelocityWaitCallsiteTrace& spiralVelocityWaitCallsiteTrace()
++{
++    static SpiralVelocityWaitCallsiteTrace trace;
++    return trace;
++}
++
++double spiralVelocityWaitNow()
++{
++    using clock = std::chrono::steady_clock;
++    return std::chrono::duration<double>(clock::now().time_since_epoch()).count();
++}
++
++class SpiralVelocityWaitCallsiteScope
++{
++public:
++    explicit SpiralVelocityWaitCallsiteScope(SpiralVelocityWaitCallsite callsite) :
++        callsite_(callsite),
++        enabled_(spiralVelocityWaitCallsiteTrace().enabled()),
++        start_(enabled_ ? spiralVelocityWaitNow() : 0.0)
++    {
++    }
++
++    ~SpiralVelocityWaitCallsiteScope()
++    {
++        if (enabled_)
++        {
++            spiralVelocityWaitCallsiteTrace().record(callsite_, spiralVelocityWaitNow() - start_);
++        }
++    }
++
++private:
++    SpiralVelocityWaitCallsite callsite_;
++    bool                       enabled_;
++    double                     start_;
++};
++
++} // namespace
++
+ void gmx::LegacySimulator::do_md()
+ {
+     // TODO Historically, the EM and MD "integrators" used different
+@@ -959,6 +1064,8 @@ void gmx::LegacySimulator::do_md()
+             stateGpu->copyCoordinatesFromGpu(state_->x, AtomLocality::Local);
+             if (!spiralSkipNsVelocityD2H)
+             {
++                SpiralVelocityWaitCallsiteScope spiralVelocityWaitScope(
++                        SpiralVelocityWaitCallsite::SearchStepTop);
+                 stateGpu->waitVelocitiesReadyOnHost(AtomLocality::Local);
+             }
+             stateGpu->waitCoordinatesReadyOnHost(AtomLocality::Local);
+@@ -1385,6 +1492,8 @@ void gmx::LegacySimulator::do_md()
+                 && (do_per_step(step, ir->nstvout) || checkpointHandler->isCheckpointingStep()))
+             {
+                 stateGpu->copyVelocitiesFromGpu(state_->v, AtomLocality::Local);
++                SpiralVelocityWaitCallsiteScope spiralVelocityWaitScope(
++                        SpiralVelocityWaitCallsite::OutputCheckpoint);
+                 stateGpu->waitVelocitiesReadyOnHost(AtomLocality::Local);
+             }
+             // Copy forces for the output if the forces were reduced on the GPU (not the case on virial steps)
+@@ -1783,6 +1892,8 @@ void gmx::LegacySimulator::do_md()
+                 if (bGStat || needHalfStepKineticEnergy || bDoReplEx)
+                 {
+                     stateGpu->copyVelocitiesFromGpu(state_->v, AtomLocality::Local);
++                    SpiralVelocityWaitCallsiteScope spiralVelocityWaitScope(
++                            SpiralVelocityWaitCallsite::GlobalsHalfStepKineticEnergy);
+                     stateGpu->waitVelocitiesReadyOnHost(AtomLocality::Local);
+                 }
+             }

@@ -1,0 +1,43 @@
+{
+  "schema": "spiral.md.water-npt-confirmatory-contract/v3",
+  "created_date": "2026-10-15",
+  "scope": "water_500ps_npt_three_seed_ensemble_confirmation",
+  "source_failed_state_sha256": "709c6fcf5f9ded4202395536ac24b12fc7935b918995485fd2444f1d6abdfd9c",
+  "source_failed_status": "WATER_DNA_NPT_PAIRED_FAIL",
+  "reason": "The 100 ps water pairs passed pressure, density, volume and temperature but produced unstable per-seed slope estimates and one marginal potential-mean exceedance. This longer gate uses the three-seed ensemble as the statistical unit for distributional observables while retaining a per-run absolute stability gate.",
+  "seeds": [1, 2, 3],
+  "tpr_sha256": {
+    "seed-1": {"stock": "b602e6171e26699fdd78ee527075b0bc491e51288dfba526af0978e26654ed69", "spiral": "ea4e5166971b28bb1edbb8656dbbb6c492802ebbfb0820adb9a5050d32c895d0"},
+    "seed-2": {"stock": "b0e19c9a432a4970469356a33ceb3a6381ee89c9230dadbe35f4efed98877965", "spiral": "ae9d67ee19020d83ff287d5fd3862d6257b31a40d0e2814edb6668e972fcf723"},
+    "seed-3": {"stock": "463509b2c5ed56e732d69f8fb2dc760c19571d70355f76e673ee411a405b2f5a", "spiral": "91853545b36e95758edc89939f7ed53fa249f1aeee24506ac60e600e02aefdb2"}
+  },
+  "production": {"duration_ps": 500.0, "steps": 250000, "expected_energy_samples": 2501},
+  "candidate": {
+    "core_sha256": "f08d238c9ed433a26b0ff0c1b1f67c302b1661f166d4344342b7e6db833b15e6",
+    "pairlist_plugin_sha256": "611551e606c09855e1f6536af6e7dd341fde0c875ba4be325e9084461430b9e1",
+    "build_receipt_sha256": "38b2aa56aa01f10aaba664c9f86a8e795ad8f3cefa45a8beb462c7e683cbd286",
+    "step_contract": "SPIRAL_GPU_BENCHMARK_STEPS=250000",
+    "translation_units": ["pme.cpp", "pme_gpu.cpp"]
+  },
+  "gates": {
+    "per_run_absolute_conserved_energy_slope_kj_mol_ps_atom_max": 0.0005,
+    "three_seed_mean_slope_delta_kj_mol_ps_atom_max": 0.0002,
+    "three_seed_temperature_mean_delta_k_max": 5.0,
+    "three_seed_temperature_standardized_delta_max": 1.5,
+    "three_seed_potential_mean_delta_kj_mol_atom_max": 0.01,
+    "three_seed_density_relative_mean_delta_max": 0.005,
+    "three_seed_volume_relative_mean_delta_max": 0.005,
+    "three_seed_pressure_standardized_delta_max": 1.5,
+    "three_seed_pressure_target_delta_bar_max": 75.0,
+    "three_seed_candidate_baseline_pressure_delta_bar_max": 75.0
+  },
+  "decision": {
+    "pass": "WATER_NPT_CONFIRMATORY_PASS",
+    "fail": "WATER_NPT_CONFIRMATORY_FAIL",
+    "limitation": "This resolves the declared small-water-box short-NPT sampling question; it is not converged bulk-water thermodynamics."
+  },
+  "supersedes": {
+    "contract": "spiral_md_water_npt_confirmatory_500ps_gate_20261015_v2.json",
+    "reason": "The v2 build replaced only pme.cpp, leaving pme_gpu.cpp compiled against the old 50000-step runtime contract."
+  }
+}

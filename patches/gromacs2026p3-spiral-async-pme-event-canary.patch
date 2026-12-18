@@ -1,0 +1,78 @@
+diff --git a/src/gromacs/ewald/pme_pp_comm_gpu_impl.h b/src/gromacs/ewald/pme_pp_comm_gpu_impl.h
+--- a/src/gromacs/ewald/pme_pp_comm_gpu_impl.h
++++ b/src/gromacs/ewald/pme_pp_comm_gpu_impl.h
+@@ -210,3 +210,8 @@ private:
+     GpuEventSynchronizer pmeCoordinatesSynchronizer_;
++    // Keep the event pointer message alive until the PME rank receives it.
++    GpuEventSynchronizer* spiralEventSyncPtr_ = nullptr;
++    MPI_Request spiralEventSendRequest_ = MPI_REQUEST_NULL;
++    bool spiralEventSendActive_ = false;
++    bool spiralAsyncPmeEvent_ = false;
+     //! Event recorded by remote PME task when forces have been transferred
+     GpuEventSynchronizer* remotePmeForceSendEvent_;
+diff --git a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp
+--- a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp
++++ b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp
+@@ -88,9 +88,16 @@ PmePpCommGpu::Impl::Impl(MPI_Comm                    comm,
+ {
+     stageLibMpiGpuCpuComm_ = (std::getenv("GMX_DISABLE_STAGED_GPU_TO_CPU_PMEPP_COMM") == nullptr);
++    spiralAsyncPmeEvent_ = (std::getenv("SPIRAL_GPU_ASYNC_PME_EVENT") != nullptr);
+ }
+ 
+ PmePpCommGpu::Impl::~Impl()
+ {
++#if GMX_MPI
++    if (spiralEventSendActive_)
++    {
++        MPI_Wait(&spiralEventSendRequest_, MPI_STATUS_IGNORE);
++    }
++#endif
+     try
+     {
+         freeDeviceBuffer(&d_pmeForces_);
+@@ -173,5 +180,13 @@ void PmePpCommGpu::Impl::receiveForceFromPmePeerToPeer(bool receivePmeForceToGpu)
+     // Spin until PME rank sets flag
+     while (!(remotePmeForceSendEventRecorded_->load(std::memory_order_acquire))) {}
+ 
++#if GMX_MPI
++    if (spiralEventSendActive_)
++    {
++        MPI_Wait(&spiralEventSendRequest_, MPI_STATUS_IGNORE);
++        spiralEventSendActive_ = false;
++    }
++#endif
++
+     // Enqueue remote event
+     remotePmeForceSendEvent_->enqueueWaitEvent(pmePpCommStream_);
+diff --git a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu
+--- a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu
++++ b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu
+@@ -78,8 +78,25 @@ void PmePpCommGpu::Impl::sendCoordinatesToPmePeerToPeer(const Float3* sendPtr,
+ #if GMX_MPI
+     // Record and send event to allow PME task to sync to above transfer before commencing force calculations
+     pmeCoordinatesSynchronizer_.markEvent(pmePpCommStream_);
+-    GpuEventSynchronizer* pmeSync = &pmeCoordinatesSynchronizer_;
+-    // NOLINTNEXTLINE(bugprone-sizeof-expression)
+-    MPI_Send(&pmeSync, sizeof(GpuEventSynchronizer*), MPI_BYTE, pmeRank_, eCommType_COORD_GPU_SYNCHRONIZER, comm_);
++    if (spiralAsyncPmeEvent_)
++    {
++        if (spiralEventSendActive_)
++        {
++            MPI_Wait(&spiralEventSendRequest_, MPI_STATUS_IGNORE);
++            spiralEventSendActive_ = false;
++        }
++        spiralEventSyncPtr_ = &pmeCoordinatesSynchronizer_;
++        // NOLINTNEXTLINE(bugprone-sizeof-expression)
++        MPI_Isend(&spiralEventSyncPtr_, sizeof(GpuEventSynchronizer*), MPI_BYTE,
++                  pmeRank_, eCommType_COORD_GPU_SYNCHRONIZER, comm_, &spiralEventSendRequest_);
++        spiralEventSendActive_ = true;
++    }
++    else
++    {
++        GpuEventSynchronizer* pmeSync = &pmeCoordinatesSynchronizer_;
++        // NOLINTNEXTLINE(bugprone-sizeof-expression)
++        MPI_Send(&pmeSync, sizeof(GpuEventSynchronizer*), MPI_BYTE,
++                 pmeRank_, eCommType_COORD_GPU_SYNCHRONIZER, comm_);
++    }
+ #endif
+ }

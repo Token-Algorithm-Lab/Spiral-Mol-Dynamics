@@ -1,0 +1,78 @@
+diff --git a/src/gromacs/nbnxm/gpu_types_common.h b/src/gromacs/nbnxm/gpu_types_common.h
+--- a/src/gromacs/nbnxm/gpu_types_common.h
++++ b/src/gromacs/nbnxm/gpu_types_common.h
+@@ -209,1 +209,7 @@
+     float ewald_beta;
++    bool spiralEspEnabled = false;
++    int spiralEspForceCount = 0, spiralEspEnergyCount = 0;
++    float spiralEspForce[32] = {};
++    float spiralEspEnergy[32] = {};
++    float spiralEspInvCutoff = 0;
++    float spiralEspSelf = 0;
+diff --git a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+--- a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
++++ b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+@@ -51,1 +51,3 @@
+ #include <memory>
++#include <cstdlib>
++#include <stdexcept>
++#include <string>
++#include <cstdio>
+@@ -202,1 +204,26 @@
+     nbp->ewald_beta        = ic.ewaldcoeff_q;
++    const char* espMode = std::getenv("SPIRAL_GPU_SHORT_RANGE");
++    nbp->spiralEspEnabled = espMode != nullptr;
++    if (nbp->spiralEspEnabled)
++    {
++        if (std::string(espMode)!="1" || !std::getenv("SPIRAL_GPU_MD_EXPERIMENT")
++            || !std::getenv("SPIRAL_GPU_FCRN_EXPERIMENT") || !std::getenv("SPIRAL_GPU_AUDIT_DIR")
++            || !ic.pswfPolynomials || ic.rcoulomb!=1 || ic.rvdw!=1)
++            throw std::runtime_error("Unsupported bounded ESP CUDA short-range configuration");
++        const auto& force = ic.pswfPolynomials->pswf_long_range_force_mono;
++        const auto& energy = ic.pswfPolynomials->pswf_long_range_energy_mono;
++        if (force.empty() || energy.empty() || force.size()>32 || energy.size()>32)
++            throw std::runtime_error("ESP CUDA polynomial capacity exceeded");
++        nbp->spiralEspForceCount = force.size();
++        nbp->spiralEspEnergyCount = energy.size();
++        for (size_t k=0;k<force.size();++k)nbp->spiralEspForce[k]=force[k];
++        for (size_t k=0;k<energy.size();++k)nbp->spiralEspEnergy[k]=energy[k];
++        nbp->spiralEspInvCutoff = 1/ic.rcoulomb;
++        nbp->spiralEspSelf = 0.5*ic.pswfcoeff_psi0/(ic.pswfcoeff_c0*ic.rcoulomb);
++        std::fprintf(stderr,"SPIRAL CUDA short-range ESP: force=%d energy=%d self=%.9g\n",
++                     nbp->spiralEspForceCount,nbp->spiralEspEnergyCount,nbp->spiralEspSelf);
++    }
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+@@ -52,1 +52,2 @@
+ #include "gromacs/pbcutil/ishift.h"
++#include "spiral_esp_short.cuh"
+@@ -400,1 +401,2 @@
+-        E_el *= -beta * M_FLOAT_1_SQRTPI; /* last factor 1/sqrt(pi) */
++        E_el *= nbparam.spiralEspEnabled ? -nbparam.spiralEspSelf
++                                        : -beta * M_FLOAT_1_SQRTPI;
+@@ -625,2 +627,6 @@
+                                 F_invr += qi * qj_f
+-                                          * (int_bit * inv_r2 * inv_r + pmeCorrF(beta2 * r2) * beta3);
++                                          * (nbparam.spiralEspEnabled
++                                             ? (int_bit + spiralEspShortPolynomial(nbparam.spiralEspForce,
++                                                  nbparam.spiralEspForceCount,r2*inv_r*nbparam.spiralEspInvCutoff))
++                                               * inv_r2 * inv_r
++                                             : int_bit * inv_r2 * inv_r + pmeCorrF(beta2 * r2) * beta3);
+@@ -628,4 +634,8 @@
+                                 F_invr += qi * qj_f
+-                                          * (int_bit * inv_r2
+-                                             - interpolate_coulomb_force_r(nbparam, r2 * inv_r))
++                                          * (nbparam.spiralEspEnabled
++                                             ? (int_bit + spiralEspShortPolynomial(nbparam.spiralEspForce,
++                                                  nbparam.spiralEspForceCount,r2*inv_r*nbparam.spiralEspInvCutoff))
++                                               * inv_r2
++                                             : int_bit * inv_r2
++                                               - interpolate_coulomb_force_r(nbparam, r2 * inv_r))
+                                           * inv_r;
+@@ -645,1 +655,4 @@
+-                                        * (inv_r * (int_bit - erff(r2 * inv_r * beta)) - int_bit * ewald_shift);
++                                        * (inv_r * (int_bit - (nbparam.spiralEspEnabled
++                                            ? spiralEspShortPolynomial(nbparam.spiralEspEnergy,
++                                                nbparam.spiralEspEnergyCount,r2*inv_r*nbparam.spiralEspInvCutoff)
++                                            : erff(r2 * inv_r * beta))) - int_bit * ewald_shift);

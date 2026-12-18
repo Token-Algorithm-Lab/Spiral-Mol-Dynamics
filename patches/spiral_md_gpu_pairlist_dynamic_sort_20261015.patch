@@ -1,0 +1,51 @@
+diff --git a/spiral_pairlist_device.cu b/spiral_pairlist_device.cu
+index 637f75d..6da50ae 100644
+--- a/spiral_pairlist_device.cu
++++ b/spiral_pairlist_device.cu
+@@ -20,6 +20,7 @@ __global__ void sortCandidates(const float* boxes, const float* positions, int*
+     const int thread = threadIdx.x;
+     __shared__ Candidate items[512];
+     const int originalCount = counts[source];
++    const int sortWidth = originalCount <= 1 ? 1 : 1 << (32 - __clz(originalCount - 1));
+     Candidate candidate = thread < originalCount
+                                   ? dense[static_cast<size_t>(source) * capacity + thread]
+                                   : Candidate{ INT_MAX, 0 };
+@@ -64,22 +65,28 @@ __global__ void sortCandidates(const float* boxes, const float* positions, int*
+             }
+         }
+     }
+-    items[thread] = candidate;
++    if (thread < sortWidth)
++    {
++        items[thread] = candidate;
++    }
+     __syncthreads();
+-    for (int width = 2; width <= blockDim.x; width *= 2)
++    for (int width = 2; width <= sortWidth; width *= 2)
+     {
+         for (int stride = width / 2; stride > 0; stride /= 2)
+         {
+-            const int partner = thread ^ stride;
+-            if (partner > thread)
++            if (thread < sortWidth)
+             {
+-                const bool ascending = (thread & width) == 0;
+-                const Candidate left = items[thread];
+-                const Candidate right = items[partner];
+-                if ((left.jCluster > right.jCluster) == ascending)
++                const int partner = thread ^ stride;
++                if (partner > thread)
+                 {
+-                    items[thread] = right;
+-                    items[partner] = left;
++                    const bool ascending = (thread & width) == 0;
++                    const Candidate left = items[thread];
++                    const Candidate right = items[partner];
++                    if ((left.jCluster > right.jCluster) == ascending)
++                    {
++                        items[thread] = right;
++                        items[partner] = left;
++                    }
+                 }
+             }
+             __syncthreads();

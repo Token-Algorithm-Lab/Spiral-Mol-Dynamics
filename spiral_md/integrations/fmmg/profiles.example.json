@@ -1,0 +1,30 @@
+{
+  "schema": "spiral.md.engine-profiles.v1",
+  "profiles": {
+    "release-2026p3-single-gpu": {
+      "enabled": false,
+      "build_id": "set-to-the-verified-hardware-specific-release-build",
+      "gmx": "/absolute/server/release/build/bin/gmx",
+      "components": [
+        {"role": "gmx", "path": "/absolute/server/release/build/bin/gmx", "sha256": "replace-with-verified-hash"},
+        {"role": "libgromacs", "path": "/absolute/server/release/build/lib/libgromacs.so.11.0.0", "soname": "libgromacs.so.11", "sha256": "replace-with-verified-hash"},
+        {"role": "esp_plugin", "path": "/absolute/server/release/plugin/libspiralesp-release-rebuild.so", "soname": "libspiralesp-release-rebuild.so", "sha256": "replace-with-verified-hash"}
+      ],
+      "environment": {
+        "LD_LIBRARY_PATH": "/absolute/server/release/build/lib:/absolute/runtime/lib",
+        "GMXLIB": "/absolute/server/release/gromacs-source/share/top",
+        "SPIRAL_GPU_NATIVE": "1",
+        "SPIRAL_GPU_SHORT_RANGE": "1",
+        "SPIRAL_GPU_SHORT_RANGE_GENERAL": "1",
+        "SPIRAL_GPU_GENERAL_EXPERIMENT": "1",
+        "SPIRAL_GPU_MD_EXPERIMENT": "1",
+        "SPIRAL_GPU_BENCHMARK_STEPS": "50000"
+      },
+      "cpu_threads": 1,
+      "max_steps": 50000,
+      "timeout_seconds": 1800,
+      "pme_orders": [6],
+      "native_banner": "SPIRAL native: device coordinates"
+    }
+  }
+}

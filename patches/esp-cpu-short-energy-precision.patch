@@ -1,0 +1,9 @@
+--- a/src/gromacs/nbnxm/simd_energy_accumulator.h
++++ b/src/gromacs/nbnxm/simd_energy_accumulator.h
+@@ -254,3 +254,4 @@
+-    real coulombEnergyReal_;
++    // Accumulate across all i-clusters without losing small signed terms.
++    double coulombEnergyReal_;
+     //! Single VdW energy accumulation buffer
+-    real vdwEnergyReal_;
++    double vdwEnergyReal_;

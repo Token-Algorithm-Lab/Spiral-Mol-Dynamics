@@ -1,0 +1,54 @@
+diff --git a/src/gromacs/ewald/pme_pp_comm_gpu_impl.h b/src/gromacs/ewald/pme_pp_comm_gpu_impl.h
+--- a/src/gromacs/ewald/pme_pp_comm_gpu_impl.h
++++ b/src/gromacs/ewald/pme_pp_comm_gpu_impl.h
+@@ -205,6 +205,10 @@ private:
+     GpuEventSynchronizer forcesReadySynchronizer_;
+     //! Event recorded when coordinates have been transferred to PME task
+     GpuEventSynchronizer pmeCoordinatesSynchronizer_;
++    //! Stable payload for the non-blocking coordinate-event notification
++    GpuEventSynchronizer* pmeCoordinatesSynchronizerPtr_ = &pmeCoordinatesSynchronizer_;
++    //! Request that protects the notification payload until PME receives it
++    MPI_Request pmeCoordinatesSynchronizerSendRequest_ = MPI_REQUEST_NULL;
+     //! Event recorded by remote PME task when forces have been transferred
+     GpuEventSynchronizer* remotePmeForceSendEvent_;
+     //! Flag to track when remote PP event has been recorded, ready for enqueueing
+diff --git a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp
+--- a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp
++++ b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cpp
+@@ -99,6 +99,12 @@ PmePpCommGpu::Impl::~Impl()
+ {
+     try
+     {
++#if GMX_MPI
++        if (pmeCoordinatesSynchronizerSendRequest_ != MPI_REQUEST_NULL)
++        {
++            MPI_Wait(&pmeCoordinatesSynchronizerSendRequest_, MPI_STATUS_IGNORE);
++        }
++#endif
+         freeDeviceBuffer(&d_pmeForces_);
+     }
+     catch (gmx::InternalError& e)
+diff --git a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu
+--- a/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu
++++ b/src/gromacs/ewald/pme_pp_comm_gpu_impl_gpu.cu
+@@ -77,9 +77,18 @@ void PmePpCommGpu::Impl::sendCoordinatesToPmePeerToPeer(const Float3* sendPtr,
+ #if GMX_MPI
+     // Record and send event to allow PME task to sync to above transfer before commencing force calculations
+     pmeCoordinatesSynchronizer_.markEvent(pmePpCommStream_);
+-    GpuEventSynchronizer* pmeSync = &pmeCoordinatesSynchronizer_;
++    // The PP rank cannot begin the next step before PME returns this step's forces,
++    // so the previous notification must already have been consumed here. Waiting
++    // before reusing the stable payload protects its lifetime without serializing
++    // this step on the PME thread posting its receive.
++    if (pmeCoordinatesSynchronizerSendRequest_ != MPI_REQUEST_NULL)
++    {
++        MPI_Wait(&pmeCoordinatesSynchronizerSendRequest_, MPI_STATUS_IGNORE);
++    }
+     // NOLINTNEXTLINE(bugprone-sizeof-expression)
+-    MPI_Send(&pmeSync, sizeof(GpuEventSynchronizer*), MPI_BYTE, pmeRank_, eCommType_COORD_GPU_SYNCHRONIZER, comm_);
++    MPI_Isend(&pmeCoordinatesSynchronizerPtr_, sizeof(GpuEventSynchronizer*), MPI_BYTE,
++              pmeRank_, eCommType_COORD_GPU_SYNCHRONIZER, comm_,
++              &pmeCoordinatesSynchronizerSendRequest_);
+ #endif
+ }
+ 

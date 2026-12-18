@@ -1,0 +1,55 @@
+{
+  "schema": "spiral.md.water-dna-npt-paired-contract/v1",
+  "created_date": "2026-10-15",
+  "scope": "water_dna_dynamic_box_after_stock_equilibration",
+  "source": {
+    "root": "/home/ubuntu/spiral-esp-audit/water-dna-npt-readiness-20261015-a",
+    "state_sha256": "de42c6ee0430f5df9a2dcc30ea47498eb820e462e356d57dca5f5c5e62484fc9",
+    "terminal_sha256": {
+      "water-seed-1": {"gro": "f410343d23b1fa1d72d7810e123986c587038164331bcdb2fc5b3616ba2929a5", "cpt": "7935aa16a2d68fdc48948e725d82ba62e8511b5e10e7880c87616ec425156e71"},
+      "water-seed-2": {"gro": "89be5f2b9294dfaa4d40ce594987cf136acabfcd41e83f06a8e9722c97565a15", "cpt": "d661604eb0a52a3a4686df92ef68b3658bf8541e72aca6987b12d9f4a4a50214"},
+      "water-seed-3": {"gro": "8a1073ba8751d33b848936206bd496903e57f2066f40b85b032fbd2f837eb70d", "cpt": "03b0c7de820e093a5cdb5665de289b91d003d658758bf98e02358d91bc400d73"},
+      "dna-seed-1": {"gro": "8c3aac9925b85fd56f50ab8bae7bcb653a4c4b8aade10854937e60470d7621e4", "cpt": "be99522f57f43ea20de7c2f426be56a8aadd854b898154c58c0e8d93452c3268"},
+      "dna-seed-2": {"gro": "b72cea11325f66293a1b017ba4f043394bf92ed2f2e84b882bdaa2c35db31097", "cpt": "a38bf82187739946aa5049e2d4afdf969505e3c26dde65ce45ff298a3addb6aa"},
+      "dna-seed-3": {"gro": "10b27386bd2c59c5d2c54cce1fc42e5cfd23a44915a50874ebdabfa87213e02d", "cpt": "aecb90386062d112ecab3feac7814a7784125e294f8bf38d4862b89521be45f5"}
+    }
+  },
+  "targets": ["water", "dna"],
+  "seeds": [1, 2, 3],
+  "paired_production": {
+    "duration_ps": 100.0,
+    "steps": 50000,
+    "timestep_ps": 0.002,
+    "same_pair_initial_state": "byte-identical coordinates, velocities and box from each hash-frozen terminal GRO",
+    "ensemble": "NPT",
+    "thermostat": "v-rescale, tau_t=0.1 ps",
+    "barostat": "C-rescale, isotropic, tau_p=5 ps, ref_p=1 bar, compressibility=4.5e-5 bar^-1"
+  },
+  "candidate": {
+    "name": "Spiral-MD NPT dynamic-box candidate 20261015-e",
+    "core_sha256": "a485ee0e5f24e24369d69478eebf1cd605df577f6b9ad4a01c7ba6e809273b17",
+    "pairlist_plugin_sha256": "611551e606c09855e1f6536af6e7dd341fde0c875ba4be325e9084461430b9e1",
+    "pme_order": 6,
+    "fourier_spacing_nm": 0.16,
+    "ewald_rtol": 1e-5
+  },
+  "baseline": {"name": "unmodified GROMACS 2026.3", "pme_order": 4, "fourier_spacing_nm": 0.04, "ewald_rtol": 1e-6},
+  "gates": {
+    "absolute_conserved_energy_slope_kj_mol_ps_atom_max": 0.0005,
+    "candidate_baseline_slope_delta_kj_mol_ps_atom_max": 0.0002,
+    "candidate_baseline_temperature_mean_delta_k_max": 5.0,
+    "candidate_baseline_temperature_standardized_delta_max": 1.5,
+    "candidate_baseline_potential_mean_delta_kj_mol_atom_max": 0.01,
+    "candidate_baseline_density_relative_mean_delta_max": 0.005,
+    "candidate_baseline_volume_relative_mean_delta_max": 0.005,
+    "candidate_baseline_pressure_standardized_delta_max": 1.5,
+    "required_seed_pairs_per_target": 3,
+    "absolute_three_seed_pressure_target_delta_bar_max": {"water": 75.0, "dna": 50.0},
+    "three_seed_candidate_baseline_pressure_delta_bar_max": {"water": 75.0, "dna": 50.0}
+  },
+  "decision": {
+    "pass": "WATER_DNA_NPT_PAIRED_PASS",
+    "fail": "WATER_DNA_NPT_PAIRED_FAIL",
+    "limitation": "A pass closes the declared water and DNA short NPT dynamic-box gate; it is not converged thermodynamics or a universal force-field claim."
+  }
+}

@@ -1,0 +1,24 @@
+--- a/src/gromacs/nbnxm/pairlist.cpp
++++ b/src/gromacs/nbnxm/pairlist.cpp
+@@ -3774,2 +3774,12 @@
+         candidates.resize(500000);
++        int populated = 0;
++        for (int cell = 0; cell < grid.numCells(); ++cell)
++        {
++            populated += grid.numClustersPerCell()[cell] > 0;
++        }
++        if (std::getenv("SPIRAL_MD_GPU_SEARCH_VERBOSE") != nullptr)
++        {
++            std::fprintf(stderr, "Spiral-MD grid: cells=%d populated=%d packed-boxes=%zu\n",
++                         grid.numCells(), populated, grid.packedBoundingBoxes().size());
++        }
+         if (searchCycleCounting)
+@@ -3786,4 +3796,8 @@
+         {
+             gmx_fatal(FARGS, "Spiral-MD GPU candidate enumeration failed");
+         }
++        if (populated > 0 && total == 0)
++        {
++            gmx_fatal(FARGS, "Spiral-MD GPU search produced an empty list for a populated grid");
++        }
+         NbnxnPairlistGpu& nbl = gpuLists_[0];

@@ -1,0 +1,53 @@
+{
+  "schema": "spiral.md.crossclass-multiframe-contract/v1",
+  "created_date": "2026-10-15",
+  "claim_scope": "multi_frame",
+  "targets": ["water", "dna", "membrane"],
+  "independent_groups_per_target": 3,
+  "conformation_protocol": {
+    "engine": "unmodified GROMACS 2026.3 single precision",
+    "integrator": "md",
+    "ensemble": "NVT",
+    "temperature_k": 300,
+    "timestep_ps": 0.002,
+    "steps": 5000,
+    "duration_ps": 10,
+    "velocity_seeds": [1847, 2911, 4073],
+    "note": "Independent velocity/thermostat seeds from the same prepared state; terminal conformations are distinct groups for static multiframe screening, not equilibrium-independent biological samples."
+  },
+  "observable": {
+    "name": "full_total_operator",
+    "force_group": "all_atoms",
+    "force_units": "kJ mol^-1 nm^-1",
+    "energy": "total_potential_kJ_mol",
+    "virial": "full_3x3_virial_kJ_mol"
+  },
+  "candidate": {
+    "pme_order": 6,
+    "fourier_spacing_nm": 0.16,
+    "ewald_rtol": 1e-5
+  },
+  "baseline": {
+    "pme_order": 4,
+    "fourier_spacing_nm": 0.04,
+    "ewald_rtol": 1e-6
+  },
+  "reference_ladder": {
+    "mid": {"precision": "double", "pme_order": 8, "fourier_spacing_nm": 0.05, "ewald_rtol": 1e-9},
+    "tight": {"precision": "double", "pme_order": 10, "fourier_spacing_nm": 0.03, "ewald_rtol": 1e-10},
+    "precision_floor": {"precision": "single", "pme_order": 10, "fourier_spacing_nm": 0.03, "ewald_rtol": 1e-10}
+  },
+  "gates": {
+    "force_relative_l2_max": 0.0001,
+    "energy_relative_abs_error_max": 0.0001,
+    "virial_error_density_max_kj_mol_nm3": 0.01,
+    "reference_force_relative_l2_max": 0.00001,
+    "reference_energy_relative_abs_error_max": 0.00001,
+    "reference_virial_error_density_max_kj_mol_nm3": 0.001
+  },
+  "decision_vocabulary": {
+    "pass": "STATIC_MULTIFRAME_PASS",
+    "fail": "ERROR_GATE_FAIL",
+    "coverage_only": "No generality or performance authorization"
+  }
+}

@@ -1,0 +1,133 @@
+diff --git a/src/gromacs/nbnxm/gpu_types_common.h b/src/gromacs/nbnxm/gpu_types_common.h
+--- a/src/gromacs/nbnxm/gpu_types_common.h
++++ b/src/gromacs/nbnxm/gpu_types_common.h
+@@ -238,6 +238,9 @@ struct NBParamGpu
+     int spiralEspEnergyCount = 0;
+     float spiralEspEnergy[32] = {};
+     float spiralEspInvCutoff = 0;
+     float spiralEspSelf = 0;
++    float spiralEspForceTabScale = 0;
++    DeviceBuffer<float> spiralEspForceTab{};
++    DeviceTexture spiralEspForceTabTexobj;
+     //! Ewald/PME correction term subtracted from the direct-space potential
+     float sh_ewald;
+diff --git a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+--- a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
++++ b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+@@ -48,4 +48,5 @@
+ #include "config.h"
+ 
++#include <array>
+ #include <cmath>
+ #include <cstdio>
+@@ -121,4 +122,37 @@ static inline void init_ewald_coulomb_force_table(const EwaldCorrectionTables& tables,
+                          deviceStream);
+ }
+ 
++static inline void init_spiral_force_table(NBParamGpu*          nbp,
++                                           const DeviceContext& deviceContext,
++                                           const DeviceStream&  deviceStream)
++{
++    constexpr int intervals = 2048;
++    std::array<float, intervals + 2> table;
++    const int degree = nbp->spiralEspEnergyCount - 1;
++    for (int index = 0; index < static_cast<int>(table.size()); ++index)
++    {
++        const double x = static_cast<double>(index < intervals ? index : intervals) / intervals;
++        double forceFactor = 0;
++        for (int coefficient = 0; coefficient <= degree; ++coefficient)
++        {
++            const double factor = degree - coefficient - 1;
++            forceFactor = std::fma(x,
++                                   forceFactor,
++                                   factor * static_cast<double>(nbp->spiralEspEnergy[coefficient]));
++        }
++        table[index] = static_cast<float>(forceFactor);
++    }
++    if (nbp->spiralEspForceTab)
++    {
++        destroyParamLookupTable(&nbp->spiralEspForceTab, &nbp->spiralEspForceTabTexobj);
++    }
++    nbp->spiralEspForceTabScale = intervals * nbp->spiralEspInvCutoff;
++    initParamLookupTable(&nbp->spiralEspForceTab,
++                         &nbp->spiralEspForceTabTexobj,
++                         table.data(),
++                         table.size(),
++                         deviceContext,
++                         deviceStream);
++}
++
+ static bool useTabulatedEwaldByDefault(InteractionModifiers vdwModifier, const DeviceInformation& deviceInfo)
+@@ -514,4 +547,9 @@ static inline void initNbparam(NBParamGpu*                     nbp,
+ 
+     set_cutoff_parameters(nbp, ic, listParams);
+ 
++    if (nbp->spiralEspEnabled)
++    {
++        init_spiral_force_table(nbp, deviceContext, localStream);
++    }
++
+     nbp->vdwType  = nbnxmGpuPickVdwKernelType(ic, nbatParams.ljCombinationRule);
+@@ -746,4 +783,9 @@ void gpu_pme_loadbal_update_param(nonbonded_verlet_t* nbv, const interaction_const_t& ic)
+ 
+     set_cutoff_parameters(nbp, ic, nbv->pairlistSets().params());
+ 
++    if (nbp->spiralEspEnabled)
++    {
++        init_spiral_force_table(nbp, *nb->deviceContext_, *nb->deviceStreams[InteractionLocality::Local]);
++    }
++
+     nbp->elecType = nbnxn_gpu_pick_ewald_kernel_type(ic, nb->deviceContext_->deviceInfo());
+@@ -1775,4 +1816,9 @@
+         destroyParamLookupTable(&nbparam->coulomb_tab, &nbparam->coulomb_tab_texobj);
+     }
+ 
++    if (nbparam->spiralEspForceTab)
++    {
++        destroyParamLookupTable(&nbparam->spiralEspForceTab, &nbparam->spiralEspForceTabTexobj);
++    }
++
+     if (!useLjCombRule(nb->nbparam->vdwType))
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel_utils.cuh b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel_utils.cuh
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel_utils.cuh
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel_utils.cuh
+@@ -346,4 +346,20 @@ static __forceinline__ __device__ float interpolate_coulomb_force_r(const NBParamGpu nbparam, float r)
+     return lerp(d01.x, d01.y, fraction);
+ }
+ 
++static __forceinline__ __device__ float interpolate_spiral_force_factor(const NBParamGpu nbparam, float r)
++{
++    const float normalized = nbparam.spiralEspForceTabScale * r;
++    const int index = min(static_cast<int>(normalized), 2048);
++    const float fraction = normalized - index;
++    float2 values;
++#    if DISABLE_CUDA_TEXTURES
++    values.x = LDG(&nbparam.spiralEspForceTab[index]);
++    values.y = LDG(&nbparam.spiralEspForceTab[index + 1]);
++#    else
++    values.x = tex1Dfetch<float>(nbparam.spiralEspForceTabTexobj, index);
++    values.y = tex1Dfetch<float>(nbparam.spiralEspForceTabTexobj, index + 1);
++#    endif
++    return lerp(values.x, values.y, fraction);
++}
++
+ /*! Fetch C6 and C12 from the parameter table.
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+@@ -644,6 +644,3 @@
+                                           * (nbparam.spiralEspEnabled
+                                                      ? (int_bit
+-                                                        + spiralEspShortEnergyForce(
+-                                                                nbparam.spiralEspEnergy,
+-                                                                nbparam.spiralEspEnergyCount,
+-                                                                r2 * inv_r * nbparam.spiralEspInvCutoff))
++                                                        + interpolate_spiral_force_factor(nbparam, r2 * inv_r))
+@@ -655,6 +652,3 @@
+                                           * (nbparam.spiralEspEnabled
+                                                      ? (int_bit
+-                                                        + spiralEspShortEnergyForce(
+-                                                                nbparam.spiralEspEnergy,
+-                                                                nbparam.spiralEspEnergyCount,
+-                                                                r2 * inv_r * nbparam.spiralEspInvCutoff))
++                                                        + interpolate_spiral_force_factor(nbparam, r2 * inv_r))

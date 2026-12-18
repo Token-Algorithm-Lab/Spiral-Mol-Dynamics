@@ -1,0 +1,334 @@
+// Experimental single-GPU final-list handoff for the FcRn GROMACS integration.
+#define SPIRAL_PAIRLIST_DEVICE_LIBRARY
+#include "spiral_pairlist_device.cu"
+#include "spiral_pairlist_runtime.h"
+
+#include <cstdio>
+#include <mutex>
+
+template<typename T>
+struct DeviceArray
+{
+    T* pointer = nullptr;
+    size_t capacity = 0;
+
+    void ensure(size_t count, const char* name)
+    {
+        if (count <= capacity)
+        {
+            return;
+        }
+        if (pointer)
+        {
+            check(cudaFree(pointer), name);
+        }
+        check(cudaMalloc(&pointer, count * sizeof(T)), name);
+        capacity = count;
+    }
+};
+
+struct SpiralListWorkspace
+{
+    int device = -1;
+    int sciCount = 0;
+    int packedCount = 0;
+    int exclusionCount = 0;
+    int pairCount = 0;
+    bool ready = false;
+
+    DeviceArray<float> boxes, positions;
+    DeviceArray<int> clusters, atomIndices, cells, exclusionOffsets, exclusionValues;
+    DeviceArray<CellBounds> bounds;
+    DeviceArray<int> counts, overflow, errors;
+    DeviceArray<Candidate> dense;
+    DeviceArray<int> groupOffset, sciOffset, groupBlockTotal, sciBlockTotal;
+    DeviceArray<int> groupBlockOffset, sciBlockOffset, totals;
+    DeviceArray<Sci> rawSci, balancedSci;
+    DeviceArray<CjPacked> packed;
+    DeviceArray<Exclusion> denseExclusions, sparseExclusions;
+    DeviceArray<int> sparseFlags, sparseOffset, sparseScratch;
+    DeviceArray<int> sparseBlockTotal, sparseBlockOffset, sparseTotals;
+    DeviceArray<int> pairCounts, pairPrefix, pairBlockTotal, pairBlockOffset, pairTotals;
+    DeviceArray<int> segmentCounts, segmentOffset, segmentBlockTotal;
+    DeviceArray<int> segmentBlockOffset, segmentTotals;
+};
+
+static SpiralListWorkspace& workspace()
+{
+    static SpiralListWorkspace state;
+    return state;
+}
+
+static std::mutex& workspaceMutex()
+{
+    static std::mutex mutex;
+    return mutex;
+}
+
+static int fail(const std::exception& problem, char* error, int capacity)
+{
+    if (error && capacity > 0)
+    {
+        std::snprintf(error, capacity, "%s", problem.what());
+    }
+    return 1;
+}
+
+extern "C" int spiralPairlistPrepare(const float* boxes, const int* clusters,
+                                      const float* positions, const int* atomIndices,
+                                      const int* cells, const int* exclusionOffsets,
+                                      const int* exclusionValues, int nCells, int nRealAtoms,
+                                      int nExclusionValues, float boxLength, float rlist,
+                                      float rbb2, int targetPairs, float estimatedPairs,
+                                      SpiralPairlistCounts* output, char* error, int capacity)
+{
+    std::lock_guard<std::mutex> guard(workspaceMutex());
+    try
+    {
+        if (!boxes || !clusters || !positions || !atomIndices || !cells
+            || !exclusionOffsets || !exclusionValues || !output
+            || nCells <= 0 || nCells > 2800 || nCells * 23 > 65535
+            || nRealAtoms <= 0 || nRealAtoms > nCells * 64
+            || nExclusionValues <= 0 || nExclusionValues > 2000000
+            || !(boxLength > 0 && rlist > 0 && rbb2 >= 0 && targetPairs > 0
+                 && estimatedPairs > 0))
+        {
+            throw std::runtime_error("Unsupported Spiral-MD final-list configuration");
+        }
+        SpiralListWorkspace& s = workspace();
+        s.ready = false;
+        int device = -1;
+        check(cudaGetDevice(&device), "query pair-list device");
+        if (s.device >= 0 && s.device != device)
+        {
+            throw std::runtime_error("Final-list workspace cannot change CUDA device");
+        }
+        s.device = device;
+        const int nSources = nCells * 23;
+        const int nBlocks = (nSources + 255) / 256;
+        constexpr int candidateCapacity = 256;
+        s.boxes.ensure(static_cast<size_t>(nCells) * 8 * 6, "boxes");
+        s.positions.ensure(static_cast<size_t>(nCells) * 64 * 4, "positions");
+        s.clusters.ensure(nCells, "clusters");
+        s.atomIndices.ensure(static_cast<size_t>(nCells) * 64, "atom indices");
+        s.cells.ensure(nRealAtoms, "cells");
+        s.exclusionOffsets.ensure(nRealAtoms + 1, "exclusion offsets");
+        s.exclusionValues.ensure(nExclusionValues, "exclusion values");
+        s.bounds.ensure(nCells, "cell bounds");
+        s.counts.ensure(nSources, "candidate counts");
+        s.overflow.ensure(1, "candidate overflow");
+        s.errors.ensure(1, "device errors");
+        s.dense.ensure(static_cast<size_t>(nSources) * candidateCapacity, "candidate space");
+        check(cudaMemcpy(s.boxes.pointer, boxes, static_cast<size_t>(nCells) * 8 * 6 * sizeof(float),
+                         cudaMemcpyHostToDevice), "copy boxes");
+        check(cudaMemcpy(s.positions.pointer, positions,
+                         static_cast<size_t>(nCells) * 64 * 4 * sizeof(float),
+                         cudaMemcpyHostToDevice), "copy positions");
+        check(cudaMemcpy(s.clusters.pointer, clusters, nCells * sizeof(int),
+                         cudaMemcpyHostToDevice), "copy clusters");
+        check(cudaMemcpy(s.atomIndices.pointer, atomIndices,
+                         static_cast<size_t>(nCells) * 64 * sizeof(int),
+                         cudaMemcpyHostToDevice), "copy atom indices");
+        check(cudaMemcpy(s.cells.pointer, cells, nRealAtoms * sizeof(int),
+                         cudaMemcpyHostToDevice), "copy cells");
+        check(cudaMemcpy(s.exclusionOffsets.pointer, exclusionOffsets,
+                         (nRealAtoms + 1) * sizeof(int), cudaMemcpyHostToDevice),
+              "copy exclusion offsets");
+        check(cudaMemcpy(s.exclusionValues.pointer, exclusionValues,
+                         nExclusionValues * sizeof(int), cudaMemcpyHostToDevice),
+              "copy exclusion values");
+        check(cudaMemset(s.counts.pointer, 0, nSources * sizeof(int)), "clear counts");
+        check(cudaMemset(s.overflow.pointer, 0, sizeof(int)), "clear overflow");
+        check(cudaMemset(s.errors.pointer, 0, sizeof(int)), "clear errors");
+        makeCellBounds<<<(nCells + 127) / 128, 128>>>(
+                s.boxes.pointer, s.clusters.pointer, nCells, s.bounds.pointer);
+        enumerate<<<nSources, 128>>>(s.boxes.pointer, s.clusters.pointer, s.bounds.pointer,
+                                     nCells, boxLength, rlist * rlist, candidateCapacity,
+                                     s.counts.pointer, s.dense.pointer, s.overflow.pointer);
+        sortCandidates<<<nSources, 256>>>(s.boxes.pointer, s.positions.pointer,
+                                           s.counts.pointer, s.dense.pointer, candidateCapacity,
+                                           boxLength, rlist * rlist, rbb2);
+        s.groupOffset.ensure(nSources, "group offsets");
+        s.sciOffset.ensure(nSources, "raw SCI offsets");
+        s.groupBlockTotal.ensure(nBlocks, "group block totals");
+        s.sciBlockTotal.ensure(nBlocks, "SCI block totals");
+        s.groupBlockOffset.ensure(nBlocks, "group block offsets");
+        s.sciBlockOffset.ensure(nBlocks, "SCI block offsets");
+        s.totals.ensure(2, "raw totals");
+        prefixBlocks<<<nBlocks, 1>>>(s.counts.pointer, nSources, s.groupOffset.pointer,
+                                     s.sciOffset.pointer, s.groupBlockTotal.pointer,
+                                     s.sciBlockTotal.pointer);
+        prefixBlockTotals<<<1, 1>>>(nBlocks, s.groupBlockTotal.pointer,
+                                    s.sciBlockTotal.pointer, s.groupBlockOffset.pointer,
+                                    s.sciBlockOffset.pointer, s.totals.pointer);
+        addBlockOffsets<<<(nSources + 255) / 256, 256>>>(
+                nSources, s.groupOffset.pointer, s.sciOffset.pointer,
+                s.groupBlockOffset.pointer, s.sciBlockOffset.pointer);
+        int totals[2]{};
+        int overflow = 0;
+        check(cudaMemcpy(totals, s.totals.pointer, sizeof(totals), cudaMemcpyDeviceToHost),
+              "read list lengths");
+        check(cudaMemcpy(&overflow, s.overflow.pointer, sizeof(int), cudaMemcpyDeviceToHost),
+              "read candidate overflow");
+        if (overflow || totals[0] <= 0 || totals[1] <= 0)
+        {
+            throw std::runtime_error("Candidate overflow or empty list");
+        }
+        s.rawSci.ensure(totals[1], "raw SCI");
+        s.packed.ensure(totals[0], "packed J");
+        s.denseExclusions.ensure(1 + 2 * totals[0], "dense exclusion scratch");
+        check(cudaMemset(s.denseExclusions.pointer, 0xff,
+                         (1 + 2 * totals[0]) * sizeof(Exclusion)),
+              "initialize exclusion scratch");
+        packList<<<nSources, 64>>>(s.counts.pointer, s.groupOffset.pointer,
+                                   s.sciOffset.pointer, s.dense.pointer, candidateCapacity,
+                                   s.rawSci.pointer, s.packed.pointer);
+        applySelfExclusions<<<nSources, 256>>>(s.counts.pointer, s.groupOffset.pointer,
+                                               s.dense.pointer, candidateCapacity,
+                                               s.denseExclusions.pointer);
+        applyTopologyExclusions<<<nSources, 64>>>(
+                s.counts.pointer, s.groupOffset.pointer, s.dense.pointer, candidateCapacity,
+                s.atomIndices.pointer, s.cells.pointer, s.exclusionOffsets.pointer,
+                s.exclusionValues.pointer, s.denseExclusions.pointer, s.errors.pointer);
+
+        const int nWarps = 2 * totals[0];
+        const int sparseBlocks = (nWarps + 255) / 256;
+        s.sparseFlags.ensure(nWarps, "sparse flags");
+        s.sparseOffset.ensure(nWarps, "sparse offsets");
+        s.sparseScratch.ensure(nWarps, "sparse scan scratch");
+        s.sparseBlockTotal.ensure(sparseBlocks, "sparse block totals");
+        s.sparseBlockOffset.ensure(sparseBlocks, "sparse block offsets");
+        s.sparseTotals.ensure(2, "sparse totals");
+        markSparseExclusions<<<(nWarps + 255) / 256, 256>>>(
+                s.denseExclusions.pointer, nWarps, s.sparseFlags.pointer);
+        prefixBlocks<<<sparseBlocks, 1>>>(s.sparseFlags.pointer, nWarps,
+                                          s.sparseOffset.pointer, s.sparseScratch.pointer,
+                                          s.sparseBlockTotal.pointer, s.sparseBlockTotal.pointer);
+        prefixBlockTotals<<<1, 1>>>(sparseBlocks, s.sparseBlockTotal.pointer,
+                                    s.sparseBlockTotal.pointer, s.sparseBlockOffset.pointer,
+                                    s.sparseBlockOffset.pointer, s.sparseTotals.pointer);
+        addBlockOffsets<<<(nWarps + 255) / 256, 256>>>(
+                nWarps, s.sparseOffset.pointer, s.sparseScratch.pointer,
+                s.sparseBlockOffset.pointer, s.sparseBlockOffset.pointer);
+        int sparseTotals[2]{};
+        check(cudaMemcpy(sparseTotals, s.sparseTotals.pointer, sizeof(sparseTotals),
+                         cudaMemcpyDeviceToHost), "read sparse lengths");
+        s.sparseExclusions.ensure(1 + sparseTotals[0], "sparse exclusions");
+        check(cudaMemset(s.sparseExclusions.pointer, 0xff, sizeof(Exclusion)),
+              "initialize default exclusion");
+        compactSparseExclusions<<<(nWarps + 255) / 256, 256>>>(
+                s.denseExclusions.pointer, s.sparseFlags.pointer, s.sparseOffset.pointer,
+                nWarps, s.sparseExclusions.pointer, s.packed.pointer);
+
+        s.pairCounts.ensure(nSources, "source pair counts");
+        s.pairPrefix.ensure(nSources, "source pair prefix");
+        s.pairBlockTotal.ensure(nBlocks, "pair block totals");
+        s.pairBlockOffset.ensure(nBlocks, "pair block offsets");
+        s.pairTotals.ensure(2, "pair totals");
+        s.segmentCounts.ensure(nSources, "segment counts");
+        s.segmentOffset.ensure(nSources, "segment offsets");
+        s.segmentBlockTotal.ensure(nBlocks, "segment block totals");
+        s.segmentBlockOffset.ensure(nBlocks, "segment block offsets");
+        s.segmentTotals.ensure(2, "segment totals");
+        countSourcePairs<<<(nSources + 255) / 256, 256>>>(
+                s.counts.pointer, s.groupOffset.pointer, s.packed.pointer,
+                nSources, s.pairCounts.pointer);
+        prefixValuesBlocks<<<nBlocks, 1>>>(s.pairCounts.pointer, nSources,
+                                           s.pairPrefix.pointer, s.pairBlockTotal.pointer);
+        prefixBlockTotals<<<1, 1>>>(nBlocks, s.pairBlockTotal.pointer, s.pairBlockTotal.pointer,
+                                    s.pairBlockOffset.pointer, s.pairBlockOffset.pointer,
+                                    s.pairTotals.pointer);
+        addValueOffsets<<<(nSources + 255) / 256, 256>>>(
+                nSources, s.pairPrefix.pointer, s.pairBlockOffset.pointer);
+        countBalancedSci<<<nSources, 1>>>(s.counts.pointer, s.groupOffset.pointer,
+                                          s.pairPrefix.pointer, s.pairCounts.pointer,
+                                          s.packed.pointer, s.segmentCounts.pointer,
+                                          targetPairs, estimatedPairs);
+        prefixValuesBlocks<<<nBlocks, 1>>>(s.segmentCounts.pointer, nSources,
+                                           s.segmentOffset.pointer, s.segmentBlockTotal.pointer);
+        prefixBlockTotals<<<1, 1>>>(nBlocks, s.segmentBlockTotal.pointer,
+                                    s.segmentBlockTotal.pointer, s.segmentBlockOffset.pointer,
+                                    s.segmentBlockOffset.pointer, s.segmentTotals.pointer);
+        addValueOffsets<<<(nSources + 255) / 256, 256>>>(
+                nSources, s.segmentOffset.pointer, s.segmentBlockOffset.pointer);
+        int segmentTotals[2]{};
+        int pairTotals[2]{};
+        check(cudaMemcpy(segmentTotals, s.segmentTotals.pointer, sizeof(segmentTotals),
+                         cudaMemcpyDeviceToHost), "read segment count");
+        check(cudaMemcpy(pairTotals, s.pairTotals.pointer, sizeof(pairTotals),
+                         cudaMemcpyDeviceToHost), "read pair count");
+        s.balancedSci.ensure(segmentTotals[0], "balanced SCI");
+        writeBalancedSci<<<nSources, 1>>>(s.counts.pointer, s.groupOffset.pointer,
+                                          s.pairPrefix.pointer, s.pairCounts.pointer,
+                                          s.segmentOffset.pointer, s.packed.pointer,
+                                          s.balancedSci.pointer, targetPairs, estimatedPairs);
+        check(cudaDeviceSynchronize(), "complete device final list");
+        int deviceErrors = 0;
+        check(cudaMemcpy(&deviceErrors, s.errors.pointer, sizeof(int), cudaMemcpyDeviceToHost),
+              "read device list status");
+        if (deviceErrors || segmentTotals[0] <= 0 || sparseTotals[0] < 0
+            || pairTotals[0] <= 0)
+        {
+            throw std::runtime_error("Invalid device-built final list");
+        }
+        s.sciCount = segmentTotals[0];
+        s.packedCount = totals[0];
+        s.exclusionCount = 1 + sparseTotals[0];
+        s.pairCount = pairTotals[0];
+        s.ready = true;
+        *output = { s.sciCount, s.packedCount, s.exclusionCount, s.pairCount };
+        return 0;
+    }
+    catch (const std::exception& problem)
+    {
+        return fail(problem, error, capacity);
+    }
+}
+
+extern "C" int spiralPairlistCopySci(void* hostSci, int count, char* error, int capacity)
+{
+    std::lock_guard<std::mutex> guard(workspaceMutex());
+    try
+    {
+        SpiralListWorkspace& s = workspace();
+        if (!s.ready || !hostSci || count != s.sciCount)
+        {
+            throw std::runtime_error("Invalid host SCI copy request");
+        }
+        check(cudaMemcpy(hostSci, s.balancedSci.pointer, count * sizeof(Sci),
+                         cudaMemcpyDeviceToHost), "copy host SCI");
+        return 0;
+    }
+    catch (const std::exception& problem)
+    {
+        return fail(problem, error, capacity);
+    }
+}
+
+extern "C" int spiralPairlistCopyDevice(void* sci, void* packed, void* exclusions,
+                                         void* stream, char* error, int capacity)
+{
+    std::lock_guard<std::mutex> guard(workspaceMutex());
+    try
+    {
+        SpiralListWorkspace& s = workspace();
+        if (!s.ready || !sci || !packed || !exclusions || !stream)
+        {
+            throw std::runtime_error("Invalid device list handoff request");
+        }
+        const cudaStream_t cudaStream = static_cast<cudaStream_t>(stream);
+        check(cudaMemcpyAsync(sci, s.balancedSci.pointer, s.sciCount * sizeof(Sci),
+                              cudaMemcpyDeviceToDevice, cudaStream), "handoff SCI");
+        check(cudaMemcpyAsync(packed, s.packed.pointer, s.packedCount * sizeof(CjPacked),
+                              cudaMemcpyDeviceToDevice, cudaStream), "handoff packed J");
+        check(cudaMemcpyAsync(exclusions, s.sparseExclusions.pointer,
+                              s.exclusionCount * sizeof(Exclusion),
+                              cudaMemcpyDeviceToDevice, cudaStream), "handoff exclusions");
+        s.ready = false;
+        return 0;
+    }
+    catch (const std::exception& problem)
+    {
+        return fail(problem, error, capacity);
+    }
+}

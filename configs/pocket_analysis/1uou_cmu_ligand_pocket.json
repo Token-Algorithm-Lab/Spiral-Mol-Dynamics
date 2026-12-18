@@ -1,0 +1,62 @@
+{
+  "schema_version": "spiral-md.pocket-analysis.v1",
+  "system_id": "1uou_cmu_ligand_pocket",
+  "description": "Non-FcRn 1UOU-CMU ligand pocket derived from GROMACS topology and coordinates on V100-4. Pocket residues are protein heavy-atom residues within 0.45 nm of the MOL ligand in 1uou_cmu_tip3p_0p15m.gro.",
+  "source": {
+    "machine": "V100-4",
+    "topology": "/home/ubuntu/SpiralAI/experiments/zatom_1uou_openff_amber_gate_20260930/gromacs_conversion_unrestrained/1uou_cmu_tip3p_0p15m.top",
+    "coordinates": "/home/ubuntu/SpiralAI/experiments/zatom_1uou_openff_amber_gate_20260930/gromacs_conversion_unrestrained/1uou_cmu_tip3p_0p15m.gro",
+    "ligand_moleculetype": "MOL",
+    "ligand_heavy_atoms": 16,
+    "selection_cutoff_nm": 0.45
+  },
+  "molecules": [
+    {
+      "name": "system1",
+      "role": "fragment_1",
+      "heavy_group": "fragment_1_pocket_heavy"
+    },
+    {
+      "name": "system2",
+      "role": "fragment_2",
+      "heavy_group": "fragment_2_pocket_heavy"
+    },
+    {
+      "name": "system3",
+      "role": "fragment_3",
+      "heavy_group": "fragment_3_pocket_heavy"
+    },
+    {
+      "name": "system4",
+      "role": "fragment_4",
+      "heavy_group": "fragment_4_pocket_heavy"
+    },
+    {
+      "name": "system5",
+      "role": "fragment_5",
+      "heavy_group": "fragment_5_pocket_heavy"
+    }
+  ],
+  "pocket": {
+    "residues": [
+      {"molecule": "system1", "resnr": 2, "resname": "HIE", "label": "system1_HIE2", "min_distance_nm": 0.321},
+      {"molecule": "system1", "resnr": 3, "resname": "SER", "label": "system1_SER3", "min_distance_nm": 0.265},
+      {"molecule": "system1", "resnr": 4, "resname": "NME", "label": "system1_NME4", "min_distance_nm": 0.342},
+      {"molecule": "system2", "resnr": 2, "resname": "LEU", "label": "system2_LEU2", "min_distance_nm": 0.358},
+      {"molecule": "system3", "resnr": 2, "resname": "ARG", "label": "system3_ARG2", "min_distance_nm": 0.304},
+      {"molecule": "system4", "resnr": 2, "resname": "SER", "label": "system4_SER2", "min_distance_nm": 0.272},
+      {"molecule": "system4", "resnr": 3, "resname": "NME", "label": "system4_NME3", "min_distance_nm": 0.423},
+      {"molecule": "system5", "resnr": 2, "resname": "LYS", "label": "system5_LYS2", "min_distance_nm": 0.264}
+    ],
+    "anchor_pairs": [
+      {"name": "closest_system5_LYS2_to_system1_SER3", "a": "system5_LYS2", "b": "system1_SER3"},
+      {"name": "fragment_bridge_system1_HIE2_to_system3_ARG2", "a": "system1_HIE2", "b": "system3_ARG2"},
+      {"name": "fragment_bridge_system2_LEU2_to_system4_SER2", "a": "system2_LEU2", "b": "system4_SER2"}
+    ],
+    "hydration": {
+      "cutoff_nm": 0.35,
+      "water_resnames": ["SOL", "HOH", "WAT"],
+      "oxygen_atom_names": ["OW", "O"]
+    }
+  }
+}

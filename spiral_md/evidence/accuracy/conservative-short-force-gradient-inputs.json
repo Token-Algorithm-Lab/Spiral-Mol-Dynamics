@@ -1,0 +1,38 @@
+{
+  "schema": "spiral.analytical-double-gradient-input/v1",
+  "purpose": "focused charged-minus-neutral force/energy A/B",
+  "force_analytical_kernel": true,
+  "selection_variable": "GMX_NBNXN_EWALD_ANALYTICAL=1",
+  "center_g96_sha256": "8d9aac6d6de5de047c10a9e94c3a86ea1376ab21f58d5e2d7db130744472b4cf",
+  "atom_index_zero_based": 97,
+  "axis": "y",
+  "center_coordinate_nm": 1.98300004,
+  "nominal_steps_nm": [
+    0.0001,
+    0.0002
+  ],
+  "displacement_nm": {
+    "g97-y-m0100": -9.999999999998899e-05,
+    "g97-y-p0100": 9.999999999998899e-05,
+    "g97-y-m0200": -0.00019999999999997797,
+    "g97-y-p0200": 0.00019999999999997797
+  },
+  "engines": {
+    "cheb": {
+      "binary_sha256": "49d152ec2f9562cab2db67689ad223721865cc3e3bdb8ed9071d7b8e57702167",
+      "library_sha256": "10f1c9bb391c4b6517841ac577f5a7f0a5cc60d29a9e0029938d364fde2aaf76",
+      "header_sha256": "81e09d221f0ac243f0cfaa5edb34492231cbb16a11efc3e75d0096ba4b724e03"
+    },
+    "conservative": {
+      "binary_sha256": "49d152ec2f9562cab2db67689ad223721865cc3e3bdb8ed9071d7b8e57702167",
+      "library_sha256": "8cf57548d162d3ea977ccf2c35c78ef6259690624688e87cc6a3771b3a0ec89d",
+      "header_sha256": "d6f68662d1039ff65dac522cd79114b0f889e1b08eef22b718f613612943c28d"
+    }
+  },
+  "frame_sha256": {
+    "g97-y-m0100": "306183ae06bf84bfbc261facba419dd794b4b6aa4a7379889d96bd205c594072",
+    "g97-y-p0100": "ae67fee4d2d35312d8b69ad05fb30ec806d09e2d1ac7cfefbe4ec8532871c5d8",
+    "g97-y-m0200": "43b0b1d6a2c0069100ab9fa93fd60979dbfa7e2466ee2e7688140a8d5c61299d",
+    "g97-y-p0200": "447e5f4e3142a162ac03830914faaddb0164f4dec12afe4137a9f3c81ac6ff5d"
+  }
+}

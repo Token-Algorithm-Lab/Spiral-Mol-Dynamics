@@ -1,0 +1,52 @@
+{
+  "schema": "spiral.md.membrane-npt-paired-contract/v1",
+  "created_date": "2026-10-15",
+  "scope": "membrane_dynamic_box_after_stock_equilibration",
+  "source": {
+    "root": "/home/ubuntu/spiral-esp-audit/membrane-npt-readiness-20261015-c",
+    "state_sha256": "7b8a505058ec4c4962545f9d80f1e9d3ca10e8b4728d7d65515b3df8648f8b80",
+    "status_note": "The source executor ran 300 ps rather than its v2 contract's 200 ps. Its formal PASS label is not accepted; only the hash-frozen 400 ps terminal states are inputs here.",
+    "seed_terminal_sha256": {
+      "seed-1": {"gro": "a09e1dccea041bc27c0400250a3f633fe292c53b7250c35ea32c97c0c82ae070", "cpt": "d301fe75a981ffa149463c2b9531f3433a6b09fed53afc42e8871a0697ce5f41"},
+      "seed-2": {"gro": "9eac6a579aefed6872e579dc416993b8fac2795a792c36f3793a5e47a470e3c8", "cpt": "551c62aacfafe0c20c167974980e104e572324a1849fa6fd0ec7456ec89e9a76"},
+      "seed-3": {"gro": "a1b3a49e745ec51c9c0068fd78f2faa47f1c768d882fb6ccc29e9591d104b077", "cpt": "9a140c368960b8108c2a391a8947c8446332ca4407abc419d8417e89199e0300"}
+    }
+  },
+  "seeds": [1, 2, 3],
+  "paired_production": {
+    "duration_ps": 100.0,
+    "steps": 50000,
+    "timestep_ps": 0.002,
+    "same_pair_initial_state": "byte-identical coordinates, velocities and box from each hash-frozen terminal GRO",
+    "ensemble": "NPT",
+    "thermostat": "v-rescale, tau_t=0.1 ps",
+    "barostat": "C-rescale, semiisotropic, tau_p=5 ps, ref_p=1 bar, compressibility=4.5e-5 bar^-1"
+  },
+  "candidate": {
+    "name": "Spiral-MD NPT dynamic-box candidate 20261015-e",
+    "core_sha256": "a485ee0e5f24e24369d69478eebf1cd605df577f6b9ad4a01c7ba6e809273b17",
+    "pairlist_plugin_sha256": "611551e606c09855e1f6536af6e7dd341fde0c875ba4be325e9084461430b9e1",
+    "pme_order": 6,
+    "fourier_spacing_nm": 0.16,
+    "ewald_rtol": 1e-5
+  },
+  "baseline": {"name": "unmodified GROMACS 2026.3", "pme_order": 4, "fourier_spacing_nm": 0.04, "ewald_rtol": 1e-6},
+  "gates": {
+    "absolute_conserved_energy_slope_kj_mol_ps_atom_max": 0.0005,
+    "candidate_baseline_slope_delta_kj_mol_ps_atom_max": 0.0002,
+    "candidate_baseline_temperature_mean_delta_k_max": 5.0,
+    "candidate_baseline_temperature_standardized_delta_max": 1.5,
+    "candidate_baseline_potential_mean_delta_kj_mol_atom_max": 0.01,
+    "candidate_baseline_density_relative_mean_delta_max": 0.005,
+    "candidate_baseline_volume_relative_mean_delta_max": 0.005,
+    "candidate_baseline_pressure_standardized_delta_max": 1.5,
+    "candidate_baseline_pressure_target_mean_delta_bar_max": 50.0,
+    "absolute_three_seed_pressure_target_delta_bar_max": 50.0,
+    "required_seed_pairs": 3
+  },
+  "decision": {
+    "pass": "MEMBRANE_NPT_PAIRED_PASS",
+    "fail": "MEMBRANE_NPT_PAIRED_FAIL",
+    "limitation": "A pass closes the membrane short NPT dynamic-box gate only; it is not converged thermodynamics or a universal generality claim."
+  }
+}

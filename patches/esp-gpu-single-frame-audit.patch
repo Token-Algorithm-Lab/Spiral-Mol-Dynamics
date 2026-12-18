@@ -1,0 +1,29 @@
+--- a/pme.cpp
++++ b/pme.cpp
+@@ -140,1 +140,2 @@
+ #include "pme_spread.h"
++#include "spiral_gpu_audit.h"
+@@ -659,1 +660,2 @@
+     gmx::unique_cptr<gmx_pme_t, gmx_pme_destroy> pme(new gmx_pme_t());
++    spiralGpuMdInit(pme.get(), ir);
+@@ -1351,1 +1352,9 @@
+-        spread_on_grid(pme, &atc, &gridsRef.grids, bFirst, true, bDoSplines);
++        spread_on_grid(pme, &atc, &gridsRef.grids, bFirst, !spiralGpuSkipRequested(), bDoSplines);
++        auto spiralGpu = spiralGpuStart(pme, atc, scaledBox);
++        if (spiralGpu.active && spiralGpu.skipCpu) {
++            wallcycle_stop(wcycle, WallCycleCounter::PmeSpread);
++            if (stepWork.computeForces) spiralGpuApply(atc, spiralGpu);
++            if (computeEnergyAndVirial) spiralGpuEnergy(output[gridsRef.gridsIndex], spiralGpu);
++            bFirst = false;
++            continue;
++        }
+@@ -1503,1 +1505,2 @@
+             inc_nrnb(nrnb, eNR_GATHERFBSP, pme->pme_order * pme->pme_order * pme->pme_order * atc.numAtoms());
++            spiralGpuApply(atc, spiralGpu);
+@@ -1516,1 +1519,2 @@
+                 pme->pmeSolve->getCoulombEnergyAndVirial(&output[gridsRef.gridsIndex]);
++                spiralGpuEnergy(output[gridsRef.gridsIndex], spiralGpu);
+@@ -1876,1 +1889,2 @@
+-    delete pme;
++    spiralGpuMdDestroy(pme);
++    delete pme;

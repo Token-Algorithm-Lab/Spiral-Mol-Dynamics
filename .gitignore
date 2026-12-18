@@ -1,0 +1,15 @@
+# Python / build caches
+__pycache__/
+*.pyc
+
+# Editor and temporary logs
+debug.log
+*.log
+
+# Temporary and build outputs (public-package build dirs)
+tmp/
+build/
+
+# Internal infrastructure files must not be re-added accidentally
+scripts/ssh_config_*
+scripts/v1008_tunnel.ps1

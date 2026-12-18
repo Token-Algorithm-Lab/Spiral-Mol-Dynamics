@@ -1,0 +1,25 @@
+{
+  "schema": "spiral.md.membrane-npt-readiness-contract/v1",
+  "created_date": "2026-10-15",
+  "scope": "membrane_common_stock_npt_equilibration_readiness",
+  "source_root": "/home/ubuntu/spiral-esp-audit/crossclass-npt-dynamic-box-20261015-b",
+  "source_relaxation_receipt_sha256": "157cc097663add17f763ea008b9eadb522730387b1df3d3e11223f4e3a515cd2",
+  "seeds": [1, 2, 3],
+  "engine": "unmodified GROMACS 2026.3 single precision, stock P4",
+  "continuation_ps": 200.0,
+  "analysis_window_ps": 100.0,
+  "block_ps": 20.0,
+  "gates": {
+    "absolute_volume_relative_slope_per_ns_max": 0.05,
+    "absolute_density_relative_slope_per_ns_max": 0.05,
+    "absolute_first_last_block_volume_relative_delta_max": 0.005,
+    "absolute_first_last_block_density_relative_delta_max": 0.005,
+    "three_seed_pressure_target_mean_delta_bar_max": 50.0
+  },
+  "decision": {
+    "pass": "MEMBRANE_NPT_READY_FOR_PAIRED_FORK",
+    "fail": "MEMBRANE_NPT_NOT_READY",
+    "rule": "All per-seed volume and density stationarity checks and the aggregate pressure check must pass.",
+    "limitation": "This gate establishes an engineering checkpoint for a paired short-dynamics comparison; it does not claim converged membrane thermodynamics."
+  }
+}

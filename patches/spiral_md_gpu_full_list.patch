@@ -1,0 +1,215 @@
+diff --git a/src/gromacs/nbnxm/pairlist.cpp b/src/gromacs/nbnxm/pairlist.cpp
+--- a/src/gromacs/nbnxm/pairlist.cpp
++++ b/src/gromacs/nbnxm/pairlist.cpp
+@@ -35,6 +35,7 @@
+ #include "gmxpre.h"
+ 
+ #include "pairlist.h"
++#include "spiral_pairlist_runtime.h"
+ 
+ #include "config.h"
+ 
+@@ -43,6 +44,7 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <cstdio>
++#include <cstdlib>
+ #include <cstring>
+ 
+ #include <algorithm>
+@@ -3702,6 +3704,105 @@ void PairlistSet::constructPairlists(InteractionLocality      locality,
+         }
+     }
+ 
++    const char* spiralFullList = std::getenv("SPIRAL_MD_GPU_FULL_LIST");
++    if (spiralFullList != nullptr && std::strcmp(spiralFullList, "1") == 0
++        && locality == InteractionLocality::Local)
++    {
++        if (isCpuType_ || numLists != 1 || gridSet.grids().size() != 1
++            || gridSet.haveFep() || nbat->useBufferFlags()
++            || gridSet.domainSetup().haveMultipleDomains
++            || nbat->xstride != 4 || sizeof(real) != sizeof(float)
++            || nsubpair_target <= 0 || nsubpair_tot_est <= 0)
++        {
++            gmx_fatal(FARGS, "Spiral-MD full-list path requires the FcRn single-GPU grid layout");
++        }
++        const Grid& grid = gridSet.grid(0);
++        matrix box;
++        gridSet.getBox(box);
++        const float boxLength = box[XX][XX];
++        for (int d = 0; d < DIM; ++d)
++        {
++            if (std::fabs(box[d][d] - boxLength) > 1e-5)
++            {
++                gmx_fatal(FARGS, "Spiral-MD full-list path requires a cubic box");
++            }
++            for (int e = 0; e < DIM; ++e)
++            {
++                if (d != e && std::fabs(box[d][e]) > 1e-6)
++                {
++                    gmx_fatal(FARGS, "Spiral-MD full-list path requires an orthogonal box");
++                }
++            }
++        }
++        const int nCells = grid.numCells();
++        const int nRealAtoms = static_cast<int>(gridSet.cells().size());
++        if (grid.cellOffset() != 0 || grid.numAtomsPerCell() != 64
++            || grid.geometry().numAtomsICluster_ != 8
++            || static_cast<int>(exclusions.size()) != nRealAtoms
++            || static_cast<int>(nbat->x().size()) < nCells * 64 * 4
++            || static_cast<int>(gridSet.atomIndices().size()) < nCells * 64
++            || static_cast<int>(grid.packedBoundingBoxes().size()) < nCells * 8 * 6)
++        {
++            gmx_fatal(FARGS, "Spiral-MD full-list path received an unsupported grid");
++        }
++        static std::vector<int> exclusionOffsets;
++        exclusionOffsets.resize(nRealAtoms + 1);
++        exclusionOffsets[0] = 0;
++        for (int atom = 0; atom < nRealAtoms; ++atom)
++        {
++            exclusionOffsets[atom + 1] = exclusionOffsets[atom] + exclusions[atom].size();
++        }
++        const auto exclusionValues = exclusions.elementsView();
++        if (exclusionOffsets[nRealAtoms] != static_cast<int>(exclusionValues.size()))
++        {
++            gmx_fatal(FARGS, "Spiral-MD exclusion offsets are inconsistent");
++        }
++        const float rbb2 = boundingbox_only_distance2(
++                grid.dimensions(), grid.dimensions(), rlist, false, sc_layoutType);
++        SpiralPairlistCounts counts{};
++        char error[512]{};
++        if (searchCycleCounting)
++        {
++            searchCycleCounting->start(enbsCCsearch);
++        }
++        const int status = spiralPairlistPrepare(
++                grid.packedBoundingBoxes().data(), grid.numClustersPerCell().data(),
++                nbat->x().data(), gridSet.atomIndices().data(), gridSet.cells().data(),
++                exclusionOffsets.data(), exclusionValues.data(), nCells, nRealAtoms,
++                exclusionValues.size(), boxLength, rlist, rbb2, nsubpair_target,
++                nsubpair_tot_est, &counts, error, sizeof(error));
++        if (status != 0)
++        {
++            gmx_fatal(FARGS, "Spiral-MD GPU final-list build failed: %s", error);
++        }
++        NbnxnPairlistGpu& list = gpuLists_[0];
++        list.rlist = rlist;
++        list.sci.resize(counts.sci);
++        list.cjPacked.resize(counts.packed);
++        list.excl.resize(counts.exclusions);
++        list.nci_tot = counts.pairs;
++        if (spiralPairlistCopySci(list.sci.data(), counts.sci, error, sizeof(error)) != 0)
++        {
++            gmx_fatal(FARGS, "Spiral-MD SCI handoff failed: %s", error);
++        }
++        natpair_ljq_ = counts.pairs * square(list.na_ci);
++        natpair_lj_ = 0;
++        natpair_q_ = 0;
++        if (searchCycleCounting)
++        {
++            searchCycleCounting->stop(enbsCCsearch);
++        }
++        static bool reported = false;
++        if (!reported)
++        {
++            std::fprintf(stderr,
++                         "Spiral-MD GPU full list active: %d SCI, %d packed J, %d exclusions\n",
++                         counts.sci, counts.packed, counts.exclusions);
++            reported = true;
++        }
++        return;
++    }
++
+     const gmx::DomdecZones* ddZones = gridSet.domainSetup().zones;
+     GMX_ASSERT(locality == InteractionLocality::Local || ddZones != nullptr,
+                "Nonlocal interaction locality with null ddZones.");
+diff --git a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+--- a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
++++ b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+@@ -48,6 +48,7 @@
+ 
+ #include <memory>
+ #include <cstdlib>
++#include <cstring>
+ #include <stdexcept>
+ #include <string>
+ #include <cstdio>
+@@ -92,6 +93,7 @@
+ #include "nbnxm_gpu.h"
+ #include "nbnxm_gpu_data_mgmt.h"
+ #include "pairlistsets.h"
++#include "spiral_pairlist_runtime.h"
+ 
+ namespace gmx
+ {
+@@ -575,6 +577,10 @@ void gpu_upload_shiftvec(NbnxmGpu* nb, const nbnxn_atomdata_t* nbatom)
+ void gpu_init_pairlist(NbnxmGpu* nb, const NbnxnPairlistGpu* h_plist, const InteractionLocality iloc)
+ {
+     char sbuf[STRLEN];
++    const char* spiralFullList = std::getenv("SPIRAL_MD_GPU_FULL_LIST");
++    const bool useSpiralFullList = spiralFullList != nullptr
++                                   && std::strcmp(spiralFullList, "1") == 0
++                                   && iloc == InteractionLocality::Local;
+     // Timing accumulation should happen only if there was work to do
+     // because getLastRangeTime() gets skipped with empty lists later
+     // which leads to the counter not being reset.
+@@ -611,6 +617,8 @@ void gpu_init_pairlist(NbnxmGpu* nb, const NbnxnPairlistGpu* h_plist, const Inte
+ 
+     reallocateDeviceBuffer(
+             &d_plist->sci, h_plist->sci.size(), &d_plist->numSci, &d_plist->sciAllocationSize, deviceContext);
++    if (!useSpiralFullList)
++    {
+     copyToDeviceBuffer(&d_plist->sci,
+                        h_plist->sci.data(),
+                        0,
+@@ -618,6 +626,7 @@ void gpu_init_pairlist(NbnxmGpu* nb, const NbnxnPairlistGpu* h_plist, const Inte
+                        deviceStream,
+                        GpuApiCallBehavior::Async,
+                        bDoTime ? iTimers.pl_h2d.fetchNextEvent() : nullptr);
++    }
+ 
+     /* gpu sorting is only implemented for cuda */
+     if (nbnxmSortListsOnGpu())
+@@ -671,6 +680,8 @@ void gpu_init_pairlist(NbnxmGpu* nb, const NbnxnPairlistGpu* h_plist, const Inte
+                            &d_plist->numPackedJClusters,
+                            &d_plist->packedJClustersAllocationSize,
+                            deviceContext);
++    if (!useSpiralFullList)
++    {
+     copyToDeviceBuffer(&d_plist->cjPacked,
+                        h_plist->cjPacked.list_.data(),
+                        0,
+@@ -678,6 +689,7 @@ void gpu_init_pairlist(NbnxmGpu* nb, const NbnxnPairlistGpu* h_plist, const Inte
+                        deviceStream,
+                        GpuApiCallBehavior::Async,
+                        bDoTime ? iTimers.pl_h2d.fetchNextEvent() : nullptr);
++    }
+ 
+     reallocateDeviceBuffer(&d_plist->imask,
+                            h_plist->cjPacked.size() * sc_gpuClusterPairSplit(sc_layoutType),
+@@ -687,6 +699,8 @@ void gpu_init_pairlist(NbnxmGpu* nb, const NbnxnPairlistGpu* h_plist, const Inte
+ 
+     reallocateDeviceBuffer(
+             &d_plist->excl, h_plist->excl.size(), &d_plist->numExcl, &d_plist->exclAllocationSize, deviceContext);
++    if (!useSpiralFullList)
++    {
+     copyToDeviceBuffer(&d_plist->excl,
+                        h_plist->excl.data(),
+                        0,
+@@ -694,6 +708,16 @@ void gpu_init_pairlist(NbnxmGpu* nb, const NbnxnPairlistGpu* h_plist, const Inte
+                        deviceStream,
+                        GpuApiCallBehavior::Async,
+                        bDoTime ? iTimers.pl_h2d.fetchNextEvent() : nullptr);
++    }
++    else
++    {
++        char error[512]{};
++        if (spiralPairlistCopyDevice(d_plist->sci, d_plist->cjPacked, d_plist->excl,
++                                     deviceStream.stream(), error, sizeof(error)) != 0)
++        {
++            gmx_fatal(FARGS, "Spiral-MD device pair-list handoff failed: %s", error);
++        }
++    }
+ 
+     // Part index is managed on device, through a buffer containing a separate copy of the index
+     // per block, to allow asynchronous incrementation on the GPU without CPU involvement.

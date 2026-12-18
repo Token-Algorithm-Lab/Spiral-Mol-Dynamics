@@ -1,0 +1,36 @@
+--- a/pme.cpp
++++ b/pme.cpp
+@@ -140,1 +140,2 @@
+ #include "pme_spread.h"
++#include "spiral_pme_trace.h"
+@@ -1351,1 +1352,2 @@
+         spread_on_grid(pme, &atc, &gridsRef.grids, bFirst, true, bDoSplines);
++        if (gridsRef.isCoulomb) spiralAtoms(pme, atc);
+@@ -1374,1 +1376,2 @@
+         wallcycle_stop(wcycle, WallCycleCounter::PmeSpread);
++        if (gridsRef.isCoulomb) spiralGrid(pme, gridsRef.grids, "rho.txt");
+@@ -1394,1 +1397,5 @@
+                 gmx_parallel_3dfft_execute(pfft_setup, GMX_FFT_REAL_TO_COMPLEX, thread, wcycle);
++                if (gridsRef.isCoulomb && spiralTraceEnabled(pme)) {
++                    auto trace = spiralFile("dc-before-solve.txt");
++                    trace << cfftgrid[0].re << ' ' << cfftgrid[0].im << '\n';
++                }
+@@ -1436,1 +1443,5 @@
+                 /* do 3d-invfft */
++                if (gridsRef.isCoulomb && spiralTraceEnabled(pme)) {
++                    auto trace = spiralFile("dc-after-solve.txt");
++                    trace << cfftgrid[0].re << ' ' << cfftgrid[0].im << '\n';
++                }
+@@ -1441,1 +1452,2 @@
+                 gmx_parallel_3dfft_execute(pfft_setup, GMX_FFT_COMPLEX_TO_REAL, thread, wcycle);
++                if (gridsRef.isCoulomb) spiralGrid(pme, gridsRef.grids, "phi.txt");
+@@ -1503,1 +1507,2 @@
+             inc_nrnb(nrnb, eNR_GATHERFBSP, pme->pme_order * pme->pme_order * pme->pme_order * atc.numAtoms());
++            if (gridsRef.isCoulomb) spiralForces(pme, atc);
+@@ -1516,1 +1521,6 @@
+                 pme->pmeSolve->getCoulombEnergyAndVirial(&output[gridsRef.gridsIndex]);
++                if (spiralTraceEnabled(pme)) {
++                    auto trace = spiralFile("energy.txt");
++                    trace << output[gridsRef.gridsIndex].coulombEnergy_ << '\n';
++                }
++

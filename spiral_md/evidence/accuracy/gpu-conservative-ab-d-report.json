@@ -1,0 +1,63 @@
+{
+  "scope": "1UOU same-frame GPU nonbonded, CPU PME, charged-minus-neutral",
+  "status": "FAIL",
+  "decision": "do not promote GPU path",
+  "thresholds": {
+    "energy_match_max_float32_ulp": 1.0,
+    "gpu_vs_cpu_conservative_nonwater_relative_l2_max": 0.0001,
+    "gpu_force_change_nonwater_l2_min_kj_mol_nm": 0.001
+  },
+  "gates": {
+    "same_energy_within_one_float32_ulp": false,
+    "gpu_conservative_matches_cpu_conservative": true,
+    "gpu_force_change_is_discriminating": true
+  },
+  "energy_match_max_abs_kj_mol": 0.0390625,
+  "energy_match_max_location": {
+    "state": "charged",
+    "term": "Coulomb (SR)"
+  },
+  "energy_match_max_float32_ulp": 7.0,
+  "energy_match_max_float32_ulp_location": {
+    "state": "charged",
+    "term": "LJ (SR)",
+    "difference_kj_mol": 0.0068359375,
+    "float32_ulp_kj_mol": 0.0009765625
+  },
+  "gpu_conservative_vs_cpu_conservative_nonwater_relative_l2": 5.742331642975239e-06,
+  "gpu_conservative_vs_old_nonwater_l2_kj_mol_nm": 2318.561998733424,
+  "gpu_conservative_vs_old_all_l2_kj_mol_nm": 16585.200360238396,
+  "atom_97_y_charged_minus_neutral_kj_mol_nm": {
+    "old": -670.0319,
+    "conservative": -489.6730299999999
+  },
+  "atom_97_y_conservative_minus_old_kj_mol_nm": 180.35887000000002,
+  "sha256": {
+    "manifest": "5364f34cf44c3b280e1c3e2477c8313a3ab02246351c684d21adfd9d2e62937e",
+    "script": "9a1aeef5e2f8f5afc9c05f9e3216500b3df8fea91006aa669421d1ab83beaf61",
+    "old/binary": "c6b40a14ae990f290a36a046030198681b507c20465d37ce07fee88a9b685e3c",
+    "old/library": "b0a9c7513f0ada762ee6b50c7579270c35fd640e4c7f2b4f8a34dc1b38bc9d14",
+    "old/charged/spec": "f3637f2f9f54f2a5fea66bdeaddda66cd0b7b1510e858c3dc31d814174cd06ce",
+    "old/charged/receipt": "4954694e2f08edfa6e3db2253769d241d6b9d0f8f15c6c6ec86374efb17599d7",
+    "old/charged/energy": "6534d776a569e1a341c142105fbaf2de7a94b303059a0e6818a1ce5806ecf1fa",
+    "old/charged/forces": "27be8140d9a31283b0dd1fda3571a83e755584e22050bfe84485dc42f1455b08",
+    "old/neutral/spec": "451f190019387bb6aa7caa2c3dd9eb795f24a3e4ea9ce10360f9cc9ab992f0b3",
+    "old/neutral/receipt": "b9f9a3430a7f057d736863b5a3b00b8e60289d4dc6319dc807d8edcfdabc81cf",
+    "old/neutral/energy": "c15e70b37945045a4bc53cf09f92bf44eb93c6833eb1dc2e966d679a7f921251",
+    "old/neutral/forces": "7037aa399c83c61cd031336a345b04ab343954771d1e961fb45bb49f3a843785",
+    "conservative/binary": "c6b40a14ae990f290a36a046030198681b507c20465d37ce07fee88a9b685e3c",
+    "conservative/library": "f04380a0c6a15eb6100fbc580014d20996ad80749f102c3db7d72656bd7a38a5",
+    "conservative/charged/spec": "7ef5d3eb57e4bc8118c073c1c240687c7e6a93de04a83f814deadd392bc94bb6",
+    "conservative/charged/receipt": "3a2e8174e370c1085972b97cc40aae6d05ced5c85f86eb9b62b3799b64b5c7bb",
+    "conservative/charged/energy": "07169689043f348a6a54f75e8fc0d2de05b3c45f0e99d9879b8a48fb08ac2b29",
+    "conservative/charged/forces": "1c0bfd52c54cb15b971bef74de50235ced0c618608f762f2d6bf6f3fe1c620bc",
+    "conservative/neutral/spec": "755fe6a720432910e0da794a0df5d0ee6120c389e2a820eb9da1d45f983a2703",
+    "conservative/neutral/receipt": "87e600217c1cee5030135bcd4593fa90a8c356a91ebc76ccd12168389b9b699b",
+    "conservative/neutral/energy": "ec7f6b4f80a0aa8e68fd78e19506567cb93387382faab3c1564cf936cb50dd98",
+    "conservative/neutral/forces": "fddea690a8dbf05eaca088215ec07050aa0b7fef72663aece2242a47f7c57f09",
+    "cpu/cheb/charged/forces": "83883830247ff9f161fbac47ed62c2798ed2471478a8346a3c28739475ee7a98",
+    "cpu/cheb/neutral/forces": "477d09ea47a46b4525187a476383befc99456291985c388ab918a10a99ab28c8",
+    "cpu/conservative/charged/forces": "6888172d286f81906efa6ecee6d097208d06054be1f23dde5b3ae68eb9d523f6",
+    "cpu/conservative/neutral/forces": "52a2b6b1f498431d3cb1ba0eb89992d3918ba09f6b7b90ee856ec0213d7266f9"
+  }
+}

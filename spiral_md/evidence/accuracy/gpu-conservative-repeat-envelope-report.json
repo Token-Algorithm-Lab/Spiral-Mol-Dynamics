@@ -1,0 +1,361 @@
+{
+  "scope": "two independent repeats of matched 1UOU GPU old/conservative A/B",
+  "status": "PASS",
+  "decision": "GPU conservative short-range path connected; no energy shift distinguishable from GPU reduction noise",
+  "gates": {
+    "energy_intervals_overlap_for_every_term": true,
+    "gpu_conservative_matches_cpu_conservative_in_both_repeats": true,
+    "gpu_force_change_is_discriminating_in_both_repeats": true
+  },
+  "repeat_count_per_mode": 2,
+  "limitation": "Two repeats bound this same-frame diagnostic; they are not a production dynamics certificate.",
+  "max_energy_interval_gap_kj_mol": 0.0,
+  "max_energy_interval_gap_location": null,
+  "max_gpu_conservative_vs_cpu_conservative_nonwater_relative_l2": 5.749398105369265e-06,
+  "min_gpu_conservative_vs_old_nonwater_l2_kj_mol_nm": 2318.561998733424,
+  "energy_interval_comparisons": [
+    {
+      "state": "charged",
+      "term": "Bond",
+      "old_repeat_interval_kj_mol": [
+        183.944076538086,
+        183.944076538086
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        183.944076538086,
+        183.944076538086
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Angle",
+      "old_repeat_interval_kj_mol": [
+        451.562408447266,
+        451.562408447266
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        451.562408447266,
+        451.562408447266
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Proper Dih.",
+      "old_repeat_interval_kj_mol": [
+        416.468017578125,
+        416.468017578125
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        416.468017578125,
+        416.468017578125
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Per. Imp. Dih.",
+      "old_repeat_interval_kj_mol": [
+        21.707925796509,
+        21.707925796509
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        21.707925796509,
+        21.707925796509
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "LJ-14",
+      "old_repeat_interval_kj_mol": [
+        110.481346130371,
+        110.481346130371
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        110.481346130371,
+        110.481346130371
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Coulomb-14",
+      "old_repeat_interval_kj_mol": [
+        -716.408996582031,
+        -716.408996582031
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        -716.408996582031,
+        -716.408996582031
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "LJ (SR)",
+      "old_repeat_interval_kj_mol": [
+        14444.697265625,
+        14444.69921875
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        14444.6962890625,
+        14444.7060546875
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Coulomb (SR)",
+      "old_repeat_interval_kj_mol": [
+        -116286.8515625,
+        -116286.8203125
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        -116286.890625,
+        -116286.828125
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Coul. recip.",
+      "old_repeat_interval_kj_mol": [
+        374.142944335938,
+        374.142944335938
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        374.142944335938,
+        374.142944335938
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Position Rest.",
+      "old_repeat_interval_kj_mol": [
+        79.445404052734,
+        79.445404052734
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        79.445404052734,
+        79.445404052734
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "charged",
+      "term": "Potential",
+      "old_repeat_interval_kj_mol": [
+        -100920.8125,
+        -100920.78125
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        -100920.84375,
+        -100920.7890625
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Bond",
+      "old_repeat_interval_kj_mol": [
+        183.944076538086,
+        183.944076538086
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        183.944076538086,
+        183.944076538086
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Angle",
+      "old_repeat_interval_kj_mol": [
+        451.562408447266,
+        451.562408447266
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        451.562408447266,
+        451.562408447266
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Proper Dih.",
+      "old_repeat_interval_kj_mol": [
+        416.468017578125,
+        416.468017578125
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        416.468017578125,
+        416.468017578125
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Per. Imp. Dih.",
+      "old_repeat_interval_kj_mol": [
+        21.707925796509,
+        21.707925796509
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        21.707925796509,
+        21.707925796509
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "LJ-14",
+      "old_repeat_interval_kj_mol": [
+        110.481346130371,
+        110.481346130371
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        110.481346130371,
+        110.481346130371
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Coulomb-14",
+      "old_repeat_interval_kj_mol": [
+        0.0,
+        0.0
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        0.0,
+        0.0
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "LJ (SR)",
+      "old_repeat_interval_kj_mol": [
+        14444.7041015625,
+        14444.7060546875
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        14444.69921875,
+        14444.70703125
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Coulomb (SR)",
+      "old_repeat_interval_kj_mol": [
+        0.0,
+        0.0
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        0.0,
+        0.0
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Coul. recip.",
+      "old_repeat_interval_kj_mol": [
+        0.0,
+        0.0
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        0.0,
+        0.0
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Position Rest.",
+      "old_repeat_interval_kj_mol": [
+        79.445404052734,
+        79.445404052734
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        79.445404052734,
+        79.445404052734
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    },
+    {
+      "state": "neutral",
+      "term": "Potential",
+      "old_repeat_interval_kj_mol": [
+        15708.3134765625,
+        15708.3154296875
+      ],
+      "conservative_repeat_interval_kj_mol": [
+        15708.30859375,
+        15708.31640625
+      ],
+      "intervals_overlap": true,
+      "gap_kj_mol": 0.0
+    }
+  ],
+  "source_reports": {
+    "c": {
+      "status": "FAIL",
+      "energy_gate": {
+        "same_energy_evaluator": false
+      },
+      "atom_97_y": {
+        "old": -670.03184,
+        "conservative": -489.6730299999999
+      }
+    },
+    "d": {
+      "status": "FAIL",
+      "energy_gate": {
+        "same_energy_within_one_float32_ulp": false
+      },
+      "atom_97_y": {
+        "old": -670.0319,
+        "conservative": -489.6730299999999
+      }
+    }
+  },
+  "sha256": {
+    "script": "2c4cd4517ba6ba228b7a617ddce34f03336b92c5aa4492dc3b0e245c476ea074",
+    "c/report": "c17d2dc2dcbd0df9d0fc6eddde26e51b969bf277efbf1ea164447feef6ba721c",
+    "c/old/charged/energy": "d59e658cb00f7c39d01921e50e2a577218154c8b8d70a51e0971c0790907860c",
+    "c/old/neutral/energy": "6f0494fc5a995c86fcb7aa199bf99d9ab7a68a145ac044a5353b4acd69039651",
+    "c/conservative/charged/energy": "92a174e8b036754df50bc9ab18ab82ad9b1d97adff54223c076bc0d9da4959cc",
+    "c/conservative/neutral/energy": "a8b856576ebc40d37380b5561033d5e47231ebb0db3e4440b37c6c97a573b1fe",
+    "d/report": "9c044c19f2e83a5e5b5b9ce00e98b8fc2c487538545444a8d846482f78079bae",
+    "d/old/charged/energy": "6534d776a569e1a341c142105fbaf2de7a94b303059a0e6818a1ce5806ecf1fa",
+    "d/old/neutral/energy": "c15e70b37945045a4bc53cf09f92bf44eb93c6833eb1dc2e966d679a7f921251",
+    "d/conservative/charged/energy": "07169689043f348a6a54f75e8fc0d2de05b3c45f0e99d9879b8a48fb08ac2b29",
+    "d/conservative/neutral/energy": "ec7f6b4f80a0aa8e68fd78e19506567cb93387382faab3c1564cf936cb50dd98"
+  }
+}

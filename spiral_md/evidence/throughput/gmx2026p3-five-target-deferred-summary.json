@@ -1,0 +1,155 @@
+{
+  "schema": "spiral-md.gmx2026p3-deferred-five-target-summary.v1",
+  "created_utc": "2026-10-07T03:16:38.945511+00:00",
+  "status": "FIVE_TARGET_PERFORMANCE_AUTHORIZED",
+  "scope": "five targets; one V100 PCIe GPU; one CPU core; equal-error P4 stock versus P6 Spiral",
+  "runtime_layout": "GPU nonbonded + GPU PME + CPU bonded + GPU update",
+  "accuracy_gate": "three independent charged-minus-zeroq static frames per target",
+  "rows": [
+    {
+      "target": "1S3V",
+      "atoms": 33420,
+      "baseline": "official GROMACS 2026.3 P4, 0.04 nm, ewald-rtol 1e-6",
+      "stock_ns_per_day": 126.0805,
+      "spiral_ns_per_day": 189.411,
+      "spiral_over_stock": 1.50230210064205,
+      "speedup_percent": 50.230210064205004,
+      "within_arm_range_percent": {
+        "stock": 0.13245505847454728,
+        "spiral": 0.29248565289238854
+      },
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1s3v/report.json",
+      "report_sha256": "4301c140c97b02019f162558bc831d00a78675b6bb81c1e2048d5959fc5d5324",
+      "deferred_status_closure": [
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1s3v/run-2-spiral/native-10001.json",
+          "sha256": "7dffcc78416c660d0ed48ca9449be387d892281f69e5e027ca937aef9c19b651"
+        },
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1s3v/run-3-spiral/native-10001.json",
+          "sha256": "a51b774d0204b2e6498135ad62d3d67c7890dfdcd68e90019265e76fa1adda17"
+        }
+      ]
+    },
+    {
+      "target": "3PTB",
+      "atoms": 31578,
+      "baseline": "official GROMACS 2026.3 P4, 0.04 nm, ewald-rtol 1e-6",
+      "stock_ns_per_day": 128.449,
+      "spiral_ns_per_day": 203.352,
+      "spiral_over_stock": 1.5831341621966695,
+      "speedup_percent": 58.31341621966695,
+      "within_arm_range_percent": {
+        "stock": 0.1557038201932417,
+        "spiral": 0.39832408828042126
+      },
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/3ptb/report.json",
+      "report_sha256": "0f91ac912be32ad4bb4e4a9c514f17e6731f06c636f530a244ccb8c666cf269e",
+      "deferred_status_closure": [
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/3ptb/run-2-spiral/native-10001.json",
+          "sha256": "0ef68208e03e7d8ca97a58588c7797779a3b9dc7f8684540ede9c27ad24d59dc"
+        },
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/3ptb/run-3-spiral/native-10001.json",
+          "sha256": "af2a345f710037bdbe917b41f412cc019f4ae37cc4a5d4bb17f6a508658d532a"
+        }
+      ]
+    },
+    {
+      "target": "1OF6",
+      "atoms": 57275,
+      "baseline": "official GROMACS 2026.3 P4, 0.04 nm, ewald-rtol 1e-6",
+      "stock_ns_per_day": 81.133,
+      "spiral_ns_per_day": 119.214,
+      "spiral_over_stock": 1.4693651165370443,
+      "speedup_percent": 46.93651165370443,
+      "within_arm_range_percent": {
+        "stock": 0.2637644361727024,
+        "spiral": 0.49826362675524194
+      },
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1of6/report.json",
+      "report_sha256": "f3440e4c548f9f6c91206fd2a926bdadaec504b1795ab49f1e60b2c2b1e51e42",
+      "deferred_status_closure": [
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1of6/run-2-spiral/native-10001.json",
+          "sha256": "717508bf05043601d3f1447d533657163012ca0222c626a6792e9952c5bb49e4"
+        },
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1of6/run-3-spiral/native-10001.json",
+          "sha256": "51a11822728387dcd9377358d83bd546d29f1f8ae0c31f56da03f9cee4cdc07b"
+        }
+      ]
+    },
+    {
+      "target": "1HSG",
+      "atoms": 35945,
+      "baseline": "official GROMACS 2026.3 P4, 0.04 nm, ewald-rtol 1e-6",
+      "stock_ns_per_day": 109.4225,
+      "spiral_ns_per_day": 177.321,
+      "spiral_over_stock": 1.6205168041307776,
+      "speedup_percent": 62.05168041307776,
+      "within_arm_range_percent": {
+        "stock": 0.0996138819712663,
+        "spiral": 0.15452202502805698
+      },
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1hsg/report.json",
+      "report_sha256": "4b5a14a6509a571fce5c9658bd43fb0a2d3e2791dbcbdec66b570c4500bc1921",
+      "deferred_status_closure": [
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1hsg/run-2-spiral/native-10001.json",
+          "sha256": "f46dbd625b116743f639d18b9401ede958bff57a063d7718f242ba9ac4034e8f"
+        },
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/1hsg/run-3-spiral/native-10001.json",
+          "sha256": "a2aec4f46d813b063e69fd7bb492381aa9d6dfffca92237c5b40a9b027ebc673"
+        }
+      ]
+    },
+    {
+      "target": "9NWY",
+      "atoms": 129347,
+      "baseline": "official GROMACS 2026.3 P4, 0.033 nm, ewald-rtol 1e-6",
+      "stock_ns_per_day": 24.0135,
+      "spiral_ns_per_day": 54.900000000000006,
+      "spiral_over_stock": 2.2862140046224,
+      "speedup_percent": 128.62140046224,
+      "within_arm_range_percent": {
+        "stock": 0.10410810585711612,
+        "spiral": 0.040072859744988094
+      },
+      "report_path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/9nwy/report.json",
+      "report_sha256": "0847d1126fa4cd2181b08e83d1c706a9788ac54cb00108500ca13c50cd4b23b3",
+      "deferred_status_closure": [
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/9nwy/run-2-spiral/native-10001.json",
+          "sha256": "88e77f3f7fee37a83e9ba9c939287ed2bd1f8e6793197683a638bee0a74c6896"
+        },
+        {
+          "path": "/home/ubuntu/spiral-esp-audit/spiral-md-gmx2026p3-native-dd-20261006-a/equal-error-abba-five-target-deferred-gpu-update-20261007-a/9nwy/run-3-spiral/native-10001.json",
+          "sha256": "708dce74baf4b21493011c60f360c44f5b174126214918fedc89ef47f14d638e"
+        }
+      ]
+    }
+  ],
+  "geometric_mean_spiral_over_stock": 1.6689181124245156,
+  "geometric_mean_speedup_percent": 66.89181124245155,
+  "minimum_ratio": 1.4693651165370443,
+  "minimum_ratio_target": "1OF6",
+  "maximum_ratio": 2.2862140046224,
+  "maximum_ratio_target": "9NWY",
+  "identity_sha256": {
+    "stock_gmx": "f255bd8e9dc3046639d3f304dd18d6eadf4f051ced085e6c51c9ce69a1729c1a",
+    "stock_libgromacs": "8e3912963f00f0a00555c56fb2fd4b1b1379ac70918fa302d5c403570101be92",
+    "spiral_gmx": "a9175d259054638610b1376e606b361379b4c39d2fdd8491a3552fed35fcf6ad",
+    "spiral_libgromacs": "cfe96b91009500bbb9141dda5498ec1bf665550f9f78bb2dfb4eefd6f4a39e66",
+    "spiral_plugin": "fa27b212b9543ce0d0b9f8863b6c58c3dfc69d4cbc1e04050471dffe23cc80e7",
+    "runner": "b8d37793d21b508437cc76a74e56d4dcacda3545dd65ba15b4408c751e34d15e",
+    "benchmark_script": "6d17e5e8aeb38f0c858e5163b9d65bc82c164dd85330b5fe5819f918937e5eaf"
+  },
+  "limitations": [
+    "Two 10,000-step timing repeats per arm do not form a long-time statistical confidence interval.",
+    "The result is certified only for the recorded V100 PCIe single-GPU layout.",
+    "The two engines use independently error-qualified settings, not the same TPR."
+  ]
+}

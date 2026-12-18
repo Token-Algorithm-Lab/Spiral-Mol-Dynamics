@@ -1,0 +1,140 @@
+{
+  "schema_version": "spiral-md.pocket-analysis.v1",
+  "system_id": "9b28_a1aia_a2101_static",
+  "description": "Static ligand pocket derived from evidence\\pocket-generalization-inventory-20260930\\pocket_sources\\9B28\\9B28_protein.pdb and evidence\\pocket-generalization-inventory-20260930\\pocket_sources\\9B28\\sites\\9B28_A1AIA_A_2101.sdf using protein heavy atoms within 4.5 A of the ligand.",
+  "source": {
+    "protein": "evidence\\pocket-generalization-inventory-20260930\\pocket_sources\\9B28\\9B28_protein.pdb",
+    "ligand": "evidence\\pocket-generalization-inventory-20260930\\pocket_sources\\9B28\\sites\\9B28_A1AIA_A_2101.sdf",
+    "ligand_id": "9B28_A1AIA_A_2101",
+    "ligand_atoms": 30,
+    "ligand_heavy_atoms": 16,
+    "selection_cutoff_angstrom": 4.5,
+    "selection_basis": "protein heavy atoms within cutoff of ligand heavy atoms"
+  },
+  "molecules": [
+    {
+      "name": "chain_A",
+      "role": "protein_chain_A",
+      "heavy_group": "chain_A_pocket_heavy"
+    }
+  ],
+  "pocket": {
+    "residues": [
+      {
+        "molecule": "chain_A",
+        "resnr": 875,
+        "resname": "PHE",
+        "label": "A_F875",
+        "min_distance_angstrom": 3.796
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 878,
+        "resname": "TYR",
+        "label": "A_Y878",
+        "min_distance_angstrom": 3.462
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 879,
+        "resname": "THR",
+        "label": "A_T879",
+        "min_distance_angstrom": 4.091
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 882,
+        "resname": "TYR",
+        "label": "A_Y882",
+        "min_distance_angstrom": 3.756
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 911,
+        "resname": "TYR",
+        "label": "A_Y911",
+        "min_distance_angstrom": 3.293
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 915,
+        "resname": "LEU",
+        "label": "A_L915",
+        "min_distance_angstrom": 3.784
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 919,
+        "resname": "LYS",
+        "label": "A_K919",
+        "min_distance_angstrom": 3.305
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 947,
+        "resname": "ASP",
+        "label": "A_D947",
+        "min_distance_angstrom": 4.342
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 985,
+        "resname": "ARG",
+        "label": "A_R985",
+        "min_distance_angstrom": 2.846
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 989,
+        "resname": "ILE",
+        "label": "A_I989",
+        "min_distance_angstrom": 3.465
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 1140,
+        "resname": "PHE",
+        "label": "A_F1140",
+        "min_distance_angstrom": 3.584
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 1143,
+        "resname": "ARG",
+        "label": "A_R1143",
+        "min_distance_angstrom": 3.367
+      },
+      {
+        "molecule": "chain_A",
+        "resnr": 1148,
+        "resname": "PRO",
+        "label": "A_P1148",
+        "min_distance_angstrom": 3.586
+      }
+    ],
+    "anchor_pairs": [
+      {
+        "name": "closest_to_farthest_A_R985_to_A_D947",
+        "a": "A_R985",
+        "b": "A_D947"
+      },
+      {
+        "name": "middle_span_A_Y878_to_A_Y882",
+        "a": "A_Y878",
+        "b": "A_Y882"
+      }
+    ],
+    "hydration": {
+      "cutoff_nm": 0.35,
+      "water_resnames": [
+        "SOL",
+        "HOH",
+        "WAT"
+      ],
+      "oxygen_atom_names": [
+        "OW",
+        "O"
+      ]
+    }
+  }
+}

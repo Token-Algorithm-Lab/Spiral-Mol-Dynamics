@@ -1,0 +1,86 @@
+diff --git a/src/gromacs/nbnxm/gpu_types_common.h b/src/gromacs/nbnxm/gpu_types_common.h
+--- a/src/gromacs/nbnxm/gpu_types_common.h
++++ b/src/gromacs/nbnxm/gpu_types_common.h
+@@ -238,5 +238,6 @@ struct NBParamGpu
+     bool spiralEspEnabled = false;
+     int spiralEspEnergyCount = 0;
+     float spiralEspEnergy[32] = {};
++    float spiralEspLinearEnergy = 0;
+     float spiralEspInvCutoff = 0;
+     float spiralEspSelf = 0;
+diff --git a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+--- a/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
++++ b/src/gromacs/nbnxm/nbnxm_gpu_data_mgmt.cpp
+@@ -252,8 +252,14 @@ static inline void set_cutoff_parameters(NBParamGpu*                nbp,
+         }
+ 
+         nbp->spiralEspEnergyCount = energy.size();
++        const int degree = static_cast<int>(energy.size()) - 1;
+         for (std::size_t k = 0; k < energy.size(); ++k)
+         {
+-            nbp->spiralEspEnergy[k] = energy[k];
++            const int forceFactor = degree - static_cast<int>(k) - 1;
++            if (forceFactor == 0)
++            {
++                nbp->spiralEspLinearEnergy = energy[k];
++            }
++            nbp->spiralEspEnergy[k] = static_cast<float>(forceFactor) * energy[k];
+         }
+         nbp->spiralEspInvCutoff = 1 / ic.coulomb.cutoff;
+diff --git a/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh b/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh
+--- a/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh
++++ b/src/gromacs/nbnxm/cuda/spiral_esp_short.cuh
+@@ -9,15 +9,15 @@ __device__ inline float spiralEspShortPolynomial(const float* coefficients, int count, float x)
+     return value;
+ }
+ 
+-// Returns x*P'(x)-P(x), the radial force factor for P(x)/r.
+-__device__ inline float spiralEspShortEnergyForce(const float* coefficients, int count, float x)
++// The force polynomial loses the linear term; retain it separately for energy steps.
++__device__ inline float spiralEspShortEnergyFromForce(const float* force, int count, float linear, float x)
+ {
+-    float energy = coefficients[0];
+-    float derivative = 0;
+-    for (int k = 1; k < count; ++k)
++    float energy = 0;
++    for (int k = 0; k < count; ++k)
+     {
+-        derivative = fmaf(x, derivative, energy);
+-        energy = fmaf(x, energy, coefficients[k]);
++        const int factor = count - k - 2;
++        const float coefficient = factor == 0 ? linear : force[k] / static_cast<float>(factor);
++        energy = fmaf(x, energy, coefficient);
+     }
+-    return fmaf(x, derivative, -energy);
++    return energy;
+ }
+diff --git a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+--- a/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
++++ b/src/gromacs/nbnxm/cuda/nbnxm_cuda_kernel.cuh
+@@ -644,6 +644,6 @@
+                                           * (nbparam.spiralEspEnabled
+                                                      ? (int_bit
+-                                                        + spiralEspShortEnergyForce(
++                                                        + spiralEspShortPolynomial(
+                                                                 nbparam.spiralEspEnergy,
+                                                                 nbparam.spiralEspEnergyCount,
+                                                                 r2 * inv_r * nbparam.spiralEspInvCutoff))
+@@ -655,6 +655,6 @@
+                                           * (nbparam.spiralEspEnabled
+                                                      ? (int_bit
+-                                                        + spiralEspShortEnergyForce(
++                                                        + spiralEspShortPolynomial(
+                                                                 nbparam.spiralEspEnergy,
+                                                                 nbparam.spiralEspEnergyCount,
+                                                                 r2 * inv_r * nbparam.spiralEspInvCutoff))
+@@ -680,8 +680,9 @@
+                                            * (int_bit
+                                                       - (nbparam.spiralEspEnabled
+-                                                                 ? spiralEspShortPolynomial(
++                                                                 ? spiralEspShortEnergyFromForce(
+                                                                          nbparam.spiralEspEnergy,
+                                                                          nbparam.spiralEspEnergyCount,
++                                                                         nbparam.spiralEspLinearEnergy,
+                                                                          r2 * inv_r
+                                                                                  * nbparam.spiralEspInvCutoff)
+                                                                  : erff(r2 * inv_r * beta)))

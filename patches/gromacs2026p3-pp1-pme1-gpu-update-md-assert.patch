@@ -1,0 +1,11 @@
+--- a/src/gromacs/mdrun/md.cpp
++++ b/src/gromacs/mdrun/md.cpp
+@@ -427,7 +427,7 @@
+     // TODO: the assertions below should be handled by UpdateConstraintsBuilder.
+     if (useGpuForUpdate)
+     {
+-        GMX_RELEASE_ASSERT(!haveDDAtomOrdering(*cr_) || ddUsesUpdateGroups(*cr_->dd)
++        GMX_RELEASE_ASSERT(!havePPDomainDecomposition(cr_->dd) || ddUsesUpdateGroups(*cr_->dd)
+                                    || constr_ == nullptr || constr_->numConstraintsTotal() == 0,
+                            "Constraints in domain decomposition are only supported with update "
+                            "groups if using GPU update.\n");

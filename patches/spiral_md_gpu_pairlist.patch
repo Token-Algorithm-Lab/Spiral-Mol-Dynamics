@@ -1,0 +1,184 @@
+--- a/src/gromacs/nbnxm/pairlist.cpp
++++ b/src/gromacs/nbnxm/pairlist.cpp
+@@ -42,1 +42,3 @@
+ #include <cassert>
++#include <cstdlib>
++#include <dlfcn.h>
+@@ -3734,4 +3736,177 @@ void PairlistSet::constructPairlists(InteractionLocality      locality,
+         }
+     }
+ 
++    // Experimental FcRn-only path. The CUDA library supplies candidates; the
++    // existing GROMACS code below still builds exclusion masks and GPU ABI data.
++    const char* spiralSearch = std::getenv("SPIRAL_MD_GPU_SEARCH");
++    if (spiralSearch != nullptr && std::strcmp(spiralSearch, "1") == 0
++        && locality == InteractionLocality::Local)
++    {
++        if (isCpuType_ || numLists != 1 || gridSet.grids().size() != 1
++            || gridSet.haveFep() || nbat->useBufferFlags()
++            || gridSet.domainSetup().haveMultipleDomains)
++        {
++            gmx_fatal(FARGS, "Spiral-MD GPU search requires a single GPU list, one grid, no FEP, no DD, and no buffer flags");
++        }
++        const Grid& grid = gridSet.grid(0);
++        matrix box;
++        gridSet.getBox(box);
++        const real boxLength = box[XX][XX];
++        for (int d = 0; d < DIM; ++d)
++        {
++            if (std::fabs(box[d][d] - boxLength) > 1e-5)
++            {
++                gmx_fatal(FARGS, "Spiral-MD GPU search currently requires a cubic box");
++            }
++            for (int e = 0; e < DIM; ++e)
++            {
++                if (d != e && std::fabs(box[d][e]) > 1e-6)
++                {
++                    gmx_fatal(FARGS, "Spiral-MD GPU search currently requires an orthogonal box");
++                }
++            }
++        }
++        if (grid.cellOffset() != 0 || grid.numAtomsPerCell() != 64
++            || grid.geometry().numAtomsICluster_ != 8)
++        {
++            gmx_fatal(FARGS, "Spiral-MD GPU search requires the captured GPU grid layout");
++        }
++        struct SpiralCandidate
++        {
++            int jCluster;
++            unsigned int mask;
++        };
++        using Enumerate = int (*)(const float*, const int*, int, float, float,
++                                  int*, SpiralCandidate*, int);
++        static void* library = dlopen("libspiralpairlist.so", RTLD_NOW | RTLD_LOCAL);
++        if (library == nullptr)
++        {
++            gmx_fatal(FARGS, "Could not load Spiral-MD GPU search library: %s", dlerror());
++        }
++        static auto enumerate = reinterpret_cast<Enumerate>(dlsym(library, "spiral_pairlist_enumerate"));
++        if (enumerate == nullptr)
++        {
++            gmx_fatal(FARGS, "Could not resolve Spiral-MD GPU search entry point");
++        }
++        constexpr int c_shiftsPerCell = 23;
++        const int nSources = grid.numCells() * c_shiftsPerCell;
++        static std::vector<int> offsets;
++        static std::vector<SpiralCandidate> candidates;
++        offsets.resize(nSources + 1);
++        candidates.resize(500000);
++        int populated = 0;
++        for (int cell = 0; cell < grid.numCells(); ++cell)
++        {
++            populated += grid.numClustersPerCell()[cell] > 0;
++        }
++        if (std::getenv("SPIRAL_MD_GPU_SEARCH_VERBOSE") != nullptr)
++        {
++            std::fprintf(stderr, "Spiral-MD grid: cells=%d populated=%d packed-boxes=%zu\n",
++                         grid.numCells(), populated, grid.packedBoundingBoxes().size());
++        }
++        if (searchCycleCounting)
++        {
++            searchCycleCounting->start(enbsCCsearch);
++        }
++        const int total = enumerate(grid.packedBoundingBoxes().data(),
++                                    grid.numClustersPerCell().data(), grid.numCells(),
++                                    static_cast<float>(boxLength), static_cast<float>(rlist),
++                                    offsets.data(), candidates.data(), candidates.size());
++        if (total < 0 || total > static_cast<int>(candidates.size()) || offsets[nSources] != total)
++        {
++            gmx_fatal(FARGS, "Spiral-MD GPU candidate enumeration failed");
++        }
++        if (populated > 0 && total == 0)
++        {
++            gmx_fatal(FARGS, "Spiral-MD GPU search produced an empty list for a populated grid");
++        }
++        NbnxnPairlistGpu& nbl = gpuLists_[0];
++        nbl.rlist = rlist;
++        sync_work<sc_layoutType>(&nbl);
++        searchWork[0].ndistc = 0;
++        for (int source = 0; source < nSources; ++source)
++        {
++            const int begin = offsets[source];
++            const int end = offsets[source + 1];
++            if (begin == end)
++            {
++                continue;
++            }
++            if (begin < 0 || end < begin || end > total)
++            {
++                gmx_fatal(FARGS, "Spiral-MD GPU candidate offsets invalid");
++            }
++            std::sort(candidates.begin() + begin, candidates.begin() + end,
++                      [](const SpiralCandidate& a, const SpiralCandidate& b)
++                      { return a.jCluster < b.jCluster; });
++            const int iCell = source / c_shiftsPerCell;
++            const int shift = source % c_shiftsPerCell;
++            addNewIEntry<sc_layoutType>(&nbl, iCell, shift, 0);
++            int previousJ = -1;
++            for (int index = begin; index < end; ++index)
++            {
++                const SpiralCandidate candidate = candidates[index];
++                if (candidate.jCluster <= previousJ || candidate.jCluster < 0
++                    || candidate.jCluster >= grid.numCells() * 8 || candidate.mask == 0)
++                {
++                    gmx_fatal(FARGS, "Spiral-MD GPU candidate order or value invalid");
++                }
++                previousJ = candidate.jCluster;
++                const int packedIndex = nbl.work->cj_ind / 4;
++                const int slot = nbl.work->cj_ind % 4;
++                if (packedIndex == nbl.cjPacked.size())
++                {
++                    nbl.cjPacked.resize(nbl.cjPacked.size() + 1);
++                    auto& packed = nbl.cjPacked.list_[packedIndex];
++                    for (int j = 0; j < 4; ++j)
++                    {
++                        packed.cj[j] = 0;
++                    }
++                    for (int warp = 0; warp < 2; ++warp)
++                    {
++                        packed.imei[warp].imask = 0;
++                        packed.imei[warp].excl_ind = 0;
++                    }
++                }
++                auto& packed = nbl.cjPacked.list_[packedIndex];
++                packed.cj[slot] = candidate.jCluster;
++                for (int warp = 0; warp < 2; ++warp)
++                {
++                    packed.imei[warp].imask |= candidate.mask << (slot * 8);
++                }
++                if (shift == c_centralShiftIndex && candidate.jCluster / 8 == iCell)
++                {
++                    setSelfAndNewtonExclusionsGpu<sc_layoutType>(
++                            &nbl, packedIndex, slot, candidate.jCluster % 8);
++                }
++                nbl.work->cj_ind++;
++                nbl.nci_tot += __builtin_popcount(candidate.mask);
++                nbl.sci.back().cjPackedEnd = divideRoundUp(nbl.work->cj_ind, 4);
++            }
++            if (!exclusions.empty())
++            {
++                setExclusionsForIEntry<sc_layoutType>(gridSet, &nbl,
++                                                        shift == c_centralShiftIndex,
++                                                        get_2log(nbl.na_cj), exclusions);
++            }
++            closeIEntry<sc_layoutType>(&nbl, 0, false, 0, 0, 1);
++        }
++        natpair_ljq_ = nbl.nci_tot * nbl.na_ci * nbl.na_cj;
++        natpair_lj_ = 0;
++        natpair_q_ = 0;
++        sort_sci(&nbl);
++        if (searchCycleCounting)
++        {
++            searchCycleCounting->stop(enbsCCsearch);
++        }
++        static bool first = true;
++        if (first)
++        {
++            std::fprintf(stderr, "Spiral-MD GPU search active: %d cells, %d candidates, %zu i-lists, %zu packed groups\n",
++                         grid.numCells(), total, nbl.sci.size(), nbl.cjPacked.size());
++            first = false;
++        }
++        return;
++    }
++
+     const gmx::DomdecZones* ddZones = gridSet.domainSetup().zones;

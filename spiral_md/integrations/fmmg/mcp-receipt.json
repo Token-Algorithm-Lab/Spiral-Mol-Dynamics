@@ -1,0 +1,103 @@
+{
+  "schema": "spiral.md.mcp-integration-test.v1",
+  "status": "PASS",
+  "registry_version": "1.2.4",
+  "tool_count": 23,
+  "skills": 11,
+  "preflight_job": "job-873483da7c99e8bc80573d05",
+  "preflight": {
+    "schema": "spiral.md.preflight.v1",
+    "inspection": {
+      "engine_profile": "diagnostic-only",
+      "build_id": "3090-existing-build-diagnostic-only",
+      "engine_components": [
+        {
+          "role": "gmx",
+          "sha256": "d6c4db33970f2f03d9eee53af940a6338d14fbbc800d97b0b9aef4cf1ef1459b"
+        },
+        {
+          "role": "libgromacs",
+          "sha256": "53b5a80ff7b5e269071aad552af0ede37649c73a1479486db06382ebd40638f3"
+        },
+        {
+          "role": "esp_plugin",
+          "sha256": "a6ee1a318ab3d422aa09ce73b31437c0425013a931785be5dbc18d71093c12ef"
+        },
+        {
+          "role": "pairlist_plugin",
+          "sha256": "16cc3b6bdc77a306a72d533b88e40d16fef72f73f90a339867507d2277a6daaf"
+        }
+      ],
+      "engine_version": "                       :-) GROMACS - gmx, 2026.0-dev (-:\n\nExecutable:   /root/spiral-md-hardware-20260928/short-horner-20261001/build-sm86/build/bin/gmx\nData prefix:  /root/spiral-md-hardware-20260928/short-horner-20261001/build-sm86/source (source tree)\nWorking dir:  /root/spiral-md-mcp-integration-20261012/gateway\nCommand line:\n  gmx --version\n\nGROMACS version:     2026.0-dev\nPrecision:           mixed\nMemory model:        64 bit\nMPI library:         thread_mpi\nOpenMP support:      enabled (GMX_OPENMP_MAX_THREADS = 128)\nGPU support:         CUDA\nNBNxM GPU setup:     super-cluster 2x2x2 / cluster 8 (cluster-pair splitting on)\nSIMD instructions:   AVX2_256\nCPU FFT library:     fftw-3.3.11-sse2-avx\nGPU FFT library:     cuFFT\nMulti-GPU FFT:       none\nRDTSCP usage:        enabled\nTNG support:         enabled\nHwloc support:       disabled\nTracing support:     disabled\nC compiler:          /root/miniforge3/bin/x86_64-conda-linux-gnu-gcc GNU 13.4.0\nC compiler flags:    -Wno-array-bounds -fexcess-precision=fast -funroll-all-loops -mavx2 -mfma -Wall -Wno-unused -Wunused-value -Wunused-parameter -Wextra -Wno-sign-compare -Wpointer-arith -Wpedantic -Wundef -Werror=stringop-truncation -Wno-missing-field-initializers -O3 -DNDEBUG\nC++ compiler:        /root/miniforge3/bin/x86_64-conda-linux-gnu-g++ GNU 13.4.0\nC++ compiler flags:  -Wno-array-bounds -fexcess-precision=fast -funroll-all-loops -mavx2 -mfma -Wall -Wextra -Wpointer-arith -Wmissing-declarations -Wpedantic -Wundef -Wstringop-truncation -Wno-missing-field-initializers -Wno-cast-function-type-strict SHELL:-fopenmp -O3 -DNDEBUG\nBLAS library:        Internal\nLAPACK library:      Internal\nCUDA compiler:       /root/miniforge3/bin/nvcc nvcc: NVIDIA (R) Cuda compiler driver;Copyright (c) 2005-2025 NVIDIA Corporation;Built on Fri_Feb_21_20:23:50_PST_2025;Cuda compilation tools, release 12.8, V12.8.93;Build cuda_12.8.r12.8/compiler.35583870_0\nCUDA compiler flags: -O3 -DNDEBUG\nCUDA driver:         13.0\nCUDA runtime:        12.80\n\n\n",
+      "tpr": {
+        "integrator": "md",
+        "tcoupl": "no",
+        "pcoupl": "no",
+        "coulombtype": "pme",
+        "vdw-type": "cut-off",
+        "pbc": "xyz",
+        "free-energy": "no",
+        "nsteps": 50000,
+        "init-step": 0,
+        "pme-order": 6,
+        "fourier-nx": 72,
+        "fourier-ny": 72,
+        "fourier-nz": 72,
+        "natoms": 116766,
+        "nstxout-compressed": 0,
+        "nstenergy": 100,
+        "dt": 0.002,
+        "tinit": 0.0,
+        "rcoulomb": 1.0,
+        "epsilon-r": 1.0,
+        "box_nm": [
+          [
+            10.6208,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            10.6208,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            10.6208
+          ]
+        ]
+      },
+      "requested_steps": null,
+      "limits": {
+        "max_steps": 50000,
+        "pme_orders": [
+          6
+        ],
+        "max_prepared_duration_ns": 0.1
+      },
+      "timeout_seconds": 1800,
+      "chemical_preparation": "declared provenance; not independently validated",
+      "scope": "registered native engine; one local GPU; no CPU/stock fallback"
+    },
+    "input_refs": {
+      "prepared_system": "artifact://art-83c48deb26264ca4a7e0833190dfeefd/prepared.json",
+      "target_profile": "artifact://art-83c48deb26264ca4a7e0833190dfeefd/target_profile.json"
+    }
+  },
+  "checks": [
+    "tool discovery",
+    "live operation contracts",
+    "published reference",
+    "dry run does not dispatch",
+    "CPU preflight worker COMPLETE",
+    "delivery manifest",
+    "job file listing",
+    "delivery fetch",
+    "trajectory-disabled TPR refused",
+    "client command injection refused",
+    "simulate shares GPU admission; analysis does not reserve GPU"
+  ],
+  "gpu_compute_dispatched": false,
+  "public_service_modified": false
+}

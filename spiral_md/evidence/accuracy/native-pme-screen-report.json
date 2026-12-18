@@ -1,0 +1,3646 @@
+{
+  "created_utc": "2026-09-25T03:07:20.951108+00:00",
+  "gpu": "0, GPU-7d0b79b3-af5d-6211-b47e-52b88d808424, 0, 0",
+  "scope": "Unmodified stock 2026.3 GPU PME; same three frozen references as ESP p6/72",
+  "gate": 0.0001,
+  "candidate_plan": [
+    [
+      96,
+      1e-05
+    ],
+    [
+      120,
+      1e-05
+    ],
+    [
+      144,
+      1e-05
+    ],
+    [
+      120,
+      1e-06
+    ],
+    [
+      144,
+      1e-06
+    ],
+    [
+      168,
+      1e-06
+    ],
+    [
+      192,
+      1e-06
+    ]
+  ],
+  "selection": "EM first; survivors all three frames; timing only after all gates pass",
+  "input_manifest_sha256": "70466f9ce64d93a65eb60f876596ece7075013f81787ee4043f5fb3d4a3e6026",
+  "esp_gate_sha256": "b907a371eb9953c287d72601eebb61b0dca6410c20c4745a68e978c79bc893c9",
+  "script_sha256": "a3c74f2de8ec1803f9b4e237c2cddf8c7297eb1bfc5b4ed98caee72442abe317",
+  "cases": {
+    "p4_96_rtol1e-05": {
+      "mesh": 96,
+      "rtol": 1e-05,
+      "inputs": {
+        "charged": {
+          "sha256": "8e526d520d3060b0335069d5d33d7e7cbe75153244ffed1d6de489c5833a7ad6",
+          "diff_count": 4,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 96)",
+            "inputrec->nky (72 - 96)",
+            "inputrec->nkz (72 - 96)",
+            "inputrec->pme_order (6 - 4)"
+          ]
+        },
+        "neutral": {
+          "sha256": "303b22803738d16c67616ac442caab4a86a691e33b94ca5acbedaeaa02e20408",
+          "diff_count": 11670,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 96)",
+            "inputrec->nky (72 - 96)",
+            "inputrec->nkz (72 - 96)",
+            "inputrec->pme_order (6 - 4)"
+          ]
+        }
+      },
+      "frames": {
+        "em": {
+          "states": {
+            "charged": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 67877.703125,
+                "LJ (SR)": 269795.28125,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": -2275518.5,
+                "Coul. recip.": 10282.20703125,
+                "Potential": -1914347.25
+              },
+              "virial_kj_mol": [
+                [
+                  -697299.562,
+                  -15369.7207,
+                  36631.4023
+                ],
+                [
+                  -15369.4785,
+                  -723033.062,
+                  -11334.4766
+                ],
+                [
+                  36631.5898,
+                  -11330.7734,
+                  -748742.438
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_96_rtol1e-05/charged.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_96_rtol1e-05/em/charged/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "639066c401c86b1c7adaf20b678cb662e7ea2391bc28a173e6bbafda8cff26b0",
+              "debug_sha256": "e8b9abc21308ffc0879747abb937c47289e4ed1cf7e21eb6566494a952f6f5b2"
+            },
+            "neutral": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 0.0,
+                "LJ (SR)": 269795.40625,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": 0.0,
+                "Coul. recip.": 0.0,
+                "Potential": 283011.46875
+              },
+              "virial_kj_mol": [
+                [
+                  -1055213.38,
+                  7307.22168,
+                  44595.0586
+                ],
+                [
+                  7305.99414,
+                  -1105799.5,
+                  -25063.1719
+                ],
+                [
+                  44593.5664,
+                  -25062.9219,
+                  -1106683.0
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_96_rtol1e-05/neutral.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_96_rtol1e-05/em/neutral/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "dfbbfa3c94c0a1071446e9d421adccfd44dac95ae76787527dc398b835d5707a",
+              "debug_sha256": "09a9d1bb79506e75fffde971bf099fc87b576a9926bde221cd51809643597995"
+            }
+          },
+          "force": {
+            "groups": {
+              "all": {
+                "relative_l2": 0.0002863617288699621,
+                "rms_component_kj_mol_nm": 0.18287855468922096,
+                "max_atom_norm_kj_mol_nm": 2.027703624820839,
+                "p99_atom_norm_kj_mol_nm": 0.7869464714730391,
+                "atom_count": 116766
+              },
+              "protein": {
+                "relative_l2": 0.0005503314740752461,
+                "rms_component_kj_mol_nm": 0.10655904099339696,
+                "max_atom_norm_kj_mol_nm": 1.2471453283101448,
+                "p99_atom_norm_kj_mol_nm": 0.6227997312669841,
+                "atom_count": 5828
+              },
+              "protein_heavy": {
+                "relative_l2": 0.0005600015489891698,
+                "rms_component_kj_mol_nm": 0.1375528745533188,
+                "max_atom_norm_kj_mol_nm": 1.2471453283101448,
+                "p99_atom_norm_kj_mol_nm": 0.7196635570054742,
+                "atom_count": 2977
+              },
+              "water": {
+                "relative_l2": 0.0002814873962502149,
+                "rms_component_kj_mol_nm": 0.1841463278733561,
+                "max_atom_norm_kj_mol_nm": 1.3141751529411436,
+                "p99_atom_norm_kj_mol_nm": 0.7759227056253704,
+                "atom_count": 110718
+              },
+              "ions": {
+                "relative_l2": 0.002028467636952722,
+                "rms_component_kj_mol_nm": 0.6200411538248185,
+                "max_atom_norm_kj_mol_nm": 2.027703624820839,
+                "p99_atom_norm_kj_mol_nm": 1.793314229526224,
+                "atom_count": 220
+              },
+              "Protein_chain_A": {
+                "relative_l2": 0.0005513157731862939,
+                "rms_component_kj_mol_nm": 0.1055990953490096,
+                "max_atom_norm_kj_mol_nm": 1.2471453283101448,
+                "p99_atom_norm_kj_mol_nm": 0.6207612605128809,
+                "atom_count": 4204
+              },
+              "Protein_chain_B": {
+                "relative_l2": 0.0005479619704322438,
+                "rms_component_kj_mol_nm": 0.10900476348118181,
+                "max_atom_norm_kj_mol_nm": 1.093492066800405,
+                "p99_atom_norm_kj_mol_nm": 0.6346286805091651,
+                "atom_count": 1624
+              },
+              "ucb_cavity": {
+                "relative_l2": 0.000608676946861043,
+                "rms_component_kj_mol_nm": 0.10166965418012558,
+                "max_atom_norm_kj_mol_nm": 0.8747846426146004,
+                "p99_atom_norm_kj_mol_nm": 0.5130268308764504,
+                "atom_count": 331
+              },
+              "ucb_cavity_heavy": {
+                "relative_l2": 0.0006212249869516077,
+                "rms_component_kj_mol_nm": 0.12610067446875112,
+                "max_atom_norm_kj_mol_nm": 0.8747846426146004,
+                "p99_atom_norm_kj_mol_nm": 0.5346048020116809,
+                "atom_count": 181
+              }
+            },
+            "largest_20_atoms": [
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116645,
+                "molecule_copy_1based": 99,
+                "difference_norm_kj_mol_nm": 2.027703624820839,
+                "reference_norm_kj_mol_nm": 582.134453564241
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116755,
+                "molecule_copy_1based": 97,
+                "difference_norm_kj_mol_nm": 1.9086351710372322,
+                "reference_norm_kj_mol_nm": 630.6269549484801
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116617,
+                "molecule_copy_1based": 71,
+                "difference_norm_kj_mol_nm": 1.8678603740450537,
+                "reference_norm_kj_mol_nm": 573.651955346037
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116756,
+                "molecule_copy_1based": 98,
+                "difference_norm_kj_mol_nm": 1.793314229526224,
+                "reference_norm_kj_mol_nm": 347.5016476065152
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116744,
+                "molecule_copy_1based": 86,
+                "difference_norm_kj_mol_nm": 1.7514780886329115,
+                "reference_norm_kj_mol_nm": 247.7463388773746
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116596,
+                "molecule_copy_1based": 50,
+                "difference_norm_kj_mol_nm": 1.711058405441654,
+                "reference_norm_kj_mol_nm": 288.10210698059535
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116649,
+                "molecule_copy_1based": 103,
+                "difference_norm_kj_mol_nm": 1.65153341140058,
+                "reference_norm_kj_mol_nm": 695.2028130931743
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116600,
+                "molecule_copy_1based": 54,
+                "difference_norm_kj_mol_nm": 1.644035757287909,
+                "reference_norm_kj_mol_nm": 424.4953836463086
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116659,
+                "molecule_copy_1based": 1,
+                "difference_norm_kj_mol_nm": 1.6051861477993106,
+                "reference_norm_kj_mol_nm": 595.7066046807096
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116657,
+                "molecule_copy_1based": 111,
+                "difference_norm_kj_mol_nm": 1.5543095349575844,
+                "reference_norm_kj_mol_nm": 755.6659731556579
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116748,
+                "molecule_copy_1based": 90,
+                "difference_norm_kj_mol_nm": 1.5335424953056342,
+                "reference_norm_kj_mol_nm": 484.29255153970064
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116680,
+                "molecule_copy_1based": 22,
+                "difference_norm_kj_mol_nm": 1.5192662394656717,
+                "reference_norm_kj_mol_nm": 321.29675141403374
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116675,
+                "molecule_copy_1based": 17,
+                "difference_norm_kj_mol_nm": 1.4956792683719498,
+                "reference_norm_kj_mol_nm": 331.8271556431659
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116689,
+                "molecule_copy_1based": 31,
+                "difference_norm_kj_mol_nm": 1.4939706558147796,
+                "reference_norm_kj_mol_nm": 298.0136328425394
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116743,
+                "molecule_copy_1based": 85,
+                "difference_norm_kj_mol_nm": 1.4831367426751545,
+                "reference_norm_kj_mol_nm": 157.5794242037514
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116651,
+                "molecule_copy_1based": 105,
+                "difference_norm_kj_mol_nm": 1.4710736130828823,
+                "reference_norm_kj_mol_nm": 212.8417037803873
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116590,
+                "molecule_copy_1based": 44,
+                "difference_norm_kj_mol_nm": 1.451369906618143,
+                "reference_norm_kj_mol_nm": 432.9938381877645
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116673,
+                "molecule_copy_1based": 15,
+                "difference_norm_kj_mol_nm": 1.447577385248545,
+                "reference_norm_kj_mol_nm": 363.1249838456259
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116739,
+                "molecule_copy_1based": 81,
+                "difference_norm_kj_mol_nm": 1.447452537211267,
+                "reference_norm_kj_mol_nm": 498.5617568623731
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116577,
+                "molecule_copy_1based": 31,
+                "difference_norm_kj_mol_nm": 1.4453122220090004,
+                "reference_norm_kj_mol_nm": 411.4701772745706
+              }
+            ]
+          },
+          "energy": {
+            "electrostatic_kj_mol": -2197358.58984375,
+            "potential_difference_kj_mol": -2197358.71875,
+            "potential_minus_coulomb_sum_kj_mol": -0.12890625,
+            "non_electrostatic_differences_kj_mol": {
+              "Bond": 0.0,
+              "Angle": 0.0,
+              "Proper Dih.": 0.0,
+              "Per. Imp. Dih.": 0.0,
+              "LJ-14": 0.0,
+              "LJ (SR)": -0.125,
+              "Disper. corr.": 0.0
+            },
+            "neutral_coulomb_kj_mol": {
+              "Coulomb-14": 0.0,
+              "Coulomb (SR)": 0.0,
+              "Coul. recip.": 0.0
+            },
+            "relative_difference": 9.225681961932963e-06
+          },
+          "virial": {
+            "difference_kj_mol": [
+              [
+                -38.02500000002328,
+                -11.525880000001052,
+                -5.118399999992107
+              ],
+              [
+                -10.056140000000596,
+                -14.452000000048429,
+                3.9056000000018685
+              ],
+              [
+                -3.4386999999987893,
+                7.358800000001793,
+                4.246000000042841
+              ]
+            ],
+            "relative_frobenius": 7.05827067923481e-05,
+            "max_absolute_component_kj_mol": 38.02500000002328,
+            "trace_difference_kj_mol": -48.23100000002887
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "p4_120_rtol1e-05": {
+      "mesh": 120,
+      "rtol": 1e-05,
+      "inputs": {
+        "charged": {
+          "sha256": "164f143839e675ef6ebd6af779ddc2a94ee9a9ebf12265d488e857afce9edea8",
+          "diff_count": 4,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 120)",
+            "inputrec->nky (72 - 120)",
+            "inputrec->nkz (72 - 120)",
+            "inputrec->pme_order (6 - 4)"
+          ]
+        },
+        "neutral": {
+          "sha256": "6488c2f899616ef407594ac8982e06df4d5c4b7f59de729a4a1889434fa9eb1a",
+          "diff_count": 11670,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 120)",
+            "inputrec->nky (72 - 120)",
+            "inputrec->nkz (72 - 120)",
+            "inputrec->pme_order (6 - 4)"
+          ]
+        }
+      },
+      "frames": {
+        "em": {
+          "states": {
+            "charged": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 67877.703125,
+                "LJ (SR)": 269795.375,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": -2275518.5,
+                "Coul. recip.": 10294.828125,
+                "Potential": -1914334.5
+              },
+              "virial_kj_mol": [
+                [
+                  -697274.812,
+                  -15370.874,
+                  36634.1406
+                ],
+                [
+                  -15370.335,
+                  -723015.062,
+                  -11336.791
+                ],
+                [
+                  36634.0664,
+                  -11333.541,
+                  -748725.875
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-05/charged.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-05/em/charged/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "7f3ec4e9716a5b523533a46e94be1a8a661add96cd68878c51151c0bcf1c18aa",
+              "debug_sha256": "61663289430cb318870360113aa8282f25c5205c8278485d60244bfaafe32bc4"
+            },
+            "neutral": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 0.0,
+                "LJ (SR)": 269795.46875,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": 0.0,
+                "Coul. recip.": 0.0,
+                "Potential": 283011.53125
+              },
+              "virial_kj_mol": [
+                [
+                  -1055213.88,
+                  7307.30713,
+                  44595.0352
+                ],
+                [
+                  7305.93945,
+                  -1105799.5,
+                  -25063.2207
+                ],
+                [
+                  44593.4492,
+                  -25063.0664,
+                  -1106683.0
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-05/neutral.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-05/em/neutral/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "0b3d78ae75dd685aa1a96ba022cc10dfd7ff8f89a31b8e977c12620cd71b59e3",
+              "debug_sha256": "26fb2dc320792b66d0709f18a961b5824d5df3f756d56cdf5456ba335f6722c4"
+            }
+          },
+          "force": {
+            "groups": {
+              "all": {
+                "relative_l2": 0.00010775962477717292,
+                "rms_component_kj_mol_nm": 0.0688182897584444,
+                "max_atom_norm_kj_mol_nm": 0.8560450075125572,
+                "p99_atom_norm_kj_mol_nm": 0.29983514278274725,
+                "atom_count": 116766
+              },
+              "protein": {
+                "relative_l2": 0.00022306071123907168,
+                "rms_component_kj_mol_nm": 0.04319057984623027,
+                "max_atom_norm_kj_mol_nm": 0.4576106948500535,
+                "p99_atom_norm_kj_mol_nm": 0.26429599088671957,
+                "atom_count": 5828
+              },
+              "protein_heavy": {
+                "relative_l2": 0.0002279637729939878,
+                "rms_component_kj_mol_nm": 0.05599461702551411,
+                "max_atom_norm_kj_mol_nm": 0.4576106948500535,
+                "p99_atom_norm_kj_mol_nm": 0.318203661348988,
+                "atom_count": 2977
+              },
+              "water": {
+                "relative_l2": 0.0001056784107844502,
+                "rms_component_kj_mol_nm": 0.0691337926340058,
+                "max_atom_norm_kj_mol_nm": 0.47855574816052815,
+                "p99_atom_norm_kj_mol_nm": 0.2944023687561267,
+                "atom_count": 110718
+              },
+              "ions": {
+                "relative_l2": 0.0007938017881520482,
+                "rms_component_kj_mol_nm": 0.24264117783678085,
+                "max_atom_norm_kj_mol_nm": 0.8560450075125572,
+                "p99_atom_norm_kj_mol_nm": 0.6744314142723699,
+                "atom_count": 220
+              },
+              "Protein_chain_A": {
+                "relative_l2": 0.0002190849200919474,
+                "rms_component_kj_mol_nm": 0.04196355426693397,
+                "max_atom_norm_kj_mol_nm": 0.42483974263538316,
+                "p99_atom_norm_kj_mol_nm": 0.25184347276352126,
+                "atom_count": 4204
+              },
+              "Protein_chain_B": {
+                "relative_l2": 0.00023232507408304056,
+                "rms_component_kj_mol_nm": 0.04621587102329995,
+                "max_atom_norm_kj_mol_nm": 0.4576106948500535,
+                "p99_atom_norm_kj_mol_nm": 0.26839856276067103,
+                "atom_count": 1624
+              },
+              "ucb_cavity": {
+                "relative_l2": 0.00024471307144164045,
+                "rms_component_kj_mol_nm": 0.04087536660478759,
+                "max_atom_norm_kj_mol_nm": 0.340511451327161,
+                "p99_atom_norm_kj_mol_nm": 0.19587578923334123,
+                "atom_count": 331
+              },
+              "ucb_cavity_heavy": {
+                "relative_l2": 0.00025530368923415376,
+                "rms_component_kj_mol_nm": 0.05182336203951673,
+                "max_atom_norm_kj_mol_nm": 0.340511451327161,
+                "p99_atom_norm_kj_mol_nm": 0.2326509332821451,
+                "atom_count": 181
+              }
+            },
+            "largest_20_atoms": [
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116663,
+                "molecule_copy_1based": 5,
+                "difference_norm_kj_mol_nm": 0.8560450075125572,
+                "reference_norm_kj_mol_nm": 477.10675473970997
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116760,
+                "molecule_copy_1based": 102,
+                "difference_norm_kj_mol_nm": 0.8199353362480957,
+                "reference_norm_kj_mol_nm": 747.2729097650346
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116648,
+                "molecule_copy_1based": 102,
+                "difference_norm_kj_mol_nm": 0.7324590175826108,
+                "reference_norm_kj_mol_nm": 919.4492643433265
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116625,
+                "molecule_copy_1based": 79,
+                "difference_norm_kj_mol_nm": 0.6744314142723699,
+                "reference_norm_kj_mol_nm": 560.7693163924552
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116551,
+                "molecule_copy_1based": 5,
+                "difference_norm_kj_mol_nm": 0.6667220573974441,
+                "reference_norm_kj_mol_nm": 491.93813603647754
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116699,
+                "molecule_copy_1based": 41,
+                "difference_norm_kj_mol_nm": 0.628231530942545,
+                "reference_norm_kj_mol_nm": 209.99558629581853
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116638,
+                "molecule_copy_1based": 92,
+                "difference_norm_kj_mol_nm": 0.6255621502603802,
+                "reference_norm_kj_mol_nm": 771.5337535406215
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116737,
+                "molecule_copy_1based": 79,
+                "difference_norm_kj_mol_nm": 0.6243119006205703,
+                "reference_norm_kj_mol_nm": 588.8141225656321
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116599,
+                "molecule_copy_1based": 53,
+                "difference_norm_kj_mol_nm": 0.6233358488692504,
+                "reference_norm_kj_mol_nm": 411.38163311556036
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116687,
+                "molecule_copy_1based": 29,
+                "difference_norm_kj_mol_nm": 0.6233333963392049,
+                "reference_norm_kj_mol_nm": 190.95202976827778
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116759,
+                "molecule_copy_1based": 101,
+                "difference_norm_kj_mol_nm": 0.6122919492437232,
+                "reference_norm_kj_mol_nm": 176.37836695580384
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116691,
+                "molecule_copy_1based": 33,
+                "difference_norm_kj_mol_nm": 0.6100616189536551,
+                "reference_norm_kj_mol_nm": 917.9588374852111
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116750,
+                "molecule_copy_1based": 92,
+                "difference_norm_kj_mol_nm": 0.5833978630035561,
+                "reference_norm_kj_mol_nm": 449.687562309
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116738,
+                "molecule_copy_1based": 80,
+                "difference_norm_kj_mol_nm": 0.5739982472891195,
+                "reference_norm_kj_mol_nm": 366.184748041839
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116636,
+                "molecule_copy_1based": 90,
+                "difference_norm_kj_mol_nm": 0.5716629063055956,
+                "reference_norm_kj_mol_nm": 731.9161734517064
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116702,
+                "molecule_copy_1based": 44,
+                "difference_norm_kj_mol_nm": 0.5685845453196967,
+                "reference_norm_kj_mol_nm": 898.0114540087451
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116758,
+                "molecule_copy_1based": 100,
+                "difference_norm_kj_mol_nm": 0.5680120295974365,
+                "reference_norm_kj_mol_nm": 311.32369086334097
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116664,
+                "molecule_copy_1based": 6,
+                "difference_norm_kj_mol_nm": 0.5653030925421563,
+                "reference_norm_kj_mol_nm": 305.21997972883497
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116723,
+                "molecule_copy_1based": 65,
+                "difference_norm_kj_mol_nm": 0.5629560568862948,
+                "reference_norm_kj_mol_nm": 451.5354309052873
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116653,
+                "molecule_copy_1based": 107,
+                "difference_norm_kj_mol_nm": 0.5628782895225735,
+                "reference_norm_kj_mol_nm": 481.0841706599062
+              }
+            ]
+          },
+          "energy": {
+            "electrostatic_kj_mol": -2197345.96875,
+            "potential_difference_kj_mol": -2197346.03125,
+            "potential_minus_coulomb_sum_kj_mol": -0.0625,
+            "non_electrostatic_differences_kj_mol": {
+              "Bond": 0.0,
+              "Angle": 0.0,
+              "Proper Dih.": 0.0,
+              "Per. Imp. Dih.": 0.0,
+              "LJ-14": 0.0,
+              "LJ (SR)": -0.09375,
+              "Disper. corr.": 0.0
+            },
+            "neutral_coulomb_kj_mol": {
+              "Coulomb-14": 0.0,
+              "Coulomb (SR)": 0.0,
+              "Coul. recip.": 0.0
+            },
+            "relative_difference": 3.4818719865103986e-06
+          },
+          "virial": {
+            "difference_kj_mol": [
+              [
+                -12.775000000023283,
+                -12.764630000001489,
+                -2.3566999999966356
+              ],
+              [
+                -10.8579499999978,
+                3.5479999999515712,
+                1.640000000003056
+              ],
+              [
+                -0.8448999999964144,
+                4.7357000000010885,
+                20.809000000008382
+              ]
+            ],
+            "relative_frobenius": 4.772899992563223e-05,
+            "max_absolute_component_kj_mol": 20.809000000008382,
+            "trace_difference_kj_mol": 11.58199999993667
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "p4_144_rtol1e-05": {
+      "mesh": 144,
+      "rtol": 1e-05,
+      "inputs": {
+        "charged": {
+          "sha256": "72766b2825fc688f32d84af1ed0c3f663730ee5554e2e25d7a7034a2a33312b4",
+          "diff_count": 4,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 144)",
+            "inputrec->nky (72 - 144)",
+            "inputrec->nkz (72 - 144)",
+            "inputrec->pme_order (6 - 4)"
+          ]
+        },
+        "neutral": {
+          "sha256": "291e727e53cab95a47a2b0aeb281e850c1a8f715bbc1c10d9faf3b34fb7f8fc9",
+          "diff_count": 11670,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 144)",
+            "inputrec->nky (72 - 144)",
+            "inputrec->nkz (72 - 144)",
+            "inputrec->pme_order (6 - 4)"
+          ]
+        }
+      },
+      "frames": {
+        "em": {
+          "states": {
+            "charged": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 67877.703125,
+                "LJ (SR)": 269795.3125,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": -2275517.0,
+                "Coul. recip.": 10300.064453125,
+                "Potential": -1914327.75
+              },
+              "virial_kj_mol": [
+                [
+                  -697270.562,
+                  -15371.3086,
+                  36633.4609
+                ],
+                [
+                  -15370.7969,
+                  -723007.438,
+                  -11334.9492
+                ],
+                [
+                  36633.4844,
+                  -11331.1367,
+                  -748717.188
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-05/charged.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-05/em/charged/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "0db33b4eeb6119a4f6e14cc30b72be27c771e6cc33bf387d31061f14354ad2ee",
+              "debug_sha256": "be57951dfad13180126f5470d26e53dd07d43478e8fcbc57f5de1e78b1547255"
+            },
+            "neutral": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 0.0,
+                "LJ (SR)": 269795.40625,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": 0.0,
+                "Coul. recip.": 0.0,
+                "Potential": 283011.46875
+              },
+              "virial_kj_mol": [
+                [
+                  -1055213.75,
+                  7307.27881,
+                  44595.0586
+                ],
+                [
+                  7305.96582,
+                  -1105799.75,
+                  -25063.1914
+                ],
+                [
+                  44593.6484,
+                  -25062.9336,
+                  -1106683.0
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-05/neutral.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-05/em/neutral/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "73e0c23b77bccad1144eead43789ecec7e89fe98c74c329a705dbd6e813ec344",
+              "debug_sha256": "e55bd48c0dc298bd1cdfd7f36129fe7e9b07a5c0620e170e5274048a75df8033"
+            }
+          },
+          "force": {
+            "groups": {
+              "all": {
+                "relative_l2": 5.770195115478102e-05,
+                "rms_component_kj_mol_nm": 0.03685006886770921,
+                "max_atom_norm_kj_mol_nm": 0.4003865089180312,
+                "p99_atom_norm_kj_mol_nm": 0.16018289072514763,
+                "atom_count": 116766
+              },
+              "protein": {
+                "relative_l2": 0.00012356891043051424,
+                "rms_component_kj_mol_nm": 0.02392627936499631,
+                "max_atom_norm_kj_mol_nm": 0.27767581915106043,
+                "p99_atom_norm_kj_mol_nm": 0.1400359016666118,
+                "atom_count": 5828
+              },
+              "protein_heavy": {
+                "relative_l2": 0.0001262904180521684,
+                "rms_component_kj_mol_nm": 0.03102064639459071,
+                "max_atom_norm_kj_mol_nm": 0.27767581915106043,
+                "p99_atom_norm_kj_mol_nm": 0.1595031033600001,
+                "atom_count": 2977
+              },
+              "water": {
+                "relative_l2": 5.647966003425396e-05,
+                "rms_component_kj_mol_nm": 0.03694844647892642,
+                "max_atom_norm_kj_mol_nm": 0.311829460464733,
+                "p99_atom_norm_kj_mol_nm": 0.15711944169148964,
+                "atom_count": 110718
+              },
+              "ions": {
+                "relative_l2": 0.0004451139467258524,
+                "rms_component_kj_mol_nm": 0.13605785967875852,
+                "max_atom_norm_kj_mol_nm": 0.4003865089180312,
+                "p99_atom_norm_kj_mol_nm": 0.3498346543107169,
+                "atom_count": 220
+              },
+              "Protein_chain_A": {
+                "relative_l2": 0.00012315236159783172,
+                "rms_component_kj_mol_nm": 0.023588619457892285,
+                "max_atom_norm_kj_mol_nm": 0.27767581915106043,
+                "p99_atom_norm_kj_mol_nm": 0.13638211835760874,
+                "atom_count": 4204
+              },
+              "Protein_chain_B": {
+                "relative_l2": 0.0001245629327620273,
+                "rms_component_kj_mol_nm": 0.02477900612981694,
+                "max_atom_norm_kj_mol_nm": 0.26559157553500146,
+                "p99_atom_norm_kj_mol_nm": 0.14935116760452402,
+                "atom_count": 1624
+              },
+              "ucb_cavity": {
+                "relative_l2": 0.0001247646854227776,
+                "rms_component_kj_mol_nm": 0.020839925819831986,
+                "max_atom_norm_kj_mol_nm": 0.14097042865745027,
+                "p99_atom_norm_kj_mol_nm": 0.10808418947429146,
+                "atom_count": 331
+              },
+              "ucb_cavity_heavy": {
+                "relative_l2": 0.00012843913531142997,
+                "rms_component_kj_mol_nm": 0.026071490894837696,
+                "max_atom_norm_kj_mol_nm": 0.14097042865745027,
+                "p99_atom_norm_kj_mol_nm": 0.11576282727305688,
+                "atom_count": 181
+              }
+            },
+            "largest_20_atoms": [
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116716,
+                "molecule_copy_1based": 58,
+                "difference_norm_kj_mol_nm": 0.4003865089180312,
+                "reference_norm_kj_mol_nm": 526.3316808051509
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116571,
+                "molecule_copy_1based": 25,
+                "difference_norm_kj_mol_nm": 0.3568620166390651,
+                "reference_norm_kj_mol_nm": 538.0194675594405
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116678,
+                "molecule_copy_1based": 20,
+                "difference_norm_kj_mol_nm": 0.35094368547822635,
+                "reference_norm_kj_mol_nm": 786.8158163136549
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116641,
+                "molecule_copy_1based": 95,
+                "difference_norm_kj_mol_nm": 0.3498346543107169,
+                "reference_norm_kj_mol_nm": 438.88682481830494
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116603,
+                "molecule_copy_1based": 57,
+                "difference_norm_kj_mol_nm": 0.3493582528449022,
+                "reference_norm_kj_mol_nm": 285.4379835232949
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116552,
+                "molecule_copy_1based": 6,
+                "difference_norm_kj_mol_nm": 0.3488175753156228,
+                "reference_norm_kj_mol_nm": 920.3129367941705
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116626,
+                "molecule_copy_1based": 80,
+                "difference_norm_kj_mol_nm": 0.3458690906892254,
+                "reference_norm_kj_mol_nm": 513.7701795634898
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116638,
+                "molecule_copy_1based": 92,
+                "difference_norm_kj_mol_nm": 0.3452709036075576,
+                "reference_norm_kj_mol_nm": 771.5337535406215
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116713,
+                "molecule_copy_1based": 55,
+                "difference_norm_kj_mol_nm": 0.3425694226625021,
+                "reference_norm_kj_mol_nm": 530.0680496028426
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116633,
+                "molecule_copy_1based": 87,
+                "difference_norm_kj_mol_nm": 0.342374759419527,
+                "reference_norm_kj_mol_nm": 473.99074159185665
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116569,
+                "molecule_copy_1based": 23,
+                "difference_norm_kj_mol_nm": 0.34010814537138373,
+                "reference_norm_kj_mol_nm": 567.2695059145788
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116649,
+                "molecule_copy_1based": 103,
+                "difference_norm_kj_mol_nm": 0.33885064543396143,
+                "reference_norm_kj_mol_nm": 695.2028130931743
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116732,
+                "molecule_copy_1based": 74,
+                "difference_norm_kj_mol_nm": 0.3387032119680435,
+                "reference_norm_kj_mol_nm": 609.7458329035971
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116691,
+                "molecule_copy_1based": 33,
+                "difference_norm_kj_mol_nm": 0.33860477761947877,
+                "reference_norm_kj_mol_nm": 917.9588374852111
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116745,
+                "molecule_copy_1based": 87,
+                "difference_norm_kj_mol_nm": 0.33487453888392016,
+                "reference_norm_kj_mol_nm": 248.3118238654953
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116757,
+                "molecule_copy_1based": 99,
+                "difference_norm_kj_mol_nm": 0.33465456935208987,
+                "reference_norm_kj_mol_nm": 181.56067131924766
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116697,
+                "molecule_copy_1based": 39,
+                "difference_norm_kj_mol_nm": 0.3329754608626008,
+                "reference_norm_kj_mol_nm": 391.3048392070546
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116634,
+                "molecule_copy_1based": 88,
+                "difference_norm_kj_mol_nm": 0.3304754337202713,
+                "reference_norm_kj_mol_nm": 907.2427374346485
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116733,
+                "molecule_copy_1based": 75,
+                "difference_norm_kj_mol_nm": 0.32523402971265547,
+                "reference_norm_kj_mol_nm": 855.8462418874631
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116671,
+                "molecule_copy_1based": 13,
+                "difference_norm_kj_mol_nm": 0.32473568526004787,
+                "reference_norm_kj_mol_nm": 473.06820193135826
+              }
+            ]
+          },
+          "energy": {
+            "electrostatic_kj_mol": -2197339.232421875,
+            "potential_difference_kj_mol": -2197339.21875,
+            "potential_minus_coulomb_sum_kj_mol": 0.013671875,
+            "non_electrostatic_differences_kj_mol": {
+              "Bond": 0.0,
+              "Angle": 0.0,
+              "Proper Dih.": 0.0,
+              "Per. Imp. Dih.": 0.0,
+              "LJ-14": 0.0,
+              "LJ (SR)": -0.09375,
+              "Disper. corr.": 0.0
+            },
+            "neutral_coulomb_kj_mol": {
+              "Coulomb-14": 0.0,
+              "Coulomb (SR)": 0.0,
+              "Coul. recip.": 0.0
+            },
+            "relative_difference": 4.1619563151407135e-07
+          },
+          "virial": {
+            "difference_kj_mol": [
+              [
+                -8.654999999911524,
+                -13.170910000000731,
+                -3.059799999995448
+              ],
+              [
+                -11.346219999999448,
+                11.422000000020489,
+                3.452500000001237
+              ],
+              [
+                -1.6260999999940395,
+                7.007200000001831,
+                29.49600000004284
+              ]
+            ],
+            "relative_frobenius": 5.989978235379209e-05,
+            "max_absolute_component_kj_mol": 29.49600000004284,
+            "trace_difference_kj_mol": 32.263000000151806
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "p4_120_rtol1e-06": {
+      "mesh": 120,
+      "rtol": 1e-06,
+      "inputs": {
+        "charged": {
+          "sha256": "69aaea4e34f86bc725e55ce7f44aef51ce9b82147f64106dbba9dc7515ecfecb",
+          "diff_count": 5,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 120)",
+            "inputrec->nky (72 - 120)",
+            "inputrec->nkz (72 - 120)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        },
+        "neutral": {
+          "sha256": "a9b776bc777dfdac23c492f732a322f531a3359ed4e57f8d208992c38f19dd05",
+          "diff_count": 11671,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 120)",
+            "inputrec->nky (72 - 120)",
+            "inputrec->nkz (72 - 120)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        }
+      },
+      "frames": {
+        "em": {
+          "states": {
+            "charged": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 67877.703125,
+                "LJ (SR)": 269795.25,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": -2279178.75,
+                "Coul. recip.": 13933.916015625,
+                "Potential": -1914355.875
+              },
+              "virial_kj_mol": [
+                [
+                  -697292.5,
+                  -15357.0869,
+                  36637.0
+                ],
+                [
+                  -15357.1182,
+                  -723053.625,
+                  -11341.3125
+                ],
+                [
+                  36636.9219,
+                  -11340.7031,
+                  -748786.875
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-06/charged.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-06/em/charged/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "d6e1bd1bd2b71b7125ae2841d12a586cfbffeb0a3f464ce8eeba272239dbc799",
+              "debug_sha256": "5f3f55831b45fad4458a94d7684ad1dc205d2b25d199d14aa8b0efb0314032dc"
+            },
+            "neutral": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 0.0,
+                "LJ (SR)": 269795.5,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": 0.0,
+                "Coul. recip.": 0.0,
+                "Potential": 283011.5625
+              },
+              "virial_kj_mol": [
+                [
+                  -1055213.25,
+                  7307.28027,
+                  44594.9883
+                ],
+                [
+                  7306.04688,
+                  -1105799.75,
+                  -25063.2559
+                ],
+                [
+                  44593.6602,
+                  -25062.9531,
+                  -1106683.12
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-06/neutral.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_120_rtol1e-06/em/neutral/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "91f94b04a34cfcfbf3cf260371b8e25b27ecb0c2a724bb151f2a6eacc9ecb54b",
+              "debug_sha256": "18e82ca50f33dae6fb54c4ca2422bbcf5b6d1a22df011274c5ae890e532f58a9"
+            }
+          },
+          "force": {
+            "groups": {
+              "all": {
+                "relative_l2": 0.0001769833142681081,
+                "rms_component_kj_mol_nm": 0.11302646078155752,
+                "max_atom_norm_kj_mol_nm": 1.4867993181201973,
+                "p99_atom_norm_kj_mol_nm": 0.48905885442109814,
+                "atom_count": 116766
+              },
+              "protein": {
+                "relative_l2": 0.0003770042906500808,
+                "rms_component_kj_mol_nm": 0.07299821572003289,
+                "max_atom_norm_kj_mol_nm": 0.8483628229199539,
+                "p99_atom_norm_kj_mol_nm": 0.44156021851043115,
+                "atom_count": 5828
+              },
+              "protein_heavy": {
+                "relative_l2": 0.00038655587752486724,
+                "rms_component_kj_mol_nm": 0.09494950902368743,
+                "max_atom_norm_kj_mol_nm": 0.8483628229199539,
+                "p99_atom_norm_kj_mol_nm": 0.5152798318062395,
+                "atom_count": 2977
+              },
+              "water": {
+                "relative_l2": 0.00017277425835081852,
+                "rms_component_kj_mol_nm": 0.11302724615799374,
+                "max_atom_norm_kj_mol_nm": 0.7675334330092023,
+                "p99_atom_norm_kj_mol_nm": 0.4791266059536692,
+                "atom_count": 110718
+              },
+              "ions": {
+                "relative_l2": 0.001498989578424752,
+                "rms_component_kj_mol_nm": 0.45819573891457854,
+                "max_atom_norm_kj_mol_nm": 1.4867993181201973,
+                "p99_atom_norm_kj_mol_nm": 1.3031327072262266,
+                "atom_count": 220
+              },
+              "Protein_chain_A": {
+                "relative_l2": 0.0003728522067681318,
+                "rms_component_kj_mol_nm": 0.07141616048103198,
+                "max_atom_norm_kj_mol_nm": 0.7284396221116844,
+                "p99_atom_norm_kj_mol_nm": 0.4242433183610164,
+                "atom_count": 4204
+              },
+              "Protein_chain_B": {
+                "relative_l2": 0.0003867873681082852,
+                "rms_component_kj_mol_nm": 0.07694268553873261,
+                "max_atom_norm_kj_mol_nm": 0.8483628229199539,
+                "p99_atom_norm_kj_mol_nm": 0.4663524812765797,
+                "atom_count": 1624
+              },
+              "ucb_cavity": {
+                "relative_l2": 0.0004287267207476175,
+                "rms_component_kj_mol_nm": 0.07161187500360601,
+                "max_atom_norm_kj_mol_nm": 0.5881142828025233,
+                "p99_atom_norm_kj_mol_nm": 0.3695617332152339,
+                "atom_count": 331
+              },
+              "ucb_cavity_heavy": {
+                "relative_l2": 0.0004472056708224378,
+                "rms_component_kj_mol_nm": 0.09077699368417808,
+                "max_atom_norm_kj_mol_nm": 0.5881142828025233,
+                "p99_atom_norm_kj_mol_nm": 0.4139893694712226,
+                "atom_count": 181
+              }
+            },
+            "largest_20_atoms": [
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116760,
+                "molecule_copy_1based": 102,
+                "difference_norm_kj_mol_nm": 1.4867993181201973,
+                "reference_norm_kj_mol_nm": 747.2729097650346
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116663,
+                "molecule_copy_1based": 5,
+                "difference_norm_kj_mol_nm": 1.384845817828823,
+                "reference_norm_kj_mol_nm": 477.10675473970997
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116648,
+                "molecule_copy_1based": 102,
+                "difference_norm_kj_mol_nm": 1.3642675848973413,
+                "reference_norm_kj_mol_nm": 919.4492643433265
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116551,
+                "molecule_copy_1based": 5,
+                "difference_norm_kj_mol_nm": 1.3031327072262266,
+                "reference_norm_kj_mol_nm": 491.93813603647754
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116737,
+                "molecule_copy_1based": 79,
+                "difference_norm_kj_mol_nm": 1.219269374984562,
+                "reference_norm_kj_mol_nm": 588.8141225656321
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116699,
+                "molecule_copy_1based": 41,
+                "difference_norm_kj_mol_nm": 1.1860114657704748,
+                "reference_norm_kj_mol_nm": 209.99558629581853
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116638,
+                "molecule_copy_1based": 92,
+                "difference_norm_kj_mol_nm": 1.1682888704622267,
+                "reference_norm_kj_mol_nm": 771.5337535406215
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116738,
+                "molecule_copy_1based": 80,
+                "difference_norm_kj_mol_nm": 1.1443800387126877,
+                "reference_norm_kj_mol_nm": 366.184748041839
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116599,
+                "molecule_copy_1based": 53,
+                "difference_norm_kj_mol_nm": 1.1212511777273897,
+                "reference_norm_kj_mol_nm": 411.38163311556036
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116559,
+                "molecule_copy_1based": 13,
+                "difference_norm_kj_mol_nm": 1.112354142143885,
+                "reference_norm_kj_mol_nm": 567.3016524913567
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116759,
+                "molecule_copy_1based": 101,
+                "difference_norm_kj_mol_nm": 1.1065262086723706,
+                "reference_norm_kj_mol_nm": 176.37836695580384
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116702,
+                "molecule_copy_1based": 44,
+                "difference_norm_kj_mol_nm": 1.0899370216542876,
+                "reference_norm_kj_mol_nm": 898.0114540087451
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116687,
+                "molecule_copy_1based": 29,
+                "difference_norm_kj_mol_nm": 1.0897339289622763,
+                "reference_norm_kj_mol_nm": 190.95202976827778
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116631,
+                "molecule_copy_1based": 85,
+                "difference_norm_kj_mol_nm": 1.0878821040191946,
+                "reference_norm_kj_mol_nm": 365.13633888891087
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116681,
+                "molecule_copy_1based": 23,
+                "difference_norm_kj_mol_nm": 1.0871333331193647,
+                "reference_norm_kj_mol_nm": 377.8514854117948
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116665,
+                "molecule_copy_1based": 7,
+                "difference_norm_kj_mol_nm": 1.0731682403251654,
+                "reference_norm_kj_mol_nm": 314.91482529833866
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116653,
+                "molecule_copy_1based": 107,
+                "difference_norm_kj_mol_nm": 1.0689647042326493,
+                "reference_norm_kj_mol_nm": 481.0841706599062
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116688,
+                "molecule_copy_1based": 30,
+                "difference_norm_kj_mol_nm": 1.0513099145809934,
+                "reference_norm_kj_mol_nm": 349.6080701075714
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116758,
+                "molecule_copy_1based": 100,
+                "difference_norm_kj_mol_nm": 1.0353993279403897,
+                "reference_norm_kj_mol_nm": 311.32369086334097
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116706,
+                "molecule_copy_1based": 48,
+                "difference_norm_kj_mol_nm": 1.0316611441326828,
+                "reference_norm_kj_mol_nm": 245.23210816650325
+              }
+            ]
+          },
+          "energy": {
+            "electrostatic_kj_mol": -2197367.130859375,
+            "potential_difference_kj_mol": -2197367.4375,
+            "potential_minus_coulomb_sum_kj_mol": -0.306640625,
+            "non_electrostatic_differences_kj_mol": {
+              "Bond": 0.0,
+              "Angle": 0.0,
+              "Proper Dih.": 0.0,
+              "Per. Imp. Dih.": 0.0,
+              "LJ-14": 0.0,
+              "LJ (SR)": -0.25,
+              "Disper. corr.": 0.0
+            },
+            "neutral_coulomb_kj_mol": {
+              "Coulomb-14": 0.0,
+              "Coulomb (SR)": 0.0,
+              "Coul. recip.": 0.0
+            },
+            "relative_difference": 1.3112664478676095e-05
+          },
+          "virial": {
+            "difference_kj_mol": [
+              [
+                -31.092999999877065,
+                1.0493299999980081,
+                0.5496000000057393
+              ],
+              [
+                2.2514200000005076,
+                -34.76500000001397,
+                -2.846299999999246
+              ],
+              [
+                1.7996000000057393,
+                -2.539700000001176,
+                -40.07099999987986
+              ]
+            ],
+            "relative_frobenius": 9.701616957229145e-05,
+            "max_absolute_component_kj_mol": 40.07099999987986,
+            "trace_difference_kj_mol": -105.9289999997709
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "p4_144_rtol1e-06": {
+      "mesh": 144,
+      "rtol": 1e-06,
+      "inputs": {
+        "charged": {
+          "sha256": "090087aa26decb9e0152a9b29dffb8e6ef71bab63403a5ee0fa3245fb219f738",
+          "diff_count": 5,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 144)",
+            "inputrec->nky (72 - 144)",
+            "inputrec->nkz (72 - 144)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        },
+        "neutral": {
+          "sha256": "585237014f386071316400d5323bb41eb1276750c2e1ee02751b699e38a3e08b",
+          "diff_count": 11671,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 144)",
+            "inputrec->nky (72 - 144)",
+            "inputrec->nkz (72 - 144)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        }
+      },
+      "frames": {
+        "em": {
+          "states": {
+            "charged": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 67877.703125,
+                "LJ (SR)": 269795.3125,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": -2279178.5,
+                "Coul. recip.": 13947.5244140625,
+                "Potential": -1914341.875
+              },
+              "virial_kj_mol": [
+                [
+                  -697278.062,
+                  -15360.0645,
+                  36635.7969
+                ],
+                [
+                  -15360.1035,
+                  -723032.812,
+                  -11337.8242
+                ],
+                [
+                  36635.7383,
+                  -11337.668,
+                  -748760.062
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-06/charged.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-06/em/charged/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "a409eff3037e89fe42a5ded9bffc1404235fa05af0f001c2761d2c0e1313efd9",
+              "debug_sha256": "c1dce47edaa8f966dccd49d80e3ed110e955e48403d758824315cbc5dbd9c4aa"
+            },
+            "neutral": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 0.0,
+                "LJ (SR)": 269795.34375,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": 0.0,
+                "Coul. recip.": 0.0,
+                "Potential": 283011.40625
+              },
+              "virial_kj_mol": [
+                [
+                  -1055213.62,
+                  7307.19922,
+                  44594.9805
+                ],
+                [
+                  7306.04492,
+                  -1105799.75,
+                  -25063.1836
+                ],
+                [
+                  44593.582,
+                  -25062.8906,
+                  -1106682.88
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-06/neutral.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_144_rtol1e-06/em/neutral/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "d23cb379b8a7b454fc66221d11cfb1c9a2a9b646c49f2f6355e6c110f8fd8c9c",
+              "debug_sha256": "1076193de6b50c353c24c6efded40b57f3f0746d388f1703803d5ac04ce536d0"
+            }
+          },
+          "force": {
+            "groups": {
+              "all": {
+                "relative_l2": 7.602914108822738e-05,
+                "rms_component_kj_mol_nm": 0.048554321456802586,
+                "max_atom_norm_kj_mol_nm": 0.674313692607753,
+                "p99_atom_norm_kj_mol_nm": 0.21260461412573617,
+                "atom_count": 116766
+              },
+              "protein": {
+                "relative_l2": 0.00019261557771687744,
+                "rms_component_kj_mol_nm": 0.037295579498499175,
+                "max_atom_norm_kj_mol_nm": 0.45963834593795305,
+                "p99_atom_norm_kj_mol_nm": 0.22121869025884075,
+                "atom_count": 5828
+              },
+              "protein_heavy": {
+                "relative_l2": 0.0001985440015826877,
+                "rms_component_kj_mol_nm": 0.048768254645569796,
+                "max_atom_norm_kj_mol_nm": 0.45963834593795305,
+                "p99_atom_norm_kj_mol_nm": 0.26518242841289114,
+                "atom_count": 2977
+              },
+              "water": {
+                "relative_l2": 7.31390511523457e-05,
+                "rms_component_kj_mol_nm": 0.047846858769740507,
+                "max_atom_norm_kj_mol_nm": 0.40180693310123566,
+                "p99_atom_norm_kj_mol_nm": 0.20636003975421602,
+                "atom_count": 110718
+              },
+              "ions": {
+                "relative_l2": 0.0008164703807137833,
+                "rms_component_kj_mol_nm": 0.24957028039257903,
+                "max_atom_norm_kj_mol_nm": 0.674313692607753,
+                "p99_atom_norm_kj_mol_nm": 0.6371919320900624,
+                "atom_count": 220
+              },
+              "Protein_chain_A": {
+                "relative_l2": 0.00019089055401947918,
+                "rms_component_kj_mol_nm": 0.03656320169950362,
+                "max_atom_norm_kj_mol_nm": 0.45963834593795305,
+                "p99_atom_norm_kj_mol_nm": 0.20534402898221324,
+                "atom_count": 4204
+              },
+              "Protein_chain_B": {
+                "relative_l2": 0.0001966938719745993,
+                "rms_component_kj_mol_nm": 0.039127841254889065,
+                "max_atom_norm_kj_mol_nm": 0.4330020237691168,
+                "p99_atom_norm_kj_mol_nm": 0.2330968010883938,
+                "atom_count": 1624
+              },
+              "ucb_cavity": {
+                "relative_l2": 0.00020411886292945528,
+                "rms_component_kj_mol_nm": 0.0340947596466404,
+                "max_atom_norm_kj_mol_nm": 0.2859264207046359,
+                "p99_atom_norm_kj_mol_nm": 0.171466581151244,
+                "atom_count": 331
+              },
+              "ucb_cavity_heavy": {
+                "relative_l2": 0.00021244643927868545,
+                "rms_component_kj_mol_nm": 0.04312389205879395,
+                "max_atom_norm_kj_mol_nm": 0.2859264207046359,
+                "p99_atom_norm_kj_mol_nm": 0.1776595986462608,
+                "atom_count": 181
+              }
+            },
+            "largest_20_atoms": [
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116745,
+                "molecule_copy_1based": 87,
+                "difference_norm_kj_mol_nm": 0.674313692607753,
+                "reference_norm_kj_mol_nm": 248.3118238654953
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116638,
+                "molecule_copy_1based": 92,
+                "difference_norm_kj_mol_nm": 0.6533977955598587,
+                "reference_norm_kj_mol_nm": 771.5337535406215
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116716,
+                "molecule_copy_1based": 58,
+                "difference_norm_kj_mol_nm": 0.6473282297881063,
+                "reference_norm_kj_mol_nm": 526.3316808051509
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116691,
+                "molecule_copy_1based": 33,
+                "difference_norm_kj_mol_nm": 0.6371919320900624,
+                "reference_norm_kj_mol_nm": 917.9588374852111
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116552,
+                "molecule_copy_1based": 6,
+                "difference_norm_kj_mol_nm": 0.6360910999445071,
+                "reference_norm_kj_mol_nm": 920.3129367941705
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116649,
+                "molecule_copy_1based": 103,
+                "difference_norm_kj_mol_nm": 0.6312071691044129,
+                "reference_norm_kj_mol_nm": 695.2028130931743
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116732,
+                "molecule_copy_1based": 74,
+                "difference_norm_kj_mol_nm": 0.6176369109580664,
+                "reference_norm_kj_mol_nm": 609.7458329035971
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116641,
+                "molecule_copy_1based": 95,
+                "difference_norm_kj_mol_nm": 0.6126018954623611,
+                "reference_norm_kj_mol_nm": 438.88682481830494
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116603,
+                "molecule_copy_1based": 57,
+                "difference_norm_kj_mol_nm": 0.6107578649154263,
+                "reference_norm_kj_mol_nm": 285.4379835232949
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116697,
+                "molecule_copy_1based": 39,
+                "difference_norm_kj_mol_nm": 0.5996489701075949,
+                "reference_norm_kj_mol_nm": 391.3048392070546
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116569,
+                "molecule_copy_1based": 23,
+                "difference_norm_kj_mol_nm": 0.5950189719873213,
+                "reference_norm_kj_mol_nm": 567.2695059145788
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116621,
+                "molecule_copy_1based": 75,
+                "difference_norm_kj_mol_nm": 0.5918592977530904,
+                "reference_norm_kj_mol_nm": 592.0463080850953
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116754,
+                "molecule_copy_1based": 96,
+                "difference_norm_kj_mol_nm": 0.5910342524627765,
+                "reference_norm_kj_mol_nm": 375.2162781131732
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116757,
+                "molecule_copy_1based": 99,
+                "difference_norm_kj_mol_nm": 0.5882961692552798,
+                "reference_norm_kj_mol_nm": 181.56067131924766
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116599,
+                "molecule_copy_1based": 53,
+                "difference_norm_kj_mol_nm": 0.5875125765720998,
+                "reference_norm_kj_mol_nm": 411.38163311556036
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116633,
+                "molecule_copy_1based": 87,
+                "difference_norm_kj_mol_nm": 0.5833503716617207,
+                "reference_norm_kj_mol_nm": 473.99074159185665
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116646,
+                "molecule_copy_1based": 100,
+                "difference_norm_kj_mol_nm": 0.5795304805458569,
+                "reference_norm_kj_mol_nm": 825.6367633758247
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116723,
+                "molecule_copy_1based": 65,
+                "difference_norm_kj_mol_nm": 0.5776198682895758,
+                "reference_norm_kj_mol_nm": 451.5354309052873
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116575,
+                "molecule_copy_1based": 29,
+                "difference_norm_kj_mol_nm": 0.5703388830712957,
+                "reference_norm_kj_mol_nm": 256.0567141426799
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116551,
+                "molecule_copy_1based": 5,
+                "difference_norm_kj_mol_nm": 0.5688907638523962,
+                "reference_norm_kj_mol_nm": 491.93813603647754
+              }
+            ]
+          },
+          "energy": {
+            "electrostatic_kj_mol": -2197353.2724609375,
+            "potential_difference_kj_mol": -2197353.28125,
+            "potential_minus_coulomb_sum_kj_mol": -0.0087890625,
+            "non_electrostatic_differences_kj_mol": {
+              "Bond": 0.0,
+              "Angle": 0.0,
+              "Proper Dih.": 0.0,
+              "Per. Imp. Dih.": 0.0,
+              "LJ-14": 0.0,
+              "LJ (SR)": -0.03125,
+              "Disper. corr.": 0.0
+            },
+            "neutral_coulomb_kj_mol": {
+              "Coulomb-14": 0.0,
+              "Coulomb (SR)": 0.0,
+              "Coul. recip.": 0.0
+            },
+            "relative_difference": 6.805762021055983e-06
+          },
+          "virial": {
+            "difference_kj_mol": [
+              [
+                -16.284999999799766,
+                -1.84722000000329,
+                -0.645699999993667
+              ],
+              [
+                -0.7319199999983539,
+                -13.952000000048429,
+                0.5697000000018306
+              ],
+              [
+                0.6941999999980908,
+                0.43289999999979045,
+                -13.498000000137836
+              ]
+            ],
+            "relative_frobenius": 4.001651494940705e-05,
+            "max_absolute_component_kj_mol": 16.284999999799766,
+            "trace_difference_kj_mol": -43.73499999998603
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "p4_168_rtol1e-06": {
+      "mesh": 168,
+      "rtol": 1e-06,
+      "inputs": {
+        "charged": {
+          "sha256": "5be517d3d32a56768d298de1672050666372c95c61b23b7ed19e57e144b54328",
+          "diff_count": 5,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 168)",
+            "inputrec->nky (72 - 168)",
+            "inputrec->nkz (72 - 168)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        },
+        "neutral": {
+          "sha256": "2d2405b9b37cec5dbeebbc82352376d05ad77eb9145e8dc7f969e363a231ca86",
+          "diff_count": 11671,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 168)",
+            "inputrec->nky (72 - 168)",
+            "inputrec->nkz (72 - 168)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        }
+      },
+      "frames": {
+        "em": {
+          "states": {
+            "charged": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 67877.703125,
+                "LJ (SR)": 269795.28125,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": -2279176.25,
+                "Coul. recip.": 13952.734375,
+                "Potential": -1914334.5
+              },
+              "virial_kj_mol": [
+                [
+                  -697270.562,
+                  -15360.3916,
+                  36635.6289
+                ],
+                [
+                  -15360.3564,
+                  -723025.188,
+                  -11338.0762
+                ],
+                [
+                  36635.3828,
+                  -11338.0137,
+                  -748751.688
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_168_rtol1e-06/charged.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_168_rtol1e-06/em/charged/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "dc00964b2b1689964361c40b79b828f4938d79b1d29ccf10cf29e4c46756696c",
+              "debug_sha256": "f555e75b4d9cfd9abb01915b75a318dab6af70361227532b0123ce2ffe990548"
+            },
+            "neutral": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 0.0,
+                "LJ (SR)": 269795.59375,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": 0.0,
+                "Coul. recip.": 0.0,
+                "Potential": 283011.65625
+              },
+              "virial_kj_mol": [
+                [
+                  -1055213.5,
+                  7307.3667,
+                  44595.043
+                ],
+                [
+                  7306.0166,
+                  -1105799.62,
+                  -25063.1758
+                ],
+                [
+                  44593.6484,
+                  -25062.9141,
+                  -1106683.0
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_168_rtol1e-06/neutral.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_168_rtol1e-06/em/neutral/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "1210004ca91eea1af29fe3f91350f545b4225d0d0b650991389af821bec26ff2",
+              "debug_sha256": "6ef0a19e23687bb0c6f43c4f2012a099b945b00fcdd65358e4575cadd280ac94"
+            }
+          },
+          "force": {
+            "groups": {
+              "all": {
+                "relative_l2": 4.2785710237316894e-05,
+                "rms_component_kj_mol_nm": 0.02732414307047815,
+                "max_atom_norm_kj_mol_nm": 0.43650743822451016,
+                "p99_atom_norm_kj_mol_nm": 0.11970119828051172,
+                "atom_count": 116766
+              },
+              "protein": {
+                "relative_l2": 0.00011250663717968309,
+                "rms_component_kj_mol_nm": 0.021784324408129167,
+                "max_atom_norm_kj_mol_nm": 0.2716527149028223,
+                "p99_atom_norm_kj_mol_nm": 0.1303276314144136,
+                "atom_count": 5828
+              },
+              "protein_heavy": {
+                "relative_l2": 0.00011601083238515373,
+                "rms_component_kj_mol_nm": 0.028495677382866944,
+                "max_atom_norm_kj_mol_nm": 0.2716527149028223,
+                "p99_atom_norm_kj_mol_nm": 0.15420835947464814,
+                "atom_count": 2977
+              },
+              "water": {
+                "relative_l2": 4.095071209487663e-05,
+                "rms_component_kj_mol_nm": 0.026789559165083947,
+                "max_atom_norm_kj_mol_nm": 0.22932976786674628,
+                "p99_atom_norm_kj_mol_nm": 0.11600273813548256,
+                "atom_count": 110718
+              },
+              "ions": {
+                "relative_l2": 0.0004908574668702122,
+                "rms_component_kj_mol_nm": 0.15004026910626408,
+                "max_atom_norm_kj_mol_nm": 0.43650743822451016,
+                "p99_atom_norm_kj_mol_nm": 0.4136183991688428,
+                "atom_count": 220
+              },
+              "Protein_chain_A": {
+                "relative_l2": 0.00011211306237837478,
+                "rms_component_kj_mol_nm": 0.02147415064064013,
+                "max_atom_norm_kj_mol_nm": 0.26235958202967946,
+                "p99_atom_norm_kj_mol_nm": 0.12692843597369724,
+                "atom_count": 4204
+              },
+              "Protein_chain_B": {
+                "relative_l2": 0.00011344563490405451,
+                "rms_component_kj_mol_nm": 0.022567468671109273,
+                "max_atom_norm_kj_mol_nm": 0.2716527149028223,
+                "p99_atom_norm_kj_mol_nm": 0.1329113176834471,
+                "atom_count": 1624
+              },
+              "ucb_cavity": {
+                "relative_l2": 0.00011987229264135477,
+                "rms_component_kj_mol_nm": 0.020022730615108463,
+                "max_atom_norm_kj_mol_nm": 0.1543293453844827,
+                "p99_atom_norm_kj_mol_nm": 0.1072781274401383,
+                "atom_count": 331
+              },
+              "ucb_cavity_heavy": {
+                "relative_l2": 0.00012594792710280287,
+                "rms_component_kj_mol_nm": 0.025565807701231003,
+                "max_atom_norm_kj_mol_nm": 0.1543293453844827,
+                "p99_atom_norm_kj_mol_nm": 0.12205686978974041,
+                "atom_count": 181
+              }
+            },
+            "largest_20_atoms": [
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116759,
+                "molecule_copy_1based": 101,
+                "difference_norm_kj_mol_nm": 0.43650743822451016,
+                "reference_norm_kj_mol_nm": 176.37836695580384
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116657,
+                "molecule_copy_1based": 111,
+                "difference_norm_kj_mol_nm": 0.4278743893137639,
+                "reference_norm_kj_mol_nm": 755.6659731556579
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116755,
+                "molecule_copy_1based": 97,
+                "difference_norm_kj_mol_nm": 0.422095002736301,
+                "reference_norm_kj_mol_nm": 630.6269549484801
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116677,
+                "molecule_copy_1based": 19,
+                "difference_norm_kj_mol_nm": 0.4136183991688428,
+                "reference_norm_kj_mol_nm": 154.2880161676507
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116671,
+                "molecule_copy_1based": 13,
+                "difference_norm_kj_mol_nm": 0.39631943351295296,
+                "reference_norm_kj_mol_nm": 473.06820193135826
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116693,
+                "molecule_copy_1based": 35,
+                "difference_norm_kj_mol_nm": 0.3939278075457731,
+                "reference_norm_kj_mol_nm": 271.3164971224192
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116743,
+                "molecule_copy_1based": 85,
+                "difference_norm_kj_mol_nm": 0.3866457392784733,
+                "reference_norm_kj_mol_nm": 157.5794242037514
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116574,
+                "molecule_copy_1based": 28,
+                "difference_norm_kj_mol_nm": 0.3834711589027698,
+                "reference_norm_kj_mol_nm": 322.74833401156906
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116597,
+                "molecule_copy_1based": 51,
+                "difference_norm_kj_mol_nm": 0.37635832429350413,
+                "reference_norm_kj_mol_nm": 823.416763867919
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116705,
+                "molecule_copy_1based": 47,
+                "difference_norm_kj_mol_nm": 0.37579480282634986,
+                "reference_norm_kj_mol_nm": 544.7001265218162
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116714,
+                "molecule_copy_1based": 56,
+                "difference_norm_kj_mol_nm": 0.3754542187699659,
+                "reference_norm_kj_mol_nm": 1017.9390795592385
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116766,
+                "molecule_copy_1based": 108,
+                "difference_norm_kj_mol_nm": 0.37100839931692503,
+                "reference_norm_kj_mol_nm": 440.4325360556092
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116600,
+                "molecule_copy_1based": 54,
+                "difference_norm_kj_mol_nm": 0.36422796230524096,
+                "reference_norm_kj_mol_nm": 424.4953836463086
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116599,
+                "molecule_copy_1based": 53,
+                "difference_norm_kj_mol_nm": 0.36237593487339853,
+                "reference_norm_kj_mol_nm": 411.38163311556036
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116674,
+                "molecule_copy_1based": 16,
+                "difference_norm_kj_mol_nm": 0.35925791886276354,
+                "reference_norm_kj_mol_nm": 566.6531060484674
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116666,
+                "molecule_copy_1based": 8,
+                "difference_norm_kj_mol_nm": 0.35511222362302114,
+                "reference_norm_kj_mol_nm": 530.6246303910168
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116709,
+                "molecule_copy_1based": 51,
+                "difference_norm_kj_mol_nm": 0.35454969490619137,
+                "reference_norm_kj_mol_nm": 460.7915644096932
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116662,
+                "molecule_copy_1based": 4,
+                "difference_norm_kj_mol_nm": 0.3542816323853306,
+                "reference_norm_kj_mol_nm": 446.15808337305515
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116611,
+                "molecule_copy_1based": 65,
+                "difference_norm_kj_mol_nm": 0.3529842067930025,
+                "reference_norm_kj_mol_nm": 586.6477445262587
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116577,
+                "molecule_copy_1based": 31,
+                "difference_norm_kj_mol_nm": 0.35180681920555923,
+                "reference_norm_kj_mol_nm": 411.4701772745706
+              }
+            ]
+          },
+          "energy": {
+            "electrostatic_kj_mol": -2197345.8125,
+            "potential_difference_kj_mol": -2197346.15625,
+            "potential_minus_coulomb_sum_kj_mol": -0.34375,
+            "non_electrostatic_differences_kj_mol": {
+              "Bond": 0.0,
+              "Angle": 0.0,
+              "Proper Dih.": 0.0,
+              "Per. Imp. Dih.": 0.0,
+              "LJ-14": 0.0,
+              "LJ (SR)": -0.3125,
+              "Disper. corr.": 0.0
+            },
+            "neutral_coulomb_kj_mol": {
+              "Coulomb-14": 0.0,
+              "Coulomb (SR)": 0.0,
+              "Coul. recip.": 0.0
+            },
+            "relative_difference": 3.4107632278512767e-06
+          },
+          "virial": {
+            "difference_kj_mol": [
+              [
+                -8.904999999911524,
+                -2.3418000000019674,
+                -0.8761999999915133
+              ],
+              [
+                -0.9565000000002328,
+                -6.457999999867752,
+                0.3099000000020169
+              ],
+              [
+                0.2723000000041793,
+                0.11070000000290747,
+                -5.003999999957159
+              ]
+            ],
+            "relative_frobenius": 1.947834988773943e-05,
+            "max_absolute_component_kj_mol": 8.904999999911524,
+            "trace_difference_kj_mol": -20.366999999736436
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    },
+    "p4_192_rtol1e-06": {
+      "mesh": 192,
+      "rtol": 1e-06,
+      "inputs": {
+        "charged": {
+          "sha256": "fc313defca9ead18c019b1ad49d598340710df271030266c281b044d451d826c",
+          "diff_count": 5,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 192)",
+            "inputrec->nky (72 - 192)",
+            "inputrec->nkz (72 - 192)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        },
+        "neutral": {
+          "sha256": "41cd6d3cf75746adfbccb82e176b18a5a86a3ba9e013ee73ab80ba48a1709081",
+          "diff_count": 11671,
+          "noncharge_changes": [
+            "inputrec->nkx (72 - 192)",
+            "inputrec->nky (72 - 192)",
+            "inputrec->nkz (72 - 192)",
+            "inputrec->pme_order (6 - 4)",
+            "inputrec->ewald_rtol (1.000000e-05 - 1.000000e-06)"
+          ]
+        }
+      },
+      "frames": {
+        "em": {
+          "states": {
+            "charged": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 67877.703125,
+                "LJ (SR)": 269795.53125,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": -2279178.75,
+                "Coul. recip.": 13954.9072265625,
+                "Potential": -1914334.625
+              },
+              "virial_kj_mol": [
+                [
+                  -697266.25,
+                  -15360.208,
+                  36635.6172
+                ],
+                [
+                  -15360.4541,
+                  -723021.25,
+                  -11337.6807
+                ],
+                [
+                  36635.4766,
+                  -11337.7744,
+                  -748747.562
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_192_rtol1e-06/charged.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_192_rtol1e-06/em/charged/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "729ffaeb28e4edd3621237374a4640010e40408faf116ef09409b1764762ce13",
+              "debug_sha256": "903847d97db232a838b316760729710b925effb95e6afc547ca2c603e61a1b5c"
+            },
+            "neutral": {
+              "time_ps": 0.0,
+              "terms_kj_mol": {
+                "Bond": 854.391540527344,
+                "Angle": 3790.65185546875,
+                "Proper Dih.": 17833.291015625,
+                "Per. Imp. Dih.": 195.099960327148,
+                "LJ-14": 4890.046875,
+                "Coulomb-14": 0.0,
+                "LJ (SR)": 269795.28125,
+                "Disper. corr.": -14347.408203125,
+                "Coulomb (SR)": 0.0,
+                "Coul. recip.": 0.0,
+                "Potential": 283011.34375
+              },
+              "virial_kj_mol": [
+                [
+                  -1055213.62,
+                  7307.29443,
+                  44595.0234
+                ],
+                [
+                  7305.95508,
+                  -1105799.5,
+                  -25063.209
+                ],
+                [
+                  44593.668,
+                  -25062.9531,
+                  -1106683.25
+                ]
+              ],
+              "command": [
+                "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx",
+                "mdrun",
+                "-s",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_192_rtol1e-06/neutral.tpr",
+                "-rerun",
+                "/home/ubuntu/spiral-esp-audit/esp-native-resident-p6-20260925-v2/inputs/frames/em.gro",
+                "-deffnm",
+                "/home/ubuntu/spiral-esp-audit/pme-matched-screen-20260925/results/p4_192_rtol1e-06/em/neutral/run",
+                "-nsteps",
+                "1",
+                "-ntmpi",
+                "1",
+                "-ntomp",
+                "1",
+                "-nb",
+                "gpu",
+                "-pme",
+                "gpu",
+                "-bonded",
+                "cpu",
+                "-update",
+                "cpu",
+                "-pin",
+                "off",
+                "-notunepme",
+                "-debug",
+                "1"
+              ],
+              "force_sha256": "c5b27f7ba27429fd16a4d3f078b0ad54fffb7377ed47da1bd323e1468a1caffb",
+              "debug_sha256": "96c7687aa58cc57640d2b66dac4a6401a380ae10fb1505180601bb4a4f662ae2"
+            }
+          },
+          "force": {
+            "groups": {
+              "all": {
+                "relative_l2": 2.7983176691421842e-05,
+                "rms_component_kj_mol_nm": 0.01787083395932495,
+                "max_atom_norm_kj_mol_nm": 0.24981926990089914,
+                "p99_atom_norm_kj_mol_nm": 0.07840225943177367,
+                "atom_count": 116766
+              },
+              "protein": {
+                "relative_l2": 7.114122593467139e-05,
+                "rms_component_kj_mol_nm": 0.013774863273868754,
+                "max_atom_norm_kj_mol_nm": 0.16617378627946694,
+                "p99_atom_norm_kj_mol_nm": 0.08357970468936264,
+                "atom_count": 5828
+              },
+              "protein_heavy": {
+                "relative_l2": 7.30610668503645e-05,
+                "rms_component_kj_mol_nm": 0.01794594993771023,
+                "max_atom_norm_kj_mol_nm": 0.16617378627946694,
+                "p99_atom_norm_kj_mol_nm": 0.09823650027341083,
+                "atom_count": 2977
+              },
+              "water": {
+                "relative_l2": 2.6805550787450386e-05,
+                "rms_component_kj_mol_nm": 0.017535931661195894,
+                "max_atom_norm_kj_mol_nm": 0.13642015939376084,
+                "p99_atom_norm_kj_mol_nm": 0.07603055521707433,
+                "atom_count": 110718
+              },
+              "ions": {
+                "relative_l2": 0.0003225497636176785,
+                "rms_component_kj_mol_nm": 0.09859369898544217,
+                "max_atom_norm_kj_mol_nm": 0.24981926990089914,
+                "p99_atom_norm_kj_mol_nm": 0.24643552899791693,
+                "atom_count": 220
+              },
+              "Protein_chain_A": {
+                "relative_l2": 7.037857054542041e-05,
+                "rms_component_kj_mol_nm": 0.013480320612995679,
+                "max_atom_norm_kj_mol_nm": 0.16617378627946694,
+                "p99_atom_norm_kj_mol_nm": 0.07867916306361976,
+                "atom_count": 4204
+              },
+              "Protein_chain_B": {
+                "relative_l2": 7.293904976881716e-05,
+                "rms_component_kj_mol_nm": 0.014509590624182155,
+                "max_atom_norm_kj_mol_nm": 0.13671948786540733,
+                "p99_atom_norm_kj_mol_nm": 0.08613158014237571,
+                "atom_count": 1624
+              },
+              "ucb_cavity": {
+                "relative_l2": 7.679282138832635e-05,
+                "rms_component_kj_mol_nm": 0.012827000651709736,
+                "max_atom_norm_kj_mol_nm": 0.09537556640570925,
+                "p99_atom_norm_kj_mol_nm": 0.07000756179095907,
+                "atom_count": 331
+              },
+              "ucb_cavity_heavy": {
+                "relative_l2": 7.993810406202783e-05,
+                "rms_component_kj_mol_nm": 0.01622640597159392,
+                "max_atom_norm_kj_mol_nm": 0.09537556640570925,
+                "p99_atom_norm_kj_mol_nm": 0.07580472595000613,
+                "atom_count": 181
+              }
+            },
+            "largest_20_atoms": [
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116677,
+                "molecule_copy_1based": 19,
+                "difference_norm_kj_mol_nm": 0.24981926990089914,
+                "reference_norm_kj_mol_nm": 154.2880161676507
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116752,
+                "molecule_copy_1based": 94,
+                "difference_norm_kj_mol_nm": 0.247628985763039,
+                "reference_norm_kj_mol_nm": 298.59943237451495
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116733,
+                "molecule_copy_1based": 75,
+                "difference_norm_kj_mol_nm": 0.2465329607398266,
+                "reference_norm_kj_mol_nm": 855.8462418874631
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116737,
+                "molecule_copy_1based": 79,
+                "difference_norm_kj_mol_nm": 0.24643552899791693,
+                "reference_norm_kj_mol_nm": 588.8141225656321
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116549,
+                "molecule_copy_1based": 3,
+                "difference_norm_kj_mol_nm": 0.2450918637250156,
+                "reference_norm_kj_mol_nm": 424.7899754574116
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116742,
+                "molecule_copy_1based": 84,
+                "difference_norm_kj_mol_nm": 0.2446895587696505,
+                "reference_norm_kj_mol_nm": 559.2312121835727
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116555,
+                "molecule_copy_1based": 9,
+                "difference_norm_kj_mol_nm": 0.24397862555226088,
+                "reference_norm_kj_mol_nm": 915.2388766297427
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116678,
+                "molecule_copy_1based": 20,
+                "difference_norm_kj_mol_nm": 0.2439086422235136,
+                "reference_norm_kj_mol_nm": 786.8158163136549
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116754,
+                "molecule_copy_1based": 96,
+                "difference_norm_kj_mol_nm": 0.24338240141870252,
+                "reference_norm_kj_mol_nm": 375.2162781131732
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116747,
+                "molecule_copy_1based": 89,
+                "difference_norm_kj_mol_nm": 0.24054718083989596,
+                "reference_norm_kj_mol_nm": 275.9057246644624
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116693,
+                "molecule_copy_1based": 35,
+                "difference_norm_kj_mol_nm": 0.239109310334843,
+                "reference_norm_kj_mol_nm": 271.3164971224192
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116689,
+                "molecule_copy_1based": 31,
+                "difference_norm_kj_mol_nm": 0.23888842523861353,
+                "reference_norm_kj_mol_nm": 298.0136328425394
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116729,
+                "molecule_copy_1based": 71,
+                "difference_norm_kj_mol_nm": 0.2382238571972542,
+                "reference_norm_kj_mol_nm": 535.8692013626794
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116708,
+                "molecule_copy_1based": 50,
+                "difference_norm_kj_mol_nm": 0.23815401322526245,
+                "reference_norm_kj_mol_nm": 768.3809755711575
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116760,
+                "molecule_copy_1based": 102,
+                "difference_norm_kj_mol_nm": 0.23749829989729143,
+                "reference_norm_kj_mol_nm": 747.2729097650346
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116579,
+                "molecule_copy_1based": 33,
+                "difference_norm_kj_mol_nm": 0.23731875426531998,
+                "reference_norm_kj_mol_nm": 405.6422239508373
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116728,
+                "molecule_copy_1based": 70,
+                "difference_norm_kj_mol_nm": 0.2369454459799985,
+                "reference_norm_kj_mol_nm": 320.1470743209746
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116716,
+                "molecule_copy_1based": 58,
+                "difference_norm_kj_mol_nm": 0.23528768203601103,
+                "reference_norm_kj_mol_nm": 526.3316808051509
+              },
+              {
+                "molecule_type": "NA",
+                "residue_number": 1,
+                "residue_name": "NA",
+                "atom_name": "NA",
+                "charge": 1.0,
+                "atom_index_1based": 116619,
+                "molecule_copy_1based": 73,
+                "difference_norm_kj_mol_nm": 0.22819251956430303,
+                "reference_norm_kj_mol_nm": 927.0546727252989
+              },
+              {
+                "molecule_type": "CL",
+                "residue_number": 1,
+                "residue_name": "CL",
+                "atom_name": "CL",
+                "charge": -1.0,
+                "atom_index_1based": 116663,
+                "molecule_copy_1based": 5,
+                "difference_norm_kj_mol_nm": 0.22708656200552027,
+                "reference_norm_kj_mol_nm": 477.10675473970997
+              }
+            ]
+          },
+          "energy": {
+            "electrostatic_kj_mol": -2197346.1396484375,
+            "potential_difference_kj_mol": -2197345.96875,
+            "potential_minus_coulomb_sum_kj_mol": 0.1708984375,
+            "non_electrostatic_differences_kj_mol": {
+              "Bond": 0.0,
+              "Angle": 0.0,
+              "Proper Dih.": 0.0,
+              "Per. Imp. Dih.": 0.0,
+              "LJ-14": 0.0,
+              "LJ (SR)": 0.25,
+              "Disper. corr.": 0.0
+            },
+            "neutral_coulomb_kj_mol": {
+              "Coulomb-14": 0.0,
+              "Coulomb (SR)": 0.0,
+              "Coul. recip.": 0.0
+            },
+            "relative_difference": 3.5596471910093186e-06
+          },
+          "virial": {
+            "difference_kj_mol": [
+              [
+                -4.472999999765307,
+                -2.085930000001099,
+                -0.8682999999946333
+              ],
+              [
+                -0.9926800000030198,
+                -2.64000000001397,
+                0.7385999999987689
+              ],
+              [
+                0.3465000000069267,
+                0.3889999999992142,
+                -0.628000000026077
+              ]
+            ],
+            "relative_frobenius": 9.207946022108844e-06,
+            "max_absolute_component_kj_mol": 4.472999999765307,
+            "trace_difference_kj_mol": -7.740999999805354
+          },
+          "passed": false
+        }
+      },
+      "passed": false
+    }
+  },
+  "engine_sha256": {
+    "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/bin/gmx": "f255bd8e9dc3046639d3f304dd18d6eadf4f051ced085e6c51c9ce69a1729c1a",
+    "/home/ubuntu/spiral-fcrn-profile-20260923/opt/gromacs-2026.3-cuda/lib/libgromacs.so.11": "8e3912963f00f0a00555c56fb2fd4b1b1379ac70918fa302d5c403570101be92"
+  },
+  "roundtrip": {
+    "sha256": "6daf42e306b7cc87a3c8eb61ff94d56cc9fbd1eae4a32fb8c82128dd9a018d32",
+    "diff_count": 0,
+    "noncharge_changes": []
+  },
+  "cavity_mapping": {
+    "Protein_chain_A/27": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "27",
+      "residue_name": "SER",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/29": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "29",
+      "residue_name": "TRP",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/32": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "32",
+      "residue_name": "PRO",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/33": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "33",
+      "residue_name": "GLN",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/34": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "34",
+      "residue_name": "GLN",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/48": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "48",
+      "residue_name": "CYS",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/49": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "49",
+      "residue_name": "GLY",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/228": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "228",
+      "residue_name": "PRO",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/229": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "229",
+      "residue_name": "ASN",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/230": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "230",
+      "residue_name": "SER",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/231": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "231",
+      "residue_name": "ASP",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/232": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "232",
+      "residue_name": "GLY",
+      "author_number_observed": true
+    },
+    "Protein_chain_A/234": {
+      "entity_description": "IgG receptor FcRn large subunit p51",
+      "pdb_residue_number": "234",
+      "residue_name": "PHE",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/26": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "26",
+      "residue_name": "TYR",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/51": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "51",
+      "residue_name": "HIS",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/52": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "52",
+      "residue_name": "SER",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/53": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "53",
+      "residue_name": "ASP",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/55": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "55",
+      "residue_name": "SER",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/63": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "63",
+      "residue_name": "TYR",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/64": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "64",
+      "residue_name": "LEU",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/65": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "65",
+      "residue_name": "LEU",
+      "author_number_observed": true
+    },
+    "Protein_chain_B/67": {
+      "entity_description": "Beta-2-microglobulin",
+      "pdb_residue_number": "67",
+      "residue_name": "TYR",
+      "author_number_observed": true
+    }
+  },
+  "eligible": [],
+  "complete": true
+}

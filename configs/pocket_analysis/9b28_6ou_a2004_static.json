@@ -1,0 +1,57 @@
+{
+  "schema_version": "spiral-md.pocket-analysis.v1",
+  "system_id": "9b28_6ou_a2004_static",
+  "description": "Non-FcRn static pocket example derived from /home/ubuntu/SpiralAI/FLOWR/data/pocket_sources/9B28/sites/9B28_6OU_A_2004.sdf using protein heavy atoms within 4.5 A of the ligand. Molecule names are placeholders for static validation and should be mapped to topology moleculetype names before GROMACS index generation.",
+  "source": {
+    "machine": "V100-4",
+    "protein": "/home/ubuntu/SpiralAI/FLOWR/data/pocket_sources/9B28/9B28_protein.pdb",
+    "ligand": "/home/ubuntu/SpiralAI/FLOWR/data/pocket_sources/9B28/sites/9B28_6OU_A_2004.sdf",
+    "pocket_record": "/home/ubuntu/SpiralAI/FLOWR/data/pocket_sources/9B28/sites/pockets.json",
+    "ligand_id": "9B28_6OU_A_2004",
+    "ligand_atoms": 86,
+    "selection_cutoff_angstrom": 4.5
+  },
+  "molecules": [
+    {
+      "name": "9B28_chain_A",
+      "role": "protein_chain_A",
+      "heavy_group": "chain_A_pocket_heavy"
+    },
+    {
+      "name": "9B28_chain_B",
+      "role": "protein_chain_B",
+      "heavy_group": "chain_B_pocket_heavy"
+    }
+  ],
+  "pocket": {
+    "residues": [
+      {"molecule": "9B28_chain_A", "resnr": 940, "resname": "GLN", "label": "A_Q940", "min_distance_angstrom": 3.88},
+      {"molecule": "9B28_chain_A", "resnr": 942, "resname": "TYR", "label": "A_Y942", "min_distance_angstrom": 3.106},
+      {"molecule": "9B28_chain_A", "resnr": 943, "resname": "TRP", "label": "A_W943", "min_distance_angstrom": 2.802},
+      {"molecule": "9B28_chain_A", "resnr": 946, "resname": "THR", "label": "A_T946", "min_distance_angstrom": 3.49},
+      {"molecule": "9B28_chain_A", "resnr": 980, "resname": "ILE", "label": "A_I980", "min_distance_angstrom": 3.806},
+      {"molecule": "9B28_chain_A", "resnr": 981, "resname": "TYR", "label": "A_Y981", "min_distance_angstrom": 3.714},
+      {"molecule": "9B28_chain_A", "resnr": 984, "resname": "ILE", "label": "A_I984", "min_distance_angstrom": 2.968},
+      {"molecule": "9B28_chain_A", "resnr": 987, "resname": "LEU", "label": "A_L987", "min_distance_angstrom": 2.947},
+      {"molecule": "9B28_chain_A", "resnr": 1000, "resname": "VAL", "label": "A_V1000", "min_distance_angstrom": 2.95},
+      {"molecule": "9B28_chain_A", "resnr": 1001, "resname": "MET", "label": "A_M1001", "min_distance_angstrom": 3.037},
+      {"molecule": "9B28_chain_A", "resnr": 1003, "resname": "ILE", "label": "A_I1003", "min_distance_angstrom": 3.648},
+      {"molecule": "9B28_chain_A", "resnr": 1004, "resname": "GLY", "label": "A_G1004", "min_distance_angstrom": 3.01},
+      {"molecule": "9B28_chain_A", "resnr": 1005, "resname": "LYS", "label": "A_K1005", "min_distance_angstrom": 4.259},
+      {"molecule": "9B28_chain_A", "resnr": 1007, "resname": "MET", "label": "A_M1007", "min_distance_angstrom": 2.774},
+      {"molecule": "9B28_chain_A", "resnr": 1128, "resname": "VAL", "label": "A_V1128", "min_distance_angstrom": 3.059},
+      {"molecule": "9B28_chain_A", "resnr": 1132, "resname": "GLN", "label": "A_Q1132", "min_distance_angstrom": 3.828},
+      {"molecule": "9B28_chain_B", "resnr": 1101, "resname": "VAL", "label": "B_V1101", "min_distance_angstrom": 3.241}
+    ],
+    "anchor_pairs": [
+      {"name": "closest_pair_A_M1007_to_A_W943", "a": "A_M1007", "b": "A_W943"},
+      {"name": "cross_chain_A_W943_to_B_V1101", "a": "A_W943", "b": "B_V1101"},
+      {"name": "mouth_A_Q940_to_A_Q1132", "a": "A_Q940", "b": "A_Q1132"}
+    ],
+    "hydration": {
+      "cutoff_nm": 0.35,
+      "water_resnames": ["SOL", "HOH", "WAT"],
+      "oxygen_atom_names": ["OW", "O"]
+    }
+  }
+}

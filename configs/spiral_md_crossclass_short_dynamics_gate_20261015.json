@@ -1,0 +1,45 @@
+{
+  "schema": "spiral.md.crossclass-short-dynamics-contract/v1",
+  "created_date": "2026-10-15",
+  "scope": "short_dynamics",
+  "targets": ["water", "dna", "membrane"],
+  "source_static_receipt_sha256": "f9b18bb5d10ffd90098cd1d6f54443611a564b22dc6fe50b9484da1fb45d049a",
+  "source_seed_state": "/home/ubuntu/spiral-esp-audit/crossclass-multiframe-20261015-b/state.json",
+  "ensembles": ["nve", "nvt"],
+  "protocol": {
+    "steps": 5000,
+    "duration_ps": 10.0,
+    "timestep_ps": 0.002,
+    "energy_interval_steps": 100,
+    "neighbor_interval_steps": 100,
+    "rlist_nm": 1.1,
+    "constraints": "h-bonds",
+    "center_of_mass_removal": "none",
+    "nvt_thermostat": "v-rescale, 300 K, tau_t=0.1 ps, fixed ld-seed per source seed",
+    "pressure_coupling": "none"
+  },
+  "candidate": {"pme_order": 6, "fourier_spacing_nm": 0.16, "ewald_rtol": 1e-5},
+  "baseline": {"pme_order": 4, "fourier_spacing_nm": 0.04, "ewald_rtol": 1e-6},
+  "gates": {
+    "absolute_conserved_energy_slope_kj_mol_ps_atom_max": 0.0005,
+    "candidate_baseline_slope_delta_kj_mol_ps_atom_max": 0.0002,
+    "temperature_all_samples_min_k": 200.0,
+    "temperature_all_samples_max_k": 400.0,
+    "candidate_baseline_temperature_mean_delta_k_max": 5.0,
+    "candidate_baseline_temperature_standardized_delta_max": 1.5,
+    "candidate_baseline_potential_mean_delta_kj_mol_atom_max": 0.01,
+    "candidate_baseline_virial_trace_density_mean_delta_kj_mol_nm3_max": 5.0,
+    "candidate_baseline_virial_trace_density_standardized_delta_max": 1.5,
+    "required_samples_per_run": 51,
+    "required_seed_pairs_per_target_ensemble": 3
+  },
+  "decision": {
+    "pass": "SHORT_DYNAMICS_PASS",
+    "fail": "SHORT_DYNAMICS_FAIL",
+    "limitations": [
+      "Ten picoseconds is an engineering stability gate, not equilibrium sampling.",
+      "Chaotic trajectories are compared by invariants and distributions, not coordinate identity.",
+      "The three source conformations branch from one prepared state per target and are not treated as statistically independent biological ensembles."
+    ]
+  }
+}

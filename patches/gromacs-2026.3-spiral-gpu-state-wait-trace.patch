@@ -1,0 +1,164 @@
+diff --git a/src/gromacs/mdtypes/state_propagator_data_gpu_impl_gpu.cpp b/src/gromacs/mdtypes/state_propagator_data_gpu_impl_gpu.cpp
+index e4a843d..c6b893d 100644
+--- a/src/gromacs/mdtypes/state_propagator_data_gpu_impl_gpu.cpp
++++ b/src/gromacs/mdtypes/state_propagator_data_gpu_impl_gpu.cpp
+@@ -44,6 +44,10 @@
+ #include "config.h"
+ 
+ #if GMX_GPU
++#    include <array>
++#    include <chrono>
++#    include <cstdio>
++#    include <cstdlib>
+ #    include <numeric>
+ 
+ #    include "gromacs/domdec/domdec_internal.h"
+@@ -66,6 +70,108 @@ struct gmx_domdec_comm_t;
+ namespace gmx
+ {
+ 
++namespace
++{
++
++enum class SpiralGpuStateWaitKind
++{
++    CoordinatesCopiedToDevice = 0,
++    CoordinatesReadyOnHost,
++    VelocitiesReadyOnHost,
++    ForcesReadyOnHost,
++    CoordinatesUpdatedOnDevice,
++    Count
++};
++
++const char* spiralGpuStateWaitKindName(SpiralGpuStateWaitKind kind)
++{
++    switch (kind)
++    {
++        case SpiralGpuStateWaitKind::CoordinatesCopiedToDevice: return "coordinates_copied_to_device";
++        case SpiralGpuStateWaitKind::CoordinatesReadyOnHost: return "coordinates_ready_on_host";
++        case SpiralGpuStateWaitKind::VelocitiesReadyOnHost: return "velocities_ready_on_host";
++        case SpiralGpuStateWaitKind::ForcesReadyOnHost: return "forces_ready_on_host";
++        case SpiralGpuStateWaitKind::CoordinatesUpdatedOnDevice: return "coordinates_updated_on_device";
++        case SpiralGpuStateWaitKind::Count: break;
++    }
++    return "unknown";
++}
++
++class SpiralGpuStateWaitTrace
++{
++public:
++    SpiralGpuStateWaitTrace() : enabled_(std::getenv("GMX_SPIRAL_TRACE_GPU_STATE") != nullptr) {}
++
++    ~SpiralGpuStateWaitTrace()
++    {
++        if (!enabled_)
++        {
++            return;
++        }
++
++        std::fprintf(stderr, "SPIRAL_GPU_STATE_WAIT_SUMMARY_BEGIN\n");
++        for (int i = 0; i < static_cast<int>(SpiralGpuStateWaitKind::Count); i++)
++        {
++            std::fprintf(stderr,
++                         "SPIRAL_GPU_STATE_WAIT kind=%s count=%lld seconds=%.9f\n",
++                         spiralGpuStateWaitKindName(static_cast<SpiralGpuStateWaitKind>(i)),
++                         counts_[i],
++                         seconds_[i]);
++        }
++        std::fprintf(stderr, "SPIRAL_GPU_STATE_WAIT_SUMMARY_END\n");
++    }
++
++    bool enabled() const { return enabled_; }
++
++    void record(SpiralGpuStateWaitKind kind, double seconds)
++    {
++        const int i = static_cast<int>(kind);
++        counts_[i]++;
++        seconds_[i] += seconds;
++    }
++
++private:
++    bool enabled_;
++    std::array<long long, static_cast<int>(SpiralGpuStateWaitKind::Count)> counts_  = {};
++    std::array<double, static_cast<int>(SpiralGpuStateWaitKind::Count)>    seconds_ = {};
++};
++
++SpiralGpuStateWaitTrace& spiralGpuStateWaitTrace()
++{
++    static SpiralGpuStateWaitTrace trace;
++    return trace;
++}
++
++double spiralGpuStateWaitNow()
++{
++    using clock = std::chrono::steady_clock;
++    return std::chrono::duration<double>(clock::now().time_since_epoch()).count();
++}
++
++class SpiralGpuStateWaitScope
++{
++public:
++    explicit SpiralGpuStateWaitScope(SpiralGpuStateWaitKind kind) :
++        kind_(kind), enabled_(spiralGpuStateWaitTrace().enabled()), start_(enabled_ ? spiralGpuStateWaitNow() : 0.0)
++    {
++    }
++
++    ~SpiralGpuStateWaitScope()
++    {
++        if (enabled_)
++        {
++            spiralGpuStateWaitTrace().record(kind_, spiralGpuStateWaitNow() - start_);
++        }
++    }
++
++private:
++    SpiralGpuStateWaitKind kind_;
++    bool                   enabled_;
++    double                 start_;
++};
++
++} // namespace
++
+ StatePropagatorDataGpu::Impl::Impl(const DeviceStreamManager& deviceStreamManager,
+                                    GpuApiCallBehavior         transferKind,
+                                    int                        allocationBlockSizeDivisor,
+@@ -441,6 +547,7 @@ GpuEventSynchronizer* StatePropagatorDataGpu::Impl::getCoordinatesReadyOnDeviceE
+ void StatePropagatorDataGpu::Impl::waitCoordinatesCopiedToDevice(AtomLocality atomLocality)
+ {
+     wallcycle_start(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
++    SpiralGpuStateWaitScope spiralWaitScope(SpiralGpuStateWaitKind::CoordinatesCopiedToDevice);
+     GMX_ASSERT(atomLocality < AtomLocality::Count, "Wrong atom locality.");
+     xReadyOnDevice_[atomLocality].waitForEvent();
+     wallcycle_stop(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
+@@ -507,6 +614,7 @@ void StatePropagatorDataGpu::Impl::copyCoordinatesFromGpu(gmx::ArrayRef<gmx::RVe
+ void StatePropagatorDataGpu::Impl::waitCoordinatesReadyOnHost(AtomLocality atomLocality)
+ {
+     wallcycle_start(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
++    SpiralGpuStateWaitScope spiralWaitScope(SpiralGpuStateWaitKind::CoordinatesReadyOnHost);
+     xReadyOnHost_[atomLocality].waitForEvent();
+     wallcycle_stop(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
+ }
+@@ -566,6 +674,7 @@ void StatePropagatorDataGpu::Impl::copyVelocitiesFromGpu(gmx::ArrayRef<gmx::RVec
+ void StatePropagatorDataGpu::Impl::waitVelocitiesReadyOnHost(AtomLocality atomLocality)
+ {
+     wallcycle_start(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
++    SpiralGpuStateWaitScope spiralWaitScope(SpiralGpuStateWaitKind::VelocitiesReadyOnHost);
+     vReadyOnHost_[atomLocality].waitForEvent();
+     wallcycle_stop(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
+ }
+@@ -668,6 +777,7 @@ void StatePropagatorDataGpu::Impl::copyForcesFromGpu(gmx::ArrayRef<gmx::RVec> h_
+ void StatePropagatorDataGpu::Impl::waitForcesReadyOnHost(AtomLocality atomLocality)
+ {
+     wallcycle_start(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
++    SpiralGpuStateWaitScope spiralWaitScope(SpiralGpuStateWaitKind::ForcesReadyOnHost);
+     fReadyOnHost_[atomLocality].waitForEvent();
+     wallcycle_stop(wcycle_, WallCycleCounter::WaitGpuStatePropagatorData);
+ }
+@@ -878,6 +988,7 @@ int StatePropagatorDataGpu::numAtomsAll() const
+ 
+ void StatePropagatorDataGpu::waitCoordinatesUpdatedOnDevice()
+ {
++    SpiralGpuStateWaitScope spiralWaitScope(SpiralGpuStateWaitKind::CoordinatesUpdatedOnDevice);
+     impl_->waitCoordinatesUpdatedOnDevice();
+ }
+ 

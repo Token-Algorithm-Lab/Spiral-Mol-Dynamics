@@ -1,0 +1,34 @@
+--- a/src/gromacs/nbnxm/pairlist.cpp
++++ b/src/gromacs/nbnxm/pairlist.cpp
+@@ -42,1 +42,2 @@
+ #include <cassert>
++#include <chrono>
+@@ -3773,4 +3774,5 @@
+         {
+             searchCycleCounting->start(enbsCCsearch);
+         }
++        const auto spiralStart = std::chrono::steady_clock::now();
+         const int total = enumerate(grid.packedBoundingBoxes().data(),
+@@ -3789,1 +3791,2 @@
++        const auto spiralEnumerated = std::chrono::steady_clock::now();
+         NbnxnPairlistGpu& nbl = gpuLists_[0];
+@@ -3850,2 +3853,3 @@
+         sort_sci(&nbl);
++        const auto spiralBuilt = std::chrono::steady_clock::now();
+         if (searchCycleCounting)
+@@ -3861,1 +3865,15 @@
++        if (std::getenv("SPIRAL_MD_GPU_SEARCH_TIMING") != nullptr)
++        {
++            static int calls = 0;
++            static double bridgeTotalMs = 0;
++            static double hostTotalMs = 0;
++            ++calls;
++            bridgeTotalMs += std::chrono::duration<double, std::milli>(spiralEnumerated - spiralStart).count();
++            hostTotalMs += std::chrono::duration<double, std::milli>(spiralBuilt - spiralEnumerated).count();
++            if (calls == 1 || calls % 100 == 0)
++            {
++                std::fprintf(stderr, "Spiral-MD search timing: calls=%d bridge_ms=%.3f host_build_ms=%.3f\n",
++                             calls, bridgeTotalMs / calls, hostTotalMs / calls);
++            }
++        }
+         return;

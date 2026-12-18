@@ -1,0 +1,1 @@
+set(CMAKE_SHARED_LINKER_FLAGS "-Wl,--no-as-needed /home/ubuntu/spiral-esp-audit/spiral-md-gpu-search-runtime-20260926/libspiralesp.so -Wl,-rpath,/home/ubuntu/spiral-esp-audit/spiral-md-gpu-search-runtime-20260926" CACHE STRING "Spiral-MD FcRn GPU-search experiment" FORCE)

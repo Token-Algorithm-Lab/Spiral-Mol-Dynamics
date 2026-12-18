@@ -1,0 +1,9 @@
+# Attribution and licensing
+
+Spiral-MD is a **derived research project**, not an official GROMACS distribution. Its GROMACS-derived files preserve their existing GROMACS copyright and license headers. The pinned [GROMACS-ESP upstream](https://github.com/lu1and10/Ewald-Splitting-with-Prolates) itself derives from GROMACS. The GROMACS-derived modifications and original Spiral-MD source contributions in this package, including the CUDA plugin source and build tools, are offered under the GNU Lesser General Public License, version 2.1 or later (LGPL-2.1-or-later), consistent with the upstream headers. The license text is in `COPYING` and `licenses/GROMACS-ESP-COPYING`. Existing author notices remain with their files; this statement does not claim ownership of upstream work.
+
+Pinned upstream repository: `https://github.com/lu1and10/Ewald-Splitting-with-Prolates` at `3a14fbb441cf06d7af50e03a6d9eb424915b7aff`. The 2026.3 port files are version-specific derived GROMACS translation units, not a stable plugin interface. Their original headers must remain intact when modified or redistributed. CUDA, cuFFT, FFTW, and muparser are external build/runtime dependencies, not included in this source package; users must obtain and use them under their respective terms.
+
+Please credit GROMACS and the GROMACS-ESP authors when publishing work based on this code. For the ESP method, the upstream project requests citation of Liang et al., *Accelerating Fast Ewald Summation with Prolates for Molecular Dynamics Simulations* (2025), [arXiv:2505.09727](https://arxiv.org/abs/2505.09727). Do not describe Spiral-MD as endorsed or supported by the GROMACS or GROMACS-ESP teams.
+
+Historical benchmark receipt hashes identify internal runs; they are not signatures from those upstream teams. Project-specific support and bug reports belong with the Spiral-MD maintainers at the eventual public repository, not with GROMACS maintainers.

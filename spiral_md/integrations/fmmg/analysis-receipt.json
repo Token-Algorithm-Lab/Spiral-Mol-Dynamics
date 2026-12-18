@@ -1,0 +1,11 @@
+{
+  "schema": "spiral.md.analysis-test.v1",
+  "status": "PASS",
+  "sampled_frames": 5,
+  "maximum_rmsd_angstrom": 5.936290650365422e-06,
+  "maximum_rmsf_angstrom": 5.097153664259601e-06,
+  "scope": "synthetic rigid rotation/translation, periodic crossing, stride=2",
+  "real_tpr_engine_conversion_atom_count": 116766,
+  "reader_version": "2.7.0",
+  "physical_md_claim": false
+}
